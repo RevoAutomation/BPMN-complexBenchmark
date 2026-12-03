@@ -1,0 +1,170 @@
+{
+  "engine": "kogito",
+  "benchmark": "B",
+  "synchronousCommit": "on",
+  "clients": 50,
+  "loadProcesses": 4,
+  "clientsPerProcess": [
+    13,
+    13,
+    12,
+    12
+  ],
+  "warmupSeconds": 60.0,
+  "measureSeconds": 60.0,
+  "measurementStartedAtMs": 1796044560894,
+  "measurementStoppedAtMs": 1796044620894,
+  "completed": 6649,
+  "completedPerSecond": 110.81666666666666,
+  "committed": 6649,
+  "counts": {
+    "B": 6649,
+    "expectedRollbacks": 0
+  },
+  "technicalErrors": 0,
+  "errors": [],
+  "latencyMs": {
+    "p(50)": 382.0,
+    "p(95)": 837.0,
+    "p(99)": 901.0
+  },
+  "loadCpuUsecByProcess": [
+    1760151,
+    1773028,
+    1643576,
+    1637006
+  ],
+  "witnessInstances": [
+    "df2ae3c0-c67b-4b99-ac44-801a2940a432",
+    "2c35eaa1-5245-496c-bb54-5b22ddcd32e1",
+    "b99a1f89-6ec7-4287-9dfc-edd11bb013b5",
+    "7939f8bc-6e62-41b1-93cd-ea9137b6faf4",
+    "a0cfbf64-df73-40f7-b7b4-be96b2d718b5",
+    "dd39f0c1-b048-40fc-9fdc-0ae78e662661",
+    "1225a6b4-cd1f-46c2-845d-3bba2ccddfdd",
+    "678baf67-b827-4c28-ac1d-f18a9d940e52",
+    "dd32523d-3a8e-46cd-823b-effc2a0b0b53",
+    "df5fef9e-bbbe-4338-a7f7-a51e9856f789",
+    "3b25c636-aefb-48a6-b3f0-0340015faeaa",
+    "358bc02f-46b1-4dbc-b61c-b3bca60a9167",
+    "214042bc-1f2e-4d89-8bcd-a46d91151458",
+    "20ed157f-2f82-4101-bef8-8fd30fc61fbb",
+    "6c7bd3b5-066b-4d10-9b39-6f5f23623372",
+    "413fb9b0-abf0-4d0d-ae17-b7f372c1080e",
+    "d1d58f61-6b00-4803-a118-cf0b17633a9d",
+    "c85ac145-0eda-4c16-a7f5-02d35d35a321",
+    "3ef249a8-886b-45df-a831-34ee0b0d5dfe",
+    "3ef9164d-747e-4549-9c0f-5cd932dcdc83",
+    "e3bb04aa-edd2-431d-b1a7-d64b70b0da7e",
+    "315f9c84-b53f-417f-b2d8-f8ca242b944e",
+    "7583eddd-8757-4a8e-b66e-d47f18d7141b",
+    "18afbc2b-13ad-42f1-810c-ebe9fc8a13f1",
+    "2a220a90-d024-4c9f-9888-59a657170581",
+    "4a506316-ef42-4ae6-8e5e-b5f96a9f2fd4",
+    "dc915250-d6c5-4b8e-b679-b9df8911163b",
+    "8924e446-0ff8-403e-839e-0f59a3c5fe59",
+    "e04f91ea-2973-410d-92a4-2415513bce88",
+    "17ea0895-bba8-4c08-95bd-5883383b5e42",
+    "ab1b1187-5fb2-4466-890f-83fc63b6e542",
+    "23de3eaa-dc41-4577-8a30-32c50db7d35e",
+    "c7c3ca78-1685-4395-89db-8ad1a29ee8a5",
+    "096f821c-1ce6-4e07-925f-57cb694b091a",
+    "4677f8ec-2388-4a51-baf6-777e802e7d63",
+    "24467382-72c2-43bd-ac50-c8d95603d4a2",
+    "d14d3a56-5436-4767-83ef-9d3de431c356",
+    "69dd2c77-6db8-4600-b5ad-734415a1b89c",
+    "c3ce74e8-b244-43df-b80d-f351e593c188",
+    "fdc1b214-4b39-4fed-99f5-8242161b5fc8",
+    "216f4c18-b723-4f30-a44c-1ec01916165b",
+    "ed1c8217-fc9a-4ae1-afca-80886e40fd7f",
+    "fe04d909-1c80-417a-839d-a68d7bef2b29",
+    "603eabed-e661-454f-a7d4-983aab4fd51b",
+    "fadb71f8-2536-4884-84ef-cc9393774a9c",
+    "4d44902f-9ad5-47d7-9d14-254e4b622474",
+    "00f34cd8-c524-45d4-9cf1-728ae44249c9",
+    "46ca7cbb-9b12-4e1d-8521-c4e46a52582e",
+    "493710e4-c242-4c57-bc7f-6ab816ba0a2f",
+    "8b77814c-0ea4-4b75-8848-ad6e69923211"
+  ],
+  "resources": {
+    "window_seconds": 60.0,
+    "completed": 6649,
+    "completion_unit": "process_instance",
+    "additional_completion_counts": {},
+    "cpu_cycles_requested": true,
+    "services": {
+      "engine": {
+        "cpu_usec": 58248840,
+        "cpu_cycles": 155289181231,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 476.73561197916666,
+        "ram_sampled_peak_mib": 478.03125,
+        "cpu_usec_per_completion": 8760.541434802226,
+        "cpu_cycles_per_completion": 23355268.646563392,
+        "ram_mib_seconds_per_completion": 4.302020863099714,
+        "sample_delays_ms": {
+          "start": 1,
+          "end": 0,
+          "max_abs": 1
+        }
+      },
+      "postgres": {
+        "cpu_usec": 21625959,
+        "cpu_cycles": 59152197229,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 297.0209635416667,
+        "ram_sampled_peak_mib": 337.28125,
+        "cpu_usec_per_completion": 3252.513009475109,
+        "cpu_cycles_per_completion": 8896405.057753045,
+        "ram_mib_seconds_per_completion": 2.6802914442021355,
+        "sample_delays_ms": {
+          "start": 0,
+          "end": 0,
+          "max_abs": 0
+        }
+      },
+      "total": {
+        "cpu_usec": 79874799,
+        "cpu_cycles": 214441378460,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 773.7565755208333,
+        "ram_sampled_peak_mib": 815.05859375,
+        "cpu_usec_per_completion": 12013.054444277335,
+        "cpu_cycles_per_completion": 32251673.704316437,
+        "ram_mib_seconds_per_completion": 6.98231230730185
+      }
+    }
+  },
+  "exit_code": 0,
+  "benchmarkName": "BPMN-Simple-B",
+  "dataset": {
+    "reference_expected": 1254,
+    "reference_input": {
+      "age": 65,
+      "amount": 30000,
+      "country": "FR",
+      "customerType": "business"
+    },
+    "kafgres": {
+      "version": "0.3.1",
+      "storageEngine": "segment",
+      "fsyncBeforeAck": "on"
+    }
+  },
+  "postgres": {
+    "checkpoint_timeout": "5min",
+    "max_connections": "80",
+    "max_wal_size": "1GB",
+    "server_version": "16.15 (Debian 16.15-1.pgdg12+2)",
+    "shared_buffers": "128MB",
+    "synchronous_commit": "on"
+  },
+  "measuredUnit": "process_instance",
+  "measuredThroughput": 110.81666666666666,
+  "validation": {
+    "mode": "acknowledged Kafgres process events; aggregate retention audit",
+    "verifiedWitnesses": null,
+    "persistedInstances": null,
+    "retainedProcessEventRecords": 186225
+  }
+}

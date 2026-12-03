@@ -1,0 +1,108 @@
+{
+  "engine": "kogito",
+  "warmupSeconds": 60,
+  "measureSeconds": 60,
+  "loadProcesses": 4,
+  "poolSize": 32,
+  "images": {
+    "api": "rapidoris-bench-kogito:656f8f2.full",
+    "postgres": "kafgres-postgres:0.3.1-pg16"
+  },
+  "imageIds": {
+    "api": "sha256:0668da42da7d51f4aa1bba1c8bc93c7ea6df039d10f2bc7de3848156abec2399",
+    "postgres": "sha256:92e4cb7484066aecb99db2ce8e07e1bf30cf955709437c048bdc25f7fc0c0e23"
+  },
+  "workspaceDigest": "8a26f084785fb20fd29e2db1dcd06bbeda281cffe1b36a634cf243b52c113e4c",
+  "startedAt": "2026-11-30T13:02:40.325672+00:00",
+  "cases": {
+    "Simple-A-10": {
+      "status": "completed",
+      "result": "clients-10/kogito-4p-A.json",
+      "completed": 2240,
+      "throughput": 37.333333333333336,
+      "finishedAt": "2026-11-30T13:05:07.464647+00:00",
+      "p95Ms": 420.0,
+      "p50Ms": 224.0
+    },
+    "Simple-B-10": {
+      "status": "completed",
+      "result": "clients-10/kogito-4p-B.json",
+      "completed": 2677,
+      "throughput": 44.61666666666667,
+      "finishedAt": "2026-11-30T13:07:30.780075+00:00",
+      "p95Ms": 362.0,
+      "p50Ms": 184.0
+    },
+    "Simple-A-25": {
+      "status": "completed",
+      "result": "clients-25/kogito-4p-A.json",
+      "completed": 4861,
+      "throughput": 81.01666666666667,
+      "finishedAt": "2026-11-30T13:09:53.762275+00:00",
+      "p95Ms": 470.0,
+      "p50Ms": 252.0
+    },
+    "Simple-B-25": {
+      "status": "completed",
+      "result": "clients-25/kogito-4p-B.json",
+      "completed": 6018,
+      "throughput": 100.3,
+      "finishedAt": "2026-11-30T13:12:16.986933+00:00",
+      "p95Ms": 399.0,
+      "p50Ms": 205.0
+    },
+    "Simple-A-50": {
+      "status": "completed",
+      "result": "clients-50/kogito-4p-A.json",
+      "completed": 5482,
+      "throughput": 91.36666666666666,
+      "finishedAt": "2026-11-30T13:21:55.990389+00:00",
+      "p95Ms": 979.9499999999998,
+      "p50Ms": 480.0
+    },
+    "Simple-B-50": {
+      "status": "completed",
+      "result": "clients-50/kogito-4p-B.json",
+      "completed": 6649,
+      "throughput": 110.81666666666666,
+      "finishedAt": "2026-11-30T13:17:02.156456+00:00",
+      "p95Ms": 837.0,
+      "p50Ms": 382.0
+    },
+    "Simple-A-100": {
+      "status": "completed",
+      "result": "clients-100/kogito-4p-A.json",
+      "completed": 3539,
+      "throughput": 58.983333333333334,
+      "finishedAt": "2026-11-30T13:19:27.140154+00:00",
+      "p95Ms": 2528.0,
+      "p50Ms": 1493.0
+    },
+    "Simple-B-100": {
+      "status": "completed",
+      "result": "clients-100/kogito-4p-B.json",
+      "completed": 5649,
+      "throughput": 94.15,
+      "finishedAt": "2026-11-30T13:24:21.086524+00:00",
+      "p95Ms": 1416.0,
+      "p50Ms": 1124.0
+    }
+  },
+  "finishedAt": "2026-11-30T13:24:22.471554+00:00",
+  "driverDigestByLoad": {
+    "10": "8074a8a3fa57f1af1be1c4d0dc54abcb21374587ff5841d2e09583581b1a37bc",
+    "25": "8074a8a3fa57f1af1be1c4d0dc54abcb21374587ff5841d2e09583581b1a37bc",
+    "50": "fd1f63a61391ca128a07c2434978b27c3759faf96c5c4b1e05a564b0c5b6a3e4",
+    "100": "fd1f63a61391ca128a07c2434978b27c3759faf96c5c4b1e05a564b0c5b6a3e4"
+  },
+  "discardedAttempts": [
+    {
+      "case": "Simple-A-50",
+      "reason": "Load driver initialized only 32 client slots. Repeated after correcting the driver."
+    },
+    {
+      "case": "Simple-B-100",
+      "reason": "Kafgres topic table was unavailable during initial stack startup. Repeated with fresh containers."
+    }
+  ]
+}

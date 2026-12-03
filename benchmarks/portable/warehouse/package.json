@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "name": "bpmn-warehouse",
+  "schema": "schema.sql",
+  "operations": {
+    "new-order": {
+      "steps": [
+        "sql/new_order_prepare.sql",
+        "sql/new_order_open.sql",
+        "sql/new_order_apply_lines.sql"
+      ],
+      "outcomes": {
+        "P2001": "invalid_item"
+      }
+    },
+    "payment": {
+      "steps": [
+        "sql/payment_validate.sql",
+        "sql/customer_select.sql",
+        "sql/payment_apply.sql",
+        "sql/payment_record.sql"
+      ]
+    },
+    "order-status": {
+      "steps": [
+        "sql/customer_select.sql",
+        "sql/order_status.sql"
+      ]
+    },
+    "delivery": {
+      "steps": [
+        "sql/delivery.sql"
+      ]
+    },
+    "stock-level": {
+      "steps": [
+        "sql/stock_level.sql"
+      ]
+    }
+  },
+  "processes": {
+    "BPMN-WAREHOUSE-NEW-ORDER": {
+      "model": "new-order.bpmn",
+      "tasks": {
+        "Work": "new-order"
+      }
+    },
+    "BPMN-WAREHOUSE-PAYMENT": {
+      "model": "payment.bpmn",
+      "tasks": {
+        "Work": "payment"
+      }
+    },
+    "BPMN-WAREHOUSE-ORDER-STATUS": {
+      "model": "order-status.bpmn",
+      "tasks": {
+        "Work": "order-status"
+      }
+    },
+    "BPMN-WAREHOUSE-DELIVERY": {
+      "model": "delivery.bpmn",
+      "tasks": {
+        "Work": "delivery"
+      }
+    },
+    "BPMN-WAREHOUSE-STOCK-LEVEL": {
+      "model": "stock-level.bpmn",
+      "tasks": {
+        "Work": "stock-level"
+      }
+    }
+  }
+}

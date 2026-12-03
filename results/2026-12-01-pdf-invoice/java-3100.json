@@ -1,0 +1,111 @@
+{
+  "status": "cancelled",
+  "notScored": [],
+  "manifestSha256": "bf1adeed17692715c4ceede958b62b2fb9d6015e56f0c1d0fdec6f0a88c86e3e",
+  "results": {
+    "cibseven": {
+      "engineVersion": "CIB seven 2.2.0",
+      "databaseVersion": "PostgreSQL 18.7 (Ubuntu 18.7-1.pgdg26.04+5) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit",
+      "clients": 4,
+      "externalWorkers": 4,
+      "history": "full",
+      "historyPollIntervalMs": 20.0,
+      "process": "BPMN-PDF-INVOICE",
+      "manifestSha256": "bf1adeed17692715c4ceede958b62b2fb9d6015e56f0c1d0fdec6f0a88c86e3e",
+      "synchronousCommit": "on",
+      "fsync": "on",
+      "warmup": {
+        "completed": 100,
+        "seconds": 22.02364045700051
+      },
+      "measurement": {
+        "completed": 3000,
+        "correct": 3000,
+        "seconds": 294.37638577300004,
+        "invoicesPerSecond": 10.191034828158276,
+        "p50Ms": 375.2598175001367,
+        "p95Ms": 544.6169820006617,
+        "grossCents": 1180901142
+      }
+    },
+    "operaton": {
+      "engineVersion": "Operaton 2.2.1",
+      "databaseVersion": "PostgreSQL 18.7 (Ubuntu 18.7-1.pgdg26.04+5) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit",
+      "clients": 4,
+      "externalWorkers": 4,
+      "history": "full",
+      "historyPollIntervalMs": 20.0,
+      "process": "BPMN-PDF-INVOICE",
+      "manifestSha256": "bf1adeed17692715c4ceede958b62b2fb9d6015e56f0c1d0fdec6f0a88c86e3e",
+      "synchronousCommit": "on",
+      "fsync": "on",
+      "warmup": {
+        "completed": 100,
+        "seconds": 20.070669828000064
+      },
+      "measurement": {
+        "completed": 3000,
+        "correct": 3000,
+        "seconds": 305.36608865000017,
+        "invoicesPerSecond": 9.824273589981022,
+        "p50Ms": 390.802090500074,
+        "p95Ms": 581.5488600001117,
+        "grossCents": 1180901142
+      }
+    },
+    "flowable": {
+      "engineVersion": "Flowable 8.0.0",
+      "databaseVersion": "PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "clients": 4,
+      "externalWorkers": 4,
+      "history": "full",
+      "historyPollIntervalMs": 20.0,
+      "process": "BPMN-PDF-INVOICE",
+      "manifestSha256": "bf1adeed17692715c4ceede958b62b2fb9d6015e56f0c1d0fdec6f0a88c86e3e",
+      "synchronousCommit": "on",
+      "fsync": "on",
+      "warmup": {
+        "completed": 100,
+        "seconds": 44.62567971699991
+      },
+      "measurement": {
+        "completed": 3000,
+        "correct": 3000,
+        "seconds": 647.532546081,
+        "invoicesPerSecond": 4.632971760503184,
+        "p50Ms": 841.2883555001827,
+        "p95Ms": 1146.2702770004398,
+        "grossCents": 1180901142
+      }
+    },
+    "kogito": {
+      "engineVersion": "Kogito 10.2.0 / Quarkus 3.27.2 JVM",
+      "databaseVersion": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "clients": 4,
+      "history": "kafgres",
+      "historyVerifiedInstances": 3100,
+      "kafgres": {
+        "version": "0.3.1",
+        "storageEngine": "segment",
+        "fsyncBeforeAck": "on"
+      },
+      "process": "BPMN-PDF-INVOICE",
+      "manifestSha256": "bf1adeed17692715c4ceede958b62b2fb9d6015e56f0c1d0fdec6f0a88c86e3e",
+      "synchronousCommit": "on",
+      "fsync": "on",
+      "warmup": {
+        "completed": 100,
+        "seconds": 51.21828218900009
+      },
+      "measurement": {
+        "completed": 3000,
+        "correct": 3000,
+        "seconds": 1476.8582014980002,
+        "invoicesPerSecond": 2.031339228747251,
+        "p50Ms": 1992.7799110000706,
+        "p95Ms": 2151.5463929999896,
+        "grossCents": 1180901142
+      }
+    }
+  }
+}

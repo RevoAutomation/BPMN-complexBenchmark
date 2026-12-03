@@ -1,0 +1,7 @@
+.rapidoris/
+.venv/
+__pycache__/
+benchmarks/.scenario-b-reference/
+out/
+rapidoris-binaries-linux-amd64.tar.gz
+SHA256SUMS

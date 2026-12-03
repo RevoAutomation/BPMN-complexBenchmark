@@ -1,0 +1,26 @@
+{
+  "engineVersion": "PostgreSQL 19.0 (RevoDB) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, 64-bit",
+  "process": "BPMN-PDF-INVOICE",
+  "manifestSha256": "1a0ee4e4dc434f0813f4ee88446d37e75c9b0f3b77e58c27b0f2bbc60854a914",
+  "clients": 4,
+  "synchronousCommit": "on",
+  "fsync": "on",
+  "warmup": {
+    "completed": 1000,
+    "seconds": 2.3499484149999716
+  },
+  "measurement": {
+    "completed": 30000,
+    "correct": 30000,
+    "seconds": 82.45838765899998,
+    "invoicesPerSecond": 363.81987147338583,
+    "p50Ms": 9.812808999868139,
+    "p95Ms": 16.575627999827702,
+    "grossCents": 11807737097
+  },
+  "setup": {
+    "validatedPdfs": 31000,
+    "validator": "Mustang CLI validator library (persistent JVMs)",
+    "validatorSha256": "42d7868cb68264874a7b8cab4c3587b03b23ccc7cd72373da917f66758bb9736"
+  }
+}

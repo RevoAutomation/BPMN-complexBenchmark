@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="BPMN-BROKER-TRADE-ORDER-definition" targetNamespace="urn:benchmark:bpmn-broker">
+  <bpmn:process id="BPMN-BROKER-TRADE-ORDER" name="BPMN-Broker · Handelsauftrag erfassen" isExecutable="true">
+    <bpmn:startEvent id="Start" name="Start" />
+    <bpmn:serviceTask id="Work" name="Handelsauftrag erfassen">
+      <bpmn:documentation>Erfasst einen Kauf- oder Verkaufsauftrag und schreibt die Marktbenachrichtigung in dieselbe Transaktion. Beim erwarteten Rollback wird kein Auftrag ausgeliefert.
+
+SQL: sql/trade_order.sql</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="benchmark-a40888647b1ecccf8a9774c6-0-Work" />
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Outcome" name="Ergebnis" default="Success" />
+    <bpmn:endEvent id="Rejected" name="Auftrag abgewiesen" />
+    <bpmn:endEvent id="Done" name="Abgeschlossen" />
+    <bpmn:sequenceFlow id="Begin" sourceRef="Start" targetRef="Work" />
+    <bpmn:sequenceFlow id="Check" sourceRef="Work" targetRef="Outcome" />
+    <bpmn:sequenceFlow id="Abort" sourceRef="Outcome" targetRef="Rejected">
+      <bpmn:conditionExpression>= outcome = "rolled_back" or outcome = "unauthorized"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Success" sourceRef="Outcome" targetRef="Done" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMN-BROKER-TRADE-ORDER-diagram">
+    <bpmndi:BPMNPlane id="BPMN-BROKER-TRADE-ORDER-plane" bpmnElement="BPMN-BROKER-TRADE-ORDER">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="100" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Work_di" bpmnElement="Work">
+        <dc:Bounds x="200" y="78" width="135" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Outcome_di" bpmnElement="Outcome">
+        <dc:Bounds x="390" y="93" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Rejected_di" bpmnElement="Rejected">
+        <dc:Bounds x="520" y="210" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done">
+        <dc:Bounds x="520" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Begin_di" bpmnElement="Begin">
+        <di:waypoint x="136" y="118" />
+        <di:waypoint x="200" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Check_di" bpmnElement="Check">
+        <di:waypoint x="335" y="118" />
+        <di:waypoint x="390" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Abort_di" bpmnElement="Abort">
+        <di:waypoint x="415" y="143" />
+        <di:waypoint x="415" y="228" />
+        <di:waypoint x="520" y="228" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Success_di" bpmnElement="Success">
+        <di:waypoint x="440" y="118" />
+        <di:waypoint x="520" y="118" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

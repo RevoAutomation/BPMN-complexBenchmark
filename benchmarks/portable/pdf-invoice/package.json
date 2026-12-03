@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "name": "bpmn-pdf-invoice",
+  "operations": {
+    "inspect-cii": {
+      "steps": [
+        "sql/inspect-cii.sql"
+      ]
+    },
+    "record-01": {
+      "steps": [
+        "sql/record-01.sql"
+      ]
+    },
+    "record-02": {
+      "steps": [
+        "sql/record-02.sql"
+      ]
+    },
+    "record-03": {
+      "steps": [
+        "sql/record-03.sql"
+      ]
+    },
+    "record-04": {
+      "steps": [
+        "sql/record-04.sql"
+      ]
+    },
+    "record-05": {
+      "steps": [
+        "sql/record-05.sql"
+      ]
+    },
+    "record-06": {
+      "steps": [
+        "sql/record-06.sql"
+      ]
+    },
+    "record-07": {
+      "steps": [
+        "sql/record-07.sql"
+      ]
+    },
+    "record-08": {
+      "steps": [
+        "sql/record-08.sql"
+      ]
+    },
+    "record-09": {
+      "steps": [
+        "sql/record-09.sql"
+      ]
+    },
+    "record-10": {
+      "steps": [
+        "sql/record-10.sql"
+      ]
+    },
+    "record-11": {
+      "steps": [
+        "sql/record-11.sql"
+      ]
+    },
+    "record-12": {
+      "steps": [
+        "sql/record-12.sql"
+      ]
+    },
+    "record-13": {
+      "steps": [
+        "sql/record-13.sql"
+      ]
+    },
+    "record-14": {
+      "steps": [
+        "sql/record-14.sql"
+      ]
+    },
+    "reject-tax": {
+      "steps": [
+        "sql/reject-tax.sql"
+      ]
+    },
+    "mark-review": {
+      "steps": [
+        "sql/mark-review.sql"
+      ]
+    },
+    "import-cii": {
+      "steps": [
+        "sql/import-cii.sql"
+      ]
+    },
+    "check-tax-groups": {
+      "steps": [
+        "sql/check-tax-groups.sql"
+      ]
+    },
+    "book-invoice": {
+      "steps": [
+        "sql/book-invoice.sql"
+      ]
+    }
+  },
+  "processes": {
+    "BPMN-PDF-INVOICE": {
+      "model": "invoice.bpmn",
+      "tasks": {
+        "InspectCii": "inspect-cii",
+        "Case01": "record-01",
+        "Case02": "record-02",
+        "Case03": "record-03",
+        "Case04": "record-04",
+        "Case05": "record-05",
+        "Case06": "record-06",
+        "Case07": "record-07",
+        "Case08": "record-08",
+        "Case09": "record-09",
+        "Case10": "record-10",
+        "Case11": "record-11",
+        "Case12": "record-12",
+        "Case13": "record-13",
+        "Case14": "record-14",
+        "RejectTax": "reject-tax",
+        "MarkReview": "mark-review",
+        "ImportCii": "import-cii",
+        "CheckTaxGroups": "check-tax-groups",
+        "BookInvoice": "book-invoice"
+      }
+    }
+  }
+}

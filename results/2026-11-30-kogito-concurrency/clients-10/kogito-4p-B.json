@@ -1,0 +1,130 @@
+{
+  "engine": "kogito",
+  "benchmark": "B",
+  "synchronousCommit": "on",
+  "clients": 10,
+  "loadProcesses": 4,
+  "clientsPerProcess": [
+    3,
+    3,
+    2,
+    2
+  ],
+  "warmupSeconds": 60.0,
+  "measureSeconds": 60.0,
+  "measurementStartedAtMs": 1796043989826,
+  "measurementStoppedAtMs": 1796044049826,
+  "completed": 2677,
+  "completedPerSecond": 44.61666666666667,
+  "committed": 2677,
+  "counts": {
+    "B": 2677,
+    "expectedRollbacks": 0
+  },
+  "technicalErrors": 0,
+  "errors": [],
+  "latencyMs": {
+    "p(50)": 184.0,
+    "p(95)": 362.0,
+    "p(99)": 382.0
+  },
+  "loadCpuUsecByProcess": [
+    669334,
+    702529,
+    466201,
+    464868
+  ],
+  "witnessInstances": [
+    "241ca6cb-be8f-4e4f-b364-438bd8f88bca",
+    "59b9daf9-e797-4f40-91fa-9d5e699286a2",
+    "1d881b7e-c1a6-456d-b30a-94953bc54a62",
+    "8f6e61f3-7812-46bb-8069-faf67bdecd5a",
+    "cf738b89-0916-4efe-84fd-2a7fa9ba062d",
+    "e8c13c7b-4bbe-4cb4-a72a-abe52739803a",
+    "e72eb1b4-1713-4664-ba18-95cc2db83eb4",
+    "ef21be7f-d1f5-42bd-99dd-90a3386436a4",
+    "6788716b-f224-4728-b196-677811a1b87f",
+    "94ccb809-5b4a-48a2-8f12-5c5b6642b0f2"
+  ],
+  "resources": {
+    "window_seconds": 60.0,
+    "completed": 2677,
+    "completion_unit": "process_instance",
+    "additional_completion_counts": {},
+    "cpu_cycles_requested": true,
+    "services": {
+      "engine": {
+        "cpu_usec": 38460496,
+        "cpu_cycles": 105419751920,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 365.7303059895833,
+        "ram_sampled_peak_mib": 374.16796875,
+        "cpu_usec_per_completion": 14367.013821441913,
+        "cpu_cycles_per_completion": 39379810.205453865,
+        "ram_mib_seconds_per_completion": 8.197167859310795,
+        "sample_delays_ms": {
+          "start": 0,
+          "end": 0,
+          "max_abs": 0
+        }
+      },
+      "postgres": {
+        "cpu_usec": 12619505,
+        "cpu_cycles": 34276277236,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 171.68352864583332,
+        "ram_sampled_peak_mib": 184.2734375,
+        "cpu_usec_per_completion": 4714.047441165484,
+        "cpu_cycles_per_completion": 12803988.508031378,
+        "ram_mib_seconds_per_completion": 3.8479685165296975,
+        "sample_delays_ms": {
+          "start": 0,
+          "end": 0,
+          "max_abs": 1
+        }
+      },
+      "total": {
+        "cpu_usec": 51080001,
+        "cpu_cycles": 139696029156,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 537.4138346354167,
+        "ram_sampled_peak_mib": 558.19921875,
+        "cpu_usec_per_completion": 19081.061262607396,
+        "cpu_cycles_per_completion": 52183798.71348525,
+        "ram_mib_seconds_per_completion": 12.045136375840492
+      }
+    }
+  },
+  "exit_code": 0,
+  "benchmarkName": "BPMN-Simple-B",
+  "dataset": {
+    "reference_expected": 1254,
+    "reference_input": {
+      "age": 65,
+      "amount": 30000,
+      "country": "FR",
+      "customerType": "business"
+    },
+    "kafgres": {
+      "version": "0.3.1",
+      "storageEngine": "segment",
+      "fsyncBeforeAck": "on"
+    }
+  },
+  "postgres": {
+    "checkpoint_timeout": "5min",
+    "max_connections": "80",
+    "max_wal_size": "1GB",
+    "server_version": "16.15 (Debian 16.15-1.pgdg12+2)",
+    "shared_buffers": "128MB",
+    "synchronous_commit": "on"
+  },
+  "measuredUnit": "process_instance",
+  "measuredThroughput": 44.61666666666667,
+  "validation": {
+    "mode": "acknowledged Kafgres process events; aggregate retention audit",
+    "verifiedWitnesses": null,
+    "persistedInstances": null,
+    "retainedProcessEventRecords": 73021
+  }
+}

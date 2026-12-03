@@ -1,0 +1,12 @@
+*
+!benchmarks/
+!benchmarks/portable/
+!benchmarks/portable/warehouse/
+!benchmarks/portable/warehouse/*.bpmn
+!benchmarks/portable/broker/
+!benchmarks/portable/broker/*.bpmn
+!benchmarks/portable/kogito/
+!benchmarks/portable/kogito/export_models.py
+!benchmarks/portable/kogito/pom.xml
+!benchmarks/portable/kogito/src/
+!benchmarks/portable/kogito/src/**

@@ -1,0 +1,1084 @@
+{
+  "night": "2026-11-29/30",
+  "timeZone": "Europe/Berlin",
+  "cpu": "Intel Core i7-7820HQ",
+  "host": "WSL2",
+  "clients": 32,
+  "loadProcesses": 4,
+  "clientsPerProcess": 8,
+  "measurementSeconds": 300,
+  "warmupSeconds": {
+    "rapidoris": 120,
+    "cibseven": 300,
+    "operaton": 300,
+    "flowable": 300,
+    "kogito": 300
+  },
+  "configurations": {
+    "rapidoris": {
+      "image": "rapidoris-postgres:full-native-current",
+      "imageId": "sha256:41b60b6d53fb05b506d4a085e31af94ce41fb89ab1103b91d6558b2dfd4d6558",
+      "workspaceDigest": "b5155fff481c8428d21c1c284fdcb68efcbe09c8bedf8c63474b6ba5dd4b9ed9",
+      "transport": "PostgreSQL wire protocol",
+      "wslKernel": "6.18.58.1-microsoft-standard-WSL2"
+    },
+    "cibseven": {
+      "images": {
+        "api": "diefirma-bench-cibseven:2.2.0-feel1.19.6",
+        "postgres": "rapidoris-postgres:bench-current",
+        "worker": "bpmn-cib-worker:bench"
+      },
+      "imageIds": {
+        "api": "sha256:11c4ae7302d80b823bfcb8be959e6742055a6136e8028e83ccb0709f8f565805",
+        "postgres": "sha256:fd4e290c5a0599f5386ff1fc32b97fd5b64313783a7e0bd18175a6b04aa18a82",
+        "worker": "sha256:865baea0656fbef3d347c6b8c7fa3faa8d2098659b49a56bc2983d7a8a7f3d4a"
+      },
+      "workspaceDigest": "092d895790f0c1e7e34e834fb65510975c62a2577fbb2184cb942b5abcd46eab",
+      "clients": 32,
+      "poolSize": 32,
+      "externalWorkerProcesses": 8,
+      "warmupSeconds": 300,
+      "measureSeconds": 300,
+      "synchronousCommit": "on",
+      "historyLevel": "full",
+      "loadGenerator": "Python",
+      "transport": "cibseven HTTP REST"
+    },
+    "operaton": {
+      "images": {
+        "api": "rapidoris-bench-operaton:656f8f2",
+        "postgres": "rapidoris-postgres:bench-current",
+        "worker": "bpmn-cib-worker:bench"
+      },
+      "imageIds": {
+        "api": "sha256:962524ba2ce5814a5632a484166e3077d048996ed91b9b7dfa7b299959c25a5c",
+        "postgres": "sha256:fd4e290c5a0599f5386ff1fc32b97fd5b64313783a7e0bd18175a6b04aa18a82",
+        "worker": "sha256:865baea0656fbef3d347c6b8c7fa3faa8d2098659b49a56bc2983d7a8a7f3d4a"
+      },
+      "workspaceDigest": "092d895790f0c1e7e34e834fb65510975c62a2577fbb2184cb942b5abcd46eab",
+      "clients": 32,
+      "poolSize": 32,
+      "externalWorkerProcesses": 8,
+      "warmupSeconds": 300,
+      "measureSeconds": 300,
+      "synchronousCommit": "on",
+      "historyLevel": "full",
+      "loadGenerator": "Python",
+      "transport": "operaton HTTP REST"
+    },
+    "flowable": {
+      "images": {
+        "api": "rapidoris-bench-flowable:656f8f2",
+        "postgres": "rapidoris-postgres:bench-current",
+        "worker": "bpmn-cib-worker:bench"
+      },
+      "imageIds": {
+        "api": "sha256:ba9630dd8dac7a6a28be06a637bbd5ee88c7a9c81dbcc35521ec27fb94dc0ae6",
+        "postgres": "sha256:fd4e290c5a0599f5386ff1fc32b97fd5b64313783a7e0bd18175a6b04aa18a82",
+        "worker": "sha256:865baea0656fbef3d347c6b8c7fa3faa8d2098659b49a56bc2983d7a8a7f3d4a"
+      },
+      "workspaceDigest": "092d895790f0c1e7e34e834fb65510975c62a2577fbb2184cb942b5abcd46eab",
+      "clients": 32,
+      "poolSize": 32,
+      "externalWorkerProcesses": 8,
+      "warmupSeconds": 300,
+      "measureSeconds": 300,
+      "synchronousCommit": "on",
+      "historyLevel": "full",
+      "loadGenerator": "Python",
+      "transport": "flowable HTTP REST"
+    },
+    "kogito": {
+      "images": {
+        "api": "rapidoris-bench-kogito:656f8f2.full",
+        "postgres": "rapidoris-postgres:bench-current",
+        "worker": "bpmn-cib-worker:bench",
+        "kafka": "apache/kafka:4.0.1"
+      },
+      "imageIds": {
+        "api": "sha256:0668da42da7d51f4aa1bba1c8bc93c7ea6df039d10f2bc7de3848156abec2399",
+        "postgres": "sha256:fd4e290c5a0599f5386ff1fc32b97fd5b64313783a7e0bd18175a6b04aa18a82",
+        "worker": "sha256:865baea0656fbef3d347c6b8c7fa3faa8d2098659b49a56bc2983d7a8a7f3d4a",
+        "kafka": "sha256:9a129e03121d46d74349a480f8f17082df3dd411b28281c9eabb95cf096370b9"
+      },
+      "workspaceDigest": "092d895790f0c1e7e34e834fb65510975c62a2577fbb2184cb942b5abcd46eab",
+      "clients": 32,
+      "poolSize": 32,
+      "externalWorkerProcesses": 8,
+      "warmupSeconds": 300,
+      "measureSeconds": 300,
+      "synchronousCommit": "on",
+      "historyLevel": "kafka events",
+      "loadGenerator": "Python",
+      "transport": "kogito HTTP REST"
+    }
+  },
+  "results": [
+    {
+      "engine": "rapidoris",
+      "workload": "A",
+      "status": "completed",
+      "completions": 1017043,
+      "completionsPerSecond": 3390.1433333333334,
+      "measurementStartedAtMs": 1795987522520,
+      "latencyMs": {
+        "p(50)": 9.0,
+        "p(95)": 14.0,
+        "p(99)": 17.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "postgres": {
+          "cpu_usec": 783091271,
+          "cpu_cycles": 2347398682836,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1754.5042708333333,
+          "ram_sampled_peak_mib": 2126.61328125,
+          "cpu_usec_per_completion": 769.9686945389723,
+          "cpu_cycles_per_completion": 2308062.3757658233,
+          "ram_mib_seconds_per_completion": 0.5175310004100122,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 2
+          }
+        },
+        "total": {
+          "cpu_usec": 783091271,
+          "cpu_cycles": 2347398682836,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1754.5042708333333,
+          "ram_sampled_peak_mib": 2126.61328125,
+          "cpu_usec_per_completion": 769.9686945389723,
+          "cpu_cycles_per_completion": 2308062.3757658233,
+          "ram_mib_seconds_per_completion": 0.5175310004100122
+        }
+      },
+      "driverCpuUsecByProcess": [
+        160253463,
+        160083987,
+        159913264,
+        159959868
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "verifiedWitnesses": 32,
+        "persistedInstances": 1448137,
+        "historyEnabled": true
+      }
+    },
+    {
+      "engine": "rapidoris",
+      "workload": "B",
+      "status": "completed",
+      "completions": 924137,
+      "completionsPerSecond": 3080.4566666666665,
+      "measurementStartedAtMs": 1795987958078,
+      "latencyMs": {
+        "p(50)": 10.0,
+        "p(95)": 16.0,
+        "p(99)": 19.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "postgres": {
+          "cpu_usec": 844405442,
+          "cpu_cycles": 2590014736050,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1989.2779752604167,
+          "ram_sampled_peak_mib": 2203.87890625,
+          "cpu_usec_per_completion": 913.7232271838483,
+          "cpu_cycles_per_completion": 2802630.7095701178,
+          "ram_mib_seconds_per_completion": 0.6457737246513504,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 5
+          }
+        },
+        "total": {
+          "cpu_usec": 844405442,
+          "cpu_cycles": 2590014736050,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1989.2779752604167,
+          "ram_sampled_peak_mib": 2203.87890625,
+          "cpu_usec_per_completion": 913.7232271838483,
+          "cpu_cycles_per_completion": 2802630.7095701178,
+          "ram_mib_seconds_per_completion": 0.6457737246513504
+        }
+      },
+      "driverCpuUsecByProcess": [
+        164393631,
+        163939910,
+        163533517,
+        163672292
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "verifiedWitnesses": 32,
+        "persistedInstances": 1315803,
+        "historyEnabled": true
+      }
+    },
+    {
+      "engine": "rapidoris",
+      "workload": "BPMN-Warehouse",
+      "status": "completed",
+      "completions": 147814,
+      "completionsPerSecond": 492.7133333333333,
+      "measurementStartedAtMs": 1795988423403,
+      "latencyMs": {
+        "p(50)": 20.0,
+        "p(95)": 263.0,
+        "p(99)": 460.0
+      },
+      "completionUnit": "committed_workflow",
+      "services": {
+        "postgres": {
+          "cpu_usec": 618893905,
+          "cpu_cycles": 1784220444211,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2292.13869140625,
+          "ram_sampled_peak_mib": 2491.359375,
+          "cpu_usec_per_completion": 4186.977586696795,
+          "cpu_cycles_per_completion": 12070713.492707051,
+          "ram_mib_seconds_per_completion": 4.652073602107209,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 0
+          }
+        },
+        "total": {
+          "cpu_usec": 618893905,
+          "cpu_cycles": 1784220444211,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2292.13869140625,
+          "ram_sampled_peak_mib": 2491.359375,
+          "cpu_usec_per_completion": 4186.977586696795,
+          "cpu_cycles_per_completion": 12070713.492707051,
+          "ram_mib_seconds_per_completion": 4.652073602107209
+        }
+      },
+      "driverCpuUsecByProcess": [
+        23511975,
+        23931912,
+        23429883,
+        23888409
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 676,
+      "validation": {
+        "verifiedWitnesses": 32,
+        "persistedInstances": 222254,
+        "historyEnabled": true
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "A",
+      "status": "completed",
+      "completions": 139575,
+      "completionsPerSecond": 465.25,
+      "measurementStartedAtMs": 1795989493556,
+      "latencyMs": {
+        "p(50)": 66.0,
+        "p(95)": 115.0,
+        "p(99)": 154.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 743944330,
+          "cpu_cycles": 2072755016283,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 549.0562434895834,
+          "ram_sampled_peak_mib": 596.296875,
+          "cpu_usec_per_completion": 5330.068636933548,
+          "cpu_cycles_per_completion": 14850474.77186459,
+          "ram_mib_seconds_per_completion": 1.1801316356573526,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 6,
+            "max_abs": 6
+          }
+        },
+        "postgres": {
+          "cpu_usec": 1096206333,
+          "cpu_cycles": 3171887987421,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2185.3978450520835,
+          "ram_sampled_peak_mib": 2333.05078125,
+          "cpu_usec_per_completion": 7853.887393874261,
+          "cpu_cycles_per_completion": 22725330.37736701,
+          "ram_mib_seconds_per_completion": 4.697254906076482,
+          "sample_delays_ms": {
+            "start": 4,
+            "end": 0,
+            "max_abs": 16
+          }
+        },
+        "total": {
+          "cpu_usec": 1840150663,
+          "cpu_cycles": 5244643003704,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2734.454088541667,
+          "ram_sampled_peak_mib": 2822.90625,
+          "cpu_usec_per_completion": 13183.956030807809,
+          "cpu_cycles_per_completion": 37575805.1492316,
+          "ram_mib_seconds_per_completion": 5.877386541733835
+        }
+      },
+      "driverCpuUsecByProcess": [
+        35274922,
+        35506793,
+        35225844,
+        35094395
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 273059
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "B",
+      "status": "completed",
+      "completions": 101721,
+      "completionsPerSecond": 339.07,
+      "measurementStartedAtMs": 1795990122955,
+      "latencyMs": {
+        "p(50)": 91.0,
+        "p(95)": 153.0,
+        "p(99)": 203.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 719186682,
+          "cpu_cycles": 2035175935788,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 576.1126692708333,
+          "ram_sampled_peak_mib": 633.92578125,
+          "cpu_usec_per_completion": 7070.188869554959,
+          "cpu_cycles_per_completion": 20007431.46241189,
+          "ram_mib_seconds_per_completion": 1.6990965560823232,
+          "sample_delays_ms": {
+            "start": 5,
+            "end": 2,
+            "max_abs": 12
+          }
+        },
+        "postgres": {
+          "cpu_usec": 1188265549,
+          "cpu_cycles": 3493618584002,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2204.1525846354166,
+          "ram_sampled_peak_mib": 2309.6015625,
+          "cpu_usec_per_completion": 11681.614897612097,
+          "cpu_cycles_per_completion": 34345106.556188,
+          "ram_mib_seconds_per_completion": 6.500582725205464,
+          "sample_delays_ms": {
+            "start": 1,
+            "end": 3,
+            "max_abs": 10
+          }
+        },
+        "total": {
+          "cpu_usec": 1907452231,
+          "cpu_cycles": 5528794519790,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2780.26525390625,
+          "ram_sampled_peak_mib": 2846.8359375,
+          "cpu_usec_per_completion": 18751.803767167054,
+          "cpu_cycles_per_completion": 54352538.0185999,
+          "ram_mib_seconds_per_completion": 8.199679281287787
+        }
+      },
+      "driverCpuUsecByProcess": [
+        30030045,
+        30313798,
+        30366293,
+        30078251
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 195320
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "BPMN-Warehouse",
+      "status": "completed",
+      "completions": 18999,
+      "completionsPerSecond": 63.33,
+      "measurementStartedAtMs": 1795990780753,
+      "latencyMs": {
+        "p(50)": 436.0,
+        "p(95)": 959.6499999999978,
+        "p(99)": 1798.0
+      },
+      "completionUnit": "committed_workflow",
+      "services": {
+        "engine": {
+          "cpu_usec": 752724072,
+          "cpu_cycles": 2182597681366,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 536.7513151041667,
+          "ram_sampled_peak_mib": 574.46484375,
+          "cpu_usec_per_completion": 39619.14163903363,
+          "cpu_cycles_per_completion": 114879608.47234064,
+          "ram_mib_seconds_per_completion": 8.475466842004842,
+          "sample_delays_ms": {
+            "start": 3,
+            "end": 0,
+            "max_abs": 15
+          }
+        },
+        "postgres": {
+          "cpu_usec": 840301750,
+          "cpu_cycles": 2464626709780,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2001.53861328125,
+          "ram_sampled_peak_mib": 2129.9375,
+          "cpu_usec_per_completion": 44228.73572293278,
+          "cpu_cycles_per_completion": 129724022.83172798,
+          "ram_mib_seconds_per_completion": 31.60490467837123,
+          "sample_delays_ms": {
+            "start": 2,
+            "end": 0,
+            "max_abs": 11
+          }
+        },
+        "external_workers": {
+          "cpu_usec": 59966560,
+          "cpu_cycles": 178286255999,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 183.05693359375,
+          "ram_sampled_peak_mib": 214.27734375,
+          "cpu_usec_per_completion": 3156.3008579398916,
+          "cpu_cycles_per_completion": 9383981.051581662,
+          "ram_mib_seconds_per_completion": 2.890524768573346,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 8
+          }
+        },
+        "total": {
+          "cpu_usec": 1652992382,
+          "cpu_cycles": 4825510647145,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2721.3468619791665,
+          "ram_sampled_peak_mib": 2817.3046875,
+          "cpu_usec_per_completion": 87004.17821990632,
+          "cpu_cycles_per_completion": 253987612.3556503,
+          "ram_mib_seconds_per_completion": 42.97089628894942
+        }
+      },
+      "driverCpuUsecByProcess": [
+        47321171,
+        47407181,
+        47224373,
+        47764258
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 89,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 36983
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "A",
+      "status": "completed",
+      "initialAttempt": {
+        "status": "failed",
+        "symptom": "Malformed HTTP response during readiness check.",
+        "cause": "Docker Desktop could not bind the published port in WSL.",
+        "port": 50494
+      },
+      "sourceRun": "operaton-rerun",
+      "completions": 119785,
+      "completionsPerSecond": 399.28333333333336,
+      "measurementStartedAtMs": 1796023053565,
+      "latencyMs": {
+        "p(50)": 74.0,
+        "p(95)": 143.0,
+        "p(99)": 215.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 726488284,
+          "cpu_cycles": 1925413187024,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 572.9401822916667,
+          "ram_sampled_peak_mib": 607.21875,
+          "cpu_usec_per_completion": 6064.935375881788,
+          "cpu_cycles_per_completion": 16073908.978786994,
+          "ram_mib_seconds_per_completion": 1.434921356492883,
+          "sample_delays_ms": {
+            "start": 12,
+            "end": 0,
+            "max_abs": 27
+          }
+        },
+        "postgres": {
+          "cpu_usec": 1068131080,
+          "cpu_cycles": 2889665601502,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2038.35865234375,
+          "ram_sampled_peak_mib": 2133.80859375,
+          "cpu_usec_per_completion": 8917.068748173811,
+          "cpu_cycles_per_completion": 24123768.430955462,
+          "ram_mib_seconds_per_completion": 5.105043166532746,
+          "sample_delays_ms": {
+            "start": 31,
+            "end": 10,
+            "max_abs": 45
+          }
+        },
+        "total": {
+          "cpu_usec": 1794619364,
+          "cpu_cycles": 4815078788526,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2611.298834635417,
+          "ram_sampled_peak_mib": 2687.80078125,
+          "cpu_usec_per_completion": 14982.0041240556,
+          "cpu_cycles_per_completion": 40197677.40974245,
+          "ram_mib_seconds_per_completion": 6.539964523025629
+        }
+      },
+      "driverCpuUsecByProcess": [
+        34590107,
+        34570792,
+        34456176,
+        34381494
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 210454
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "B",
+      "status": "completed",
+      "completions": 101354,
+      "completionsPerSecond": 337.8466666666667,
+      "measurementStartedAtMs": 1795992059741,
+      "latencyMs": {
+        "p(50)": 91.0,
+        "p(95)": 155.0,
+        "p(99)": 208.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 720415992,
+          "cpu_cycles": 2041586768115,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 617.3103841145834,
+          "ram_sampled_peak_mib": 685.84765625,
+          "cpu_usec_per_completion": 7107.918700791286,
+          "cpu_cycles_per_completion": 20143129.704945043,
+          "ram_mib_seconds_per_completion": 1.8271909863880558,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 2,
+            "max_abs": 12
+          }
+        },
+        "postgres": {
+          "cpu_usec": 1188073194,
+          "cpu_cycles": 3491925917147,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2114.9810286458332,
+          "ram_sampled_peak_mib": 2229.046875,
+          "cpu_usec_per_completion": 11722.015845452572,
+          "cpu_cycles_per_completion": 34452768.68349547,
+          "ram_mib_seconds_per_completion": 6.2601802454145865,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 17,
+            "max_abs": 17
+          }
+        },
+        "total": {
+          "cpu_usec": 1908489186,
+          "cpu_cycles": 5533512685262,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2732.2914127604167,
+          "ram_sampled_peak_mib": 2817.91796875,
+          "cpu_usec_per_completion": 18829.934546243858,
+          "cpu_cycles_per_completion": 54595898.38844051,
+          "ram_mib_seconds_per_completion": 8.087371231802642
+        }
+      },
+      "driverCpuUsecByProcess": [
+        29913969,
+        29726868,
+        29962144,
+        29863412
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 197963
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "BPMN-Warehouse",
+      "status": "completed",
+      "completions": 20692,
+      "completionsPerSecond": 68.97333333333333,
+      "measurementStartedAtMs": 1795992718804,
+      "latencyMs": {
+        "p(50)": 410.0,
+        "p(95)": 865.5,
+        "p(99)": 1557.4500000000044
+      },
+      "completionUnit": "committed_workflow",
+      "services": {
+        "engine": {
+          "cpu_usec": 672521409,
+          "cpu_cycles": 1982236823589,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 711.8387044270834,
+          "ram_sampled_peak_mib": 746.046875,
+          "cpu_usec_per_completion": 32501.517929634643,
+          "cpu_cycles_per_completion": 95797256.11777498,
+          "ram_mib_seconds_per_completion": 10.320491558482747,
+          "sample_delays_ms": {
+            "start": 10,
+            "end": 2,
+            "max_abs": 10
+          }
+        },
+        "postgres": {
+          "cpu_usec": 881284686,
+          "cpu_cycles": 2645456866239,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1878.3975065104166,
+          "ram_sampled_peak_mib": 1941.9375,
+          "cpu_usec_per_completion": 42590.59955538372,
+          "cpu_cycles_per_completion": 127849258.95220375,
+          "ram_mib_seconds_per_completion": 27.233677360966798,
+          "sample_delays_ms": {
+            "start": 21,
+            "end": 4,
+            "max_abs": 21
+          }
+        },
+        "external_workers": {
+          "cpu_usec": 63455053,
+          "cpu_cycles": 192412116619,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 180.27305338541666,
+          "ram_sampled_peak_mib": 197.0859375,
+          "cpu_usec_per_completion": 3066.646675043495,
+          "cpu_cycles_per_completion": 9298865.098540498,
+          "ram_mib_seconds_per_completion": 2.6136630589418615,
+          "sample_delays_ms": {
+            "start": 15,
+            "end": 0,
+            "max_abs": 15
+          }
+        },
+        "total": {
+          "cpu_usec": 1617261148,
+          "cpu_cycles": 4820105806447,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2770.509264322917,
+          "ram_sampled_peak_mib": 2824.9765625,
+          "cpu_usec_per_completion": 78158.76416006187,
+          "cpu_cycles_per_completion": 232945380.16851923,
+          "ram_mib_seconds_per_completion": 40.167831978391405
+        }
+      },
+      "driverCpuUsecByProcess": [
+        49105922,
+        48673993,
+        48716143,
+        48497455
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 94,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 39890
+      }
+    },
+    {
+      "engine": "flowable",
+      "workload": "A",
+      "status": "completed",
+      "completions": 202568,
+      "completionsPerSecond": 675.2266666666667,
+      "measurementStartedAtMs": 1795993429837,
+      "latencyMs": {
+        "p(50)": 45.0,
+        "p(95)": 78.0,
+        "p(99)": 103.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 957496362,
+          "cpu_cycles": 2766711234660,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 583.8934114583334,
+          "ram_sampled_peak_mib": 603.23046875,
+          "cpu_usec_per_completion": 4726.789828600766,
+          "cpu_cycles_per_completion": 13658185.076912444,
+          "ram_mib_seconds_per_completion": 0.8647368954499229,
+          "sample_delays_ms": {
+            "start": 6,
+            "end": 0,
+            "max_abs": 11
+          }
+        },
+        "postgres": {
+          "cpu_usec": 732747653,
+          "cpu_cycles": 2057751174495,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1934.0710677083334,
+          "ram_sampled_peak_mib": 2148.3828125,
+          "cpu_usec_per_completion": 3617.2922327317247,
+          "cpu_cycles_per_completion": 10158323.005089648,
+          "ram_mib_seconds_per_completion": 2.86432862205531,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 4
+          }
+        },
+        "total": {
+          "cpu_usec": 1690244015,
+          "cpu_cycles": 4824462409155,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2517.9644791666665,
+          "ram_sampled_peak_mib": 2709.95703125,
+          "cpu_usec_per_completion": 8344.08206133249,
+          "cpu_cycles_per_completion": 23816508.082002092,
+          "ram_mib_seconds_per_completion": 3.7290655175052327
+        }
+      },
+      "driverCpuUsecByProcess": [
+        51837714,
+        51871639,
+        51572601,
+        51990086
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 391200
+      }
+    },
+    {
+      "engine": "flowable",
+      "workload": "B",
+      "status": "completed",
+      "completions": 134569,
+      "completionsPerSecond": 448.56333333333333,
+      "measurementStartedAtMs": 1795994055879,
+      "latencyMs": {
+        "p(50)": 67.0,
+        "p(95)": 119.0,
+        "p(99)": 159.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 1082566110,
+          "cpu_cycles": 3128103040280,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 680.6956901041667,
+          "ram_sampled_peak_mib": 706.2734375,
+          "cpu_usec_per_completion": 8044.69164517831,
+          "cpu_cycles_per_completion": 23245346.552920807,
+          "ram_mib_seconds_per_completion": 1.517501854299653,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 3,
+            "max_abs": 17
+          }
+        },
+        "postgres": {
+          "cpu_usec": 731161180,
+          "cpu_cycles": 2045036299635,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1911.6029622395833,
+          "ram_sampled_peak_mib": 2054.58984375,
+          "cpu_usec_per_completion": 5433.355230402247,
+          "cpu_cycles_per_completion": 15196934.655344099,
+          "ram_mib_seconds_per_completion": 4.261612174214529,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 2
+          }
+        },
+        "total": {
+          "cpu_usec": 1813727290,
+          "cpu_cycles": 5173139339915,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 2592.29865234375,
+          "ram_sampled_peak_mib": 2718.59375,
+          "cpu_usec_per_completion": 13478.046875580558,
+          "cpu_cycles_per_completion": 38442281.2082649,
+          "ram_mib_seconds_per_completion": 5.779114028514182
+        }
+      },
+      "driverCpuUsecByProcess": [
+        43158865,
+        43076325,
+        42799385,
+        42852099
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 258068
+      }
+    },
+    {
+      "engine": "flowable",
+      "workload": "BPMN-Warehouse",
+      "status": "no_adapter"
+    },
+    {
+      "engine": "kogito",
+      "workload": "A",
+      "status": "completed",
+      "completions": 7769,
+      "completionsPerSecond": 25.89666666666667,
+      "measurementStartedAtMs": 1795994692079,
+      "latencyMs": {
+        "p(50)": 1233.0,
+        "p(95)": 1336.0,
+        "p(99)": 1384.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 71660198,
+          "cpu_cycles": 157004727558,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 540.0212760416666,
+          "ram_sampled_peak_mib": 543.1015625,
+          "cpu_usec_per_completion": 9223.863817737161,
+          "cpu_cycles_per_completion": 20209129.56081864,
+          "ram_mib_seconds_per_completion": 20.852926092482946,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 0
+          }
+        },
+        "postgres": {
+          "cpu_usec": 11325840,
+          "cpu_cycles": 25218206182,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 179.86736328125,
+          "ram_sampled_peak_mib": 182.8671875,
+          "cpu_usec_per_completion": 1457.8246878620157,
+          "cpu_cycles_per_completion": 3246004.142360664,
+          "ram_mib_seconds_per_completion": 6.945579737981078,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 0
+          }
+        },
+        "kafka": {
+          "cpu_usec": 26477334,
+          "cpu_cycles": 57486899853,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 857.11765625,
+          "ram_sampled_peak_mib": 880.53125,
+          "cpu_usec_per_completion": 3408.074913116231,
+          "cpu_cycles_per_completion": 7399523.729308791,
+          "ram_mib_seconds_per_completion": 33.0976054672416,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 0
+          }
+        },
+        "total": {
+          "cpu_usec": 109463372,
+          "cpu_cycles": 239709833593,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1577.0062955729168,
+          "ram_sampled_peak_mib": 1593.1640625,
+          "cpu_usec_per_completion": 14089.763418715407,
+          "cpu_cycles_per_completion": 30854657.432488095,
+          "ram_mib_seconds_per_completion": 60.89611129770562
+        }
+      },
+      "driverCpuUsecByProcess": [
+        1393772,
+        1386635,
+        1388158,
+        1383804
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "acknowledged Kafka process events; no per-instance history audit",
+        "verifiedWitnesses": null,
+        "persistedInstances": null,
+        "retainedProcessEventRecords": 319904
+      }
+    },
+    {
+      "engine": "kogito",
+      "workload": "B",
+      "status": "completed",
+      "completions": 9742,
+      "completionsPerSecond": 32.473333333333336,
+      "measurementStartedAtMs": 1795995327760,
+      "latencyMs": {
+        "p(50)": 988.0,
+        "p(95)": 1053.0,
+        "p(99)": 1078.0
+      },
+      "completionUnit": "process_instance",
+      "services": {
+        "engine": {
+          "cpu_usec": 83932380,
+          "cpu_cycles": 193675041716,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 410.18423828125,
+          "ram_sampled_peak_mib": 412.4921875,
+          "cpu_usec_per_completion": 8615.518374050504,
+          "cpu_cycles_per_completion": 19880418.981318004,
+          "ram_mib_seconds_per_completion": 12.631417725762164,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 0
+          }
+        },
+        "postgres": {
+          "cpu_usec": 14334749,
+          "cpu_cycles": 32357478231,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 167.35506510416667,
+          "ram_sampled_peak_mib": 172.31640625,
+          "cpu_usec_per_completion": 1471.4380004105933,
+          "cpu_cycles_per_completion": 3321441.0009238347,
+          "ram_mib_seconds_per_completion": 5.1536152259546295,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 0
+          }
+        },
+        "kafka": {
+          "cpu_usec": 26387988,
+          "cpu_cycles": 58812603709,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 712.4668359375,
+          "ram_sampled_peak_mib": 748.6875,
+          "cpu_usec_per_completion": 2708.6828166700884,
+          "cpu_cycles_per_completion": 6037015.3673783615,
+          "ram_mib_seconds_per_completion": 21.9400585897403,
+          "sample_delays_ms": {
+            "start": 0,
+            "end": 0,
+            "max_abs": 0
+          }
+        },
+        "total": {
+          "cpu_usec": 124655117,
+          "cpu_cycles": 284845123656,
+          "pmu_running_fraction": 1.0,
+          "ram_mean_mib": 1290.0061393229166,
+          "ram_sampled_peak_mib": 1324.46875,
+          "cpu_usec_per_completion": 12795.639191131184,
+          "cpu_cycles_per_completion": 29238875.3496202,
+          "ram_mib_seconds_per_completion": 39.72509154145709
+        }
+      },
+      "driverCpuUsecByProcess": [
+        1862655,
+        1859705,
+        1891268,
+        1893432
+      ],
+      "additionalCompletionCounts": {},
+      "expectedRollbacks": 0,
+      "validation": {
+        "mode": "acknowledged Kafka process events; no per-instance history audit",
+        "verifiedWitnesses": null,
+        "persistedInstances": null,
+        "retainedProcessEventRecords": 326170
+      }
+    },
+    {
+      "engine": "kogito",
+      "workload": "BPMN-Warehouse",
+      "status": "no_adapter"
+    }
+  ],
+  "followUpRuns": {
+    "operaton-rerun": {
+      "date": "2026-11-30",
+      "startedAt": "2026-11-30T07:12:05.102421+00:00",
+      "finishedAt": "2026-11-30T07:33:20.840085+00:00",
+      "workloads": [
+        "A"
+      ],
+      "configuration": {
+        "images": {
+          "api": "rapidoris-bench-operaton:656f8f2",
+          "postgres": "rapidoris-postgres:bench-current",
+          "worker": "bpmn-cib-worker:bench"
+        },
+        "imageIds": {
+          "api": "sha256:962524ba2ce5814a5632a484166e3077d048996ed91b9b7dfa7b299959c25a5c",
+          "postgres": "sha256:fd4e290c5a0599f5386ff1fc32b97fd5b64313783a7e0bd18175a6b04aa18a82",
+          "worker": "sha256:865baea0656fbef3d347c6b8c7fa3faa8d2098659b49a56bc2983d7a8a7f3d4a"
+        },
+        "workspaceDigest": "1cc1bddc16b98851cec3c6ddd2c4ef481480314b3f530cd2cf605e4f3aa6b974",
+        "clients": 32,
+        "poolSize": 32,
+        "externalWorkerProcesses": 8,
+        "warmupSeconds": 300,
+        "measureSeconds": 300,
+        "synchronousCommit": "on",
+        "historyLevel": "full",
+        "loadGenerator": "Python",
+        "transport": "operaton HTTP REST"
+      },
+      "changes": [
+        "Retry malformed HTTP responses during service readiness checks."
+      ]
+    }
+  }
+}

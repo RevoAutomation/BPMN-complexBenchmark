@@ -1,0 +1,8 @@
+**
+!docker/
+!docker/**
+!.rapidoris/
+!.rapidoris/api/
+!.rapidoris/api/rapidoris
+!.rapidoris/postgres/
+!.rapidoris/postgres/**

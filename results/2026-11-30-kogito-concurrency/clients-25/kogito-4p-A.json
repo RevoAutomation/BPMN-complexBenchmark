@@ -1,0 +1,142 @@
+{
+  "engine": "kogito",
+  "benchmark": "A",
+  "synchronousCommit": "on",
+  "clients": 25,
+  "loadProcesses": 4,
+  "clientsPerProcess": [
+    7,
+    6,
+    6,
+    6
+  ],
+  "warmupSeconds": 60.0,
+  "measureSeconds": 60.0,
+  "measurementStartedAtMs": 1796044132876,
+  "measurementStoppedAtMs": 1796044192876,
+  "completed": 4861,
+  "completedPerSecond": 81.01666666666667,
+  "committed": 4861,
+  "counts": {
+    "A": 4861,
+    "expectedRollbacks": 0
+  },
+  "technicalErrors": 0,
+  "errors": [],
+  "latencyMs": {
+    "p(50)": 252.0,
+    "p(95)": 470.0,
+    "p(99)": 511.0
+  },
+  "loadCpuUsecByProcess": [
+    1099405,
+    953126,
+    971742,
+    976349
+  ],
+  "witnessInstances": [
+    "71f59ddb-2ab6-4660-83bd-1616f1238457",
+    "bcb9505e-df63-41cf-836d-9066144d7cec",
+    "7c482c71-8f4d-41df-b09e-347a4a4e167b",
+    "6b8c760f-979c-44a2-8dd3-ad67879dfc45",
+    "42887a86-212c-4364-9b9e-a5e8d3ffc55e",
+    "63125030-af46-4a50-9400-e4e36a31c3b3",
+    "740bcca3-9b65-4211-a7d6-07db40e2fe28",
+    "4dd3459c-0cb6-45a4-9597-de0ae6c4ab3d",
+    "cac9c01a-ffd2-48b2-b3de-ff76dc595d2e",
+    "edce5aaf-dcc4-44ff-b1a1-2536fbf42b75",
+    "882ba07b-99f4-4811-aa3c-ee076caa3e69",
+    "985c7d76-e356-4260-a81c-02344aabc3b3",
+    "fb2af040-73e3-47e5-b2bb-d841c23f3591",
+    "44bf4d89-eb86-42aa-a165-7f855227d253",
+    "3cd9caf3-75e1-4fe4-8f85-1ba69bb6516f",
+    "e638f61f-1734-435d-a02c-46fd17092b65",
+    "b9d8f63a-e1a0-4917-bbb4-7c801d30c165",
+    "5861c763-5106-4d2c-89d6-6d6c35f91427",
+    "9b156789-8a67-46c4-821a-2a4c9c072e5d",
+    "647be541-b6c9-43ba-8faf-ee4f74685a14",
+    "cd480e8f-8dc6-43cc-b2ea-28bcd51ed9c1",
+    "dae44d6d-96c9-493d-8ee7-19717dd22af1",
+    "8aaf0cc2-c428-47d1-ba7d-fa503f998c7d",
+    "4c76a284-0743-4046-a59a-1ccd9669ae0f",
+    "fe4e371d-880b-4eb8-a43d-c6d52b211c5b"
+  ],
+  "resources": {
+    "window_seconds": 60.0,
+    "completed": 4861,
+    "completion_unit": "process_instance",
+    "additional_completion_counts": {},
+    "cpu_cycles_requested": true,
+    "services": {
+      "engine": {
+        "cpu_usec": 45527657,
+        "cpu_cycles": 119944627970,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 425.2856770833333,
+        "ram_sampled_peak_mib": 428.3046875,
+        "cpu_usec_per_completion": 9365.903517794692,
+        "cpu_cycles_per_completion": 24674887.46554207,
+        "ram_mib_seconds_per_completion": 5.249360342522115,
+        "sample_delays_ms": {
+          "start": 0,
+          "end": 0,
+          "max_abs": 0
+        }
+      },
+      "postgres": {
+        "cpu_usec": 16676123,
+        "cpu_cycles": 45612902002,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 266.0498372395833,
+        "ram_sampled_peak_mib": 294.42578125,
+        "cpu_usec_per_completion": 3430.5951450318867,
+        "cpu_cycles_per_completion": 9383440.033326477,
+        "ram_mib_seconds_per_completion": 3.283890194275869,
+        "sample_delays_ms": {
+          "start": 0,
+          "end": 0,
+          "max_abs": 0
+        }
+      },
+      "total": {
+        "cpu_usec": 62203780,
+        "cpu_cycles": 165557529972,
+        "pmu_running_fraction": 1.0,
+        "ram_mean_mib": 691.3355143229167,
+        "ram_sampled_peak_mib": 722.1640625,
+        "cpu_usec_per_completion": 12796.49866282658,
+        "cpu_cycles_per_completion": 34058327.49886855,
+        "ram_mib_seconds_per_completion": 8.533250536797985
+      }
+    }
+  },
+  "exit_code": 0,
+  "benchmarkName": "BPMN-Simple-A",
+  "dataset": {
+    "reference_expected": 3,
+    "reference_input": {
+      "counter": 0
+    },
+    "kafgres": {
+      "version": "0.3.1",
+      "storageEngine": "segment",
+      "fsyncBeforeAck": "on"
+    }
+  },
+  "postgres": {
+    "checkpoint_timeout": "5min",
+    "max_connections": "80",
+    "max_wal_size": "1GB",
+    "server_version": "16.15 (Debian 16.15-1.pgdg12+2)",
+    "shared_buffers": "128MB",
+    "synchronous_commit": "on"
+  },
+  "measuredUnit": "process_instance",
+  "measuredThroughput": 81.01666666666667,
+  "validation": {
+    "mode": "acknowledged Kafgres process events; aggregate retention audit",
+    "verifiedWitnesses": null,
+    "persistedInstances": null,
+    "retainedProcessEventRecords": 168368
+  }
+}

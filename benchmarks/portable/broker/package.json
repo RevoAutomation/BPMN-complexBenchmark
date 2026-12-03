@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "name": "bpmn-broker",
+  "schema": "schema.sql",
+  "operations": {
+    "trade-order": {
+      "steps": [
+        "sql/trade_order.sql"
+      ],
+      "outcomes": {
+        "P2002": "rolled_back",
+        "P2003": "unauthorized"
+      }
+    },
+    "market-feed": {
+      "steps": [
+        "sql/market_feed.sql"
+      ]
+    },
+    "trade-result": {
+      "steps": [
+        "sql/trade_result.sql"
+      ]
+    },
+    "trade-status": {
+      "steps": [
+        "sql/trade_status.sql"
+      ]
+    }
+  },
+  "processes": {
+    "BPMN-BROKER-TRADE-ORDER": {
+      "model": "trade-order.bpmn",
+      "tasks": {
+        "Work": "trade-order"
+      }
+    },
+    "BPMN-BROKER-MARKET-FEED": {
+      "model": "market-feed.bpmn",
+      "tasks": {
+        "Work": "market-feed"
+      }
+    },
+    "BPMN-BROKER-TRADE-RESULT": {
+      "model": "trade-result.bpmn",
+      "tasks": {
+        "Work": "trade-result"
+      }
+    },
+    "BPMN-BROKER-TRADE-STATUS": {
+      "model": "trade-status.bpmn",
+      "tasks": {
+        "Work": "trade-status"
+      }
+    }
+  }
+}

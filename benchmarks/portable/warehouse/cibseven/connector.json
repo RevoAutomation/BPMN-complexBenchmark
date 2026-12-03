@@ -1,0 +1,36 @@
+{
+  "operations": {
+    "new-order": "p_5d0cab53f973b010ca188665_op0",
+    "payment": "p_5d0cab53f973b010ca188665_op1",
+    "order-status": "p_5d0cab53f973b010ca188665_op2",
+    "delivery": "p_5d0cab53f973b010ca188665_op3",
+    "stock-level": "p_5d0cab53f973b010ca188665_op4"
+  },
+  "topics": {
+    "benchmark-5d0cab53f973b010ca188665-0-Work": {
+      "operation": "new-order",
+      "process": "BPMN-WAREHOUSE-NEW-ORDER",
+      "node": "Work"
+    },
+    "benchmark-5d0cab53f973b010ca188665-1-Work": {
+      "operation": "payment",
+      "process": "BPMN-WAREHOUSE-PAYMENT",
+      "node": "Work"
+    },
+    "benchmark-5d0cab53f973b010ca188665-2-Work": {
+      "operation": "order-status",
+      "process": "BPMN-WAREHOUSE-ORDER-STATUS",
+      "node": "Work"
+    },
+    "benchmark-5d0cab53f973b010ca188665-3-Work": {
+      "operation": "delivery",
+      "process": "BPMN-WAREHOUSE-DELIVERY",
+      "node": "Work"
+    },
+    "benchmark-5d0cab53f973b010ca188665-4-Work": {
+      "operation": "stock-level",
+      "process": "BPMN-WAREHOUSE-STOCK-LEVEL",
+      "node": "Work"
+    }
+  }
+}

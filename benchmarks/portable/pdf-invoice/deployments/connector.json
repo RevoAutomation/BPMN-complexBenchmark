@@ -1,0 +1,126 @@
+{
+  "operations": {
+    "inspect-cii": "p_b6726da805263170d7835548_op0",
+    "record-01": "p_b6726da805263170d7835548_op1",
+    "record-02": "p_b6726da805263170d7835548_op2",
+    "record-03": "p_b6726da805263170d7835548_op3",
+    "record-04": "p_b6726da805263170d7835548_op4",
+    "record-05": "p_b6726da805263170d7835548_op5",
+    "record-06": "p_b6726da805263170d7835548_op6",
+    "record-07": "p_b6726da805263170d7835548_op7",
+    "record-08": "p_b6726da805263170d7835548_op8",
+    "record-09": "p_b6726da805263170d7835548_op9",
+    "record-10": "p_b6726da805263170d7835548_op10",
+    "record-11": "p_b6726da805263170d7835548_op11",
+    "record-12": "p_b6726da805263170d7835548_op12",
+    "record-13": "p_b6726da805263170d7835548_op13",
+    "record-14": "p_b6726da805263170d7835548_op14",
+    "reject-tax": "p_b6726da805263170d7835548_op15",
+    "mark-review": "p_b6726da805263170d7835548_op16",
+    "import-cii": "p_b6726da805263170d7835548_op17",
+    "check-tax-groups": "p_b6726da805263170d7835548_op18",
+    "book-invoice": "p_b6726da805263170d7835548_op19"
+  },
+  "topics": {
+    "benchmark-b6726da805263170d7835548-0-InspectCii": {
+      "operation": "inspect-cii",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "InspectCii"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case01": {
+      "operation": "record-01",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case01"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case02": {
+      "operation": "record-02",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case02"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case03": {
+      "operation": "record-03",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case03"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case04": {
+      "operation": "record-04",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case04"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case05": {
+      "operation": "record-05",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case05"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case06": {
+      "operation": "record-06",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case06"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case07": {
+      "operation": "record-07",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case07"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case08": {
+      "operation": "record-08",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case08"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case09": {
+      "operation": "record-09",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case09"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case10": {
+      "operation": "record-10",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case10"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case11": {
+      "operation": "record-11",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case11"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case12": {
+      "operation": "record-12",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case12"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case13": {
+      "operation": "record-13",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case13"
+    },
+    "benchmark-b6726da805263170d7835548-0-Case14": {
+      "operation": "record-14",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "Case14"
+    },
+    "benchmark-b6726da805263170d7835548-0-RejectTax": {
+      "operation": "reject-tax",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "RejectTax"
+    },
+    "benchmark-b6726da805263170d7835548-0-MarkReview": {
+      "operation": "mark-review",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "MarkReview"
+    },
+    "benchmark-b6726da805263170d7835548-0-ImportCii": {
+      "operation": "import-cii",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "ImportCii"
+    },
+    "benchmark-b6726da805263170d7835548-0-CheckTaxGroups": {
+      "operation": "check-tax-groups",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "CheckTaxGroups"
+    },
+    "benchmark-b6726da805263170d7835548-0-BookInvoice": {
+      "operation": "book-invoice",
+      "process": "BPMN-PDF-INVOICE",
+      "node": "BookInvoice"
+    }
+  }
+}

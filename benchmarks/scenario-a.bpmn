@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+    xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+    xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+    xmlns:df="urn:rapidoris:workflow" id="BenchmarkScenarioA" targetNamespace="urn:diefirma:benchmarks">
+    <bpmn:process id="ScenarioA" name="BPMN-Simple-A" isExecutable="true">
+        <bpmn:startEvent id="Start" name="Start">
+            <bpmn:outgoing>toTask1</bpmn:outgoing>
+        </bpmn:startEvent>
+        <bpmn:serviceTask id="Task1" name="Increment counter (1)" df:action="increment_counter">
+            <bpmn:incoming>toTask1</bpmn:incoming>
+            <bpmn:outgoing>toTask2</bpmn:outgoing>
+        </bpmn:serviceTask>
+        <bpmn:serviceTask id="Task2" name="Increment counter (2)" df:action="increment_counter">
+            <bpmn:incoming>toTask2</bpmn:incoming>
+            <bpmn:outgoing>toTask3</bpmn:outgoing>
+        </bpmn:serviceTask>
+        <bpmn:serviceTask id="Task3" name="Increment counter (3)" df:action="increment_counter">
+            <bpmn:incoming>toTask3</bpmn:incoming>
+            <bpmn:outgoing>toEnd</bpmn:outgoing>
+        </bpmn:serviceTask>
+        <bpmn:endEvent id="End" name="End">
+            <bpmn:incoming>toEnd</bpmn:incoming>
+        </bpmn:endEvent>
+        <bpmn:sequenceFlow id="toTask1" sourceRef="Start" targetRef="Task1" />
+        <bpmn:sequenceFlow id="toTask2" sourceRef="Task1" targetRef="Task2" />
+        <bpmn:sequenceFlow id="toTask3" sourceRef="Task2" targetRef="Task3" />
+        <bpmn:sequenceFlow id="toEnd" sourceRef="Task3" targetRef="End" />
+    </bpmn:process>
+    <bpmndi:BPMNDiagram id="ScenarioADiagram">
+        <bpmndi:BPMNPlane id="ScenarioAPlane" bpmnElement="ScenarioA">
+            <bpmndi:BPMNShape id="StartShape" bpmnElement="Start"><dc:Bounds x="45" y="122" width="36" height="36" /></bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="Task1Shape" bpmnElement="Task1"><dc:Bounds x="138" y="106" width="154" height="68" /></bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="Task2Shape" bpmnElement="Task2"><dc:Bounds x="346" y="106" width="154" height="68" /></bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="Task3Shape" bpmnElement="Task3"><dc:Bounds x="554" y="106" width="154" height="68" /></bpmndi:BPMNShape>
+            <bpmndi:BPMNShape id="EndShape" bpmnElement="End"><dc:Bounds x="765" y="122" width="36" height="36" /></bpmndi:BPMNShape>
+            <bpmndi:BPMNEdge id="StartEdge" bpmnElement="toTask1"><di:waypoint x="81" y="140" /><di:waypoint x="138" y="140" /></bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge id="Task1Edge" bpmnElement="toTask2"><di:waypoint x="292" y="140" /><di:waypoint x="346" y="140" /></bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge id="Task2Edge" bpmnElement="toTask3"><di:waypoint x="500" y="140" /><di:waypoint x="554" y="140" /></bpmndi:BPMNEdge>
+            <bpmndi:BPMNEdge id="Task3Edge" bpmnElement="toEnd"><di:waypoint x="708" y="140" /><di:waypoint x="765" y="140" /></bpmndi:BPMNEdge>
+        </bpmndi:BPMNPlane>
+    </bpmndi:BPMNDiagram>
+</bpmn:definitions>

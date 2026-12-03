@@ -1,0 +1,1518 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:drools="http://www.jboss.org/drools" id="BPMN-PDF-INVOICE-definitions" targetNamespace="urn:benchmark:pdf-invoice">
+  <bpmn:itemDefinition id="InvoiceDataType" structureRef="java.util.Map" />
+  <bpmn:process id="BpmnPdfInvoice" name="E-Rechnung prüfen und buchen" isExecutable="true" processType="Public" drools:packageName="com.revoautomation.benchmark.invoice" drools:version="1.0">
+    <bpmn:documentation>Die nummerierten Pfade können sich überlappen. Sie dokumentieren fachliche und technische Prüffälle. Die Bedingungen stehen als FEEL an den Sequenzflüssen. AE und K gehen im Pilot zur fachlichen Klärung.</bpmn:documentation>
+    <bpmn:property id="invoiceData" name="invoiceData" itemSubjectRef="InvoiceDataType" />
+    <bpmn:startEvent id="Start" name="CII-XML bereit">
+      <bpmn:outgoing>Begin</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="InspectCii" name="InspectCii" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Liest überprüfbare Fakten aus CII. Die Pfadentscheidungen folgen in FEEL.</bpmn:documentation>
+      <bpmn:incoming>Begin</bpmn:incoming>
+      <bpmn:outgoing>InspectDone</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="InspectCii_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="InspectCii_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="InspectCii_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="InspectCii_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>InspectCii_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>InspectCii_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>InspectCii_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>InspectCii_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>InspectCii_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op0</bpmn:from>
+          <bpmn:to>InspectCii_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>InspectCii_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>InspectCii</bpmn:from>
+          <bpmn:to>InspectCii_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>InspectCii_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>InspectCii_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Begin" sourceRef="Start" targetRef="InspectCii" />
+    <bpmn:sequenceFlow id="InspectDone" sourceRef="InspectCii" targetRef="Check01" />
+    <bpmn:exclusiveGateway id="Check01" name="Fall 01 zutreffend?" default="Skip01" gatewayDirection="Diverging">
+      <bpmn:documentation>Eine einzelne Steuergruppe mit 19 %. Positionssummen und Steuerbetrag werden beim Import abgeglichen.</bpmn:documentation>
+      <bpmn:incoming>InspectDone</bpmn:incoming>
+      <bpmn:outgoing>Apply01</bpmn:outgoing>
+      <bpmn:outgoing>Skip01</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case01" name="Case01" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Eine einzelne Steuergruppe mit 19 %. Positionssummen und Steuerbetrag werden beim Import abgeglichen.</bpmn:documentation>
+      <bpmn:incoming>Apply01</bpmn:incoming>
+      <bpmn:outgoing>Recorded01</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case01_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case01_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case01_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case01_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case01_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case01_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case01_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case01_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case01_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op1</bpmn:from>
+          <bpmn:to>Case01_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case01_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case01</bpmn:from>
+          <bpmn:to>Case01_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case01_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case01_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply01" sourceRef="Check01" targetRef="Case01" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasRate19"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("taxGroupCount"), new java.math.BigDecimal("1"), "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip01" sourceRef="Check01" targetRef="Check02_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded01" sourceRef="Case01" targetRef="Check02_Merge" />
+    <bpmn:exclusiveGateway id="Check02" name="Fall 02 zutreffend?" default="Skip02" gatewayDirection="Diverging">
+      <bpmn:documentation>Beide Steuergruppen bleiben für Prüfung und Vorsteuerkontierung getrennt.</bpmn:documentation>
+      <bpmn:outgoing>Apply02</bpmn:outgoing>
+      <bpmn:outgoing>Skip02</bpmn:outgoing>
+      <bpmn:incoming>Check02_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case02" name="Case02" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Beide Steuergruppen bleiben für Prüfung und Vorsteuerkontierung getrennt.</bpmn:documentation>
+      <bpmn:incoming>Apply02</bpmn:incoming>
+      <bpmn:outgoing>Recorded02</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case02_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case02_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case02_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case02_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case02_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case02_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case02_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case02_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case02_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op2</bpmn:from>
+          <bpmn:to>Case02_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case02_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case02</bpmn:from>
+          <bpmn:to>Case02_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case02_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case02_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply02" sourceRef="Check02" targetRef="Case02" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasRate19"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasRate7"), true, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip02" sourceRef="Check02" targetRef="Check03_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded02" sourceRef="Case02" targetRef="Check03_Merge" />
+    <bpmn:exclusiveGateway id="Check03" name="Fall 03 zutreffend?" default="Skip03" gatewayDirection="Diverging">
+      <bpmn:documentation>Der Hinweis im Befreiungstext löst diesen Prüfpfad aus. Eine Steuernummer kann die Lieferantenzuordnung ermöglichen.</bpmn:documentation>
+      <bpmn:outgoing>Apply03</bpmn:outgoing>
+      <bpmn:outgoing>Skip03</bpmn:outgoing>
+      <bpmn:incoming>Check03_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case03" name="Case03" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Der Hinweis im Befreiungstext löst diesen Prüfpfad aus. Eine Steuernummer kann die Lieferantenzuordnung ermöglichen.</bpmn:documentation>
+      <bpmn:incoming>Apply03</bpmn:incoming>
+      <bpmn:outgoing>Recorded03</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case03_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case03_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case03_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case03_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case03_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case03_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case03_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case03_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case03_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op3</bpmn:from>
+          <bpmn:to>Case03_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case03_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case03</bpmn:from>
+          <bpmn:to>Case03_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case03_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case03_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply03" sourceRef="Check03" targetRef="Case03" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasExempt"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("smallBusinessMarker"), true, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip03" sourceRef="Check03" targetRef="Check04_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded03" sourceRef="Case03" targetRef="Check04_Merge" />
+    <bpmn:exclusiveGateway id="Check04" name="Fall 04 zutreffend?" default="Skip04" gatewayDirection="Diverging">
+      <bpmn:documentation>Sonstige E-Gruppen einschließlich des §-4-Musters brauchen einen Befreiungstext oder -code. Der Pfad bestätigt keine rechtliche Befreiung.</bpmn:documentation>
+      <bpmn:outgoing>Apply04</bpmn:outgoing>
+      <bpmn:outgoing>Skip04</bpmn:outgoing>
+      <bpmn:incoming>Check04_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case04" name="Case04" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Sonstige E-Gruppen einschließlich des §-4-Musters brauchen einen Befreiungstext oder -code. Der Pfad bestätigt keine rechtliche Befreiung.</bpmn:documentation>
+      <bpmn:incoming>Apply04</bpmn:incoming>
+      <bpmn:outgoing>Recorded04</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case04_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case04_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case04_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case04_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case04_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case04_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case04_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case04_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case04_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op4</bpmn:from>
+          <bpmn:to>Case04_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case04_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case04</bpmn:from>
+          <bpmn:to>Case04_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case04_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case04_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply04" sourceRef="Check04" targetRef="Case04" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasExempt"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("smallBusinessMarker"), false, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip04" sourceRef="Check04" targetRef="Check05_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded04" sourceRef="Case04" targetRef="Check05_Merge" />
+    <bpmn:exclusiveGateway id="Check05" name="Fall 05 zutreffend?" default="Skip05" gatewayDirection="Diverging">
+      <bpmn:documentation>Der AE-Code eines deutschen Verkäufers löst den Prüfpfad aus. Die Umsatzsteuer des Käufers ist im Pilot gesondert zu klären.</bpmn:documentation>
+      <bpmn:outgoing>Apply05</bpmn:outgoing>
+      <bpmn:outgoing>Skip05</bpmn:outgoing>
+      <bpmn:incoming>Check05_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case05" name="Case05" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Der AE-Code eines deutschen Verkäufers löst den Prüfpfad aus. Die Umsatzsteuer des Käufers ist im Pilot gesondert zu klären.</bpmn:documentation>
+      <bpmn:incoming>Apply05</bpmn:incoming>
+      <bpmn:outgoing>Recorded05</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case05_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case05_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case05_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case05_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case05_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case05_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case05_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case05_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case05_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op5</bpmn:from>
+          <bpmn:to>Case05_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case05_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case05</bpmn:from>
+          <bpmn:to>Case05_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case05_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case05_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply05" sourceRef="Check05" targetRef="Case05" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasReverseCharge"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("sellerCountry"), "DE", "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip05" sourceRef="Check05" targetRef="Check06_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded05" sourceRef="Case05" targetRef="Check06_Merge" />
+    <bpmn:exclusiveGateway id="Check06" name="Fall 06 zutreffend?" default="Skip06" gatewayDirection="Diverging">
+      <bpmn:documentation>Die Kombination aus K und österreichischem Käufer wird sichtbar. Die Erwerbsbesteuerung folgt der späteren fachlichen Klärung.</bpmn:documentation>
+      <bpmn:outgoing>Apply06</bpmn:outgoing>
+      <bpmn:outgoing>Skip06</bpmn:outgoing>
+      <bpmn:incoming>Check06_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case06" name="Case06" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Die Kombination aus K und österreichischem Käufer wird sichtbar. Die Erwerbsbesteuerung folgt der späteren fachlichen Klärung.</bpmn:documentation>
+      <bpmn:incoming>Apply06</bpmn:incoming>
+      <bpmn:outgoing>Recorded06</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case06_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case06_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case06_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case06_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case06_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case06_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case06_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case06_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case06_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op6</bpmn:from>
+          <bpmn:to>Case06_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case06_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case06</bpmn:from>
+          <bpmn:to>Case06_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case06_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case06_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply06" sourceRef="Check06" targetRef="Case06" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasIntraCommunity"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("buyerCountry"), "AT", "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip06" sourceRef="Check06" targetRef="Check07_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded06" sourceRef="Case06" targetRef="Check07_Merge" />
+    <bpmn:exclusiveGateway id="Check07" name="Fall 07 zutreffend?" default="Skip07" gatewayDirection="Diverging">
+      <bpmn:documentation>Der strukturierte Skontohinweis im CII wird erkannt. Der Zahlbetrag bei einem späteren Zahlungsvorgang ist außerhalb dieses Modells.</bpmn:documentation>
+      <bpmn:outgoing>Apply07</bpmn:outgoing>
+      <bpmn:outgoing>Skip07</bpmn:outgoing>
+      <bpmn:incoming>Check07_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case07" name="Case07" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Der strukturierte Skontohinweis im CII wird erkannt. Der Zahlbetrag bei einem späteren Zahlungsvorgang ist außerhalb dieses Modells.</bpmn:documentation>
+      <bpmn:incoming>Apply07</bpmn:incoming>
+      <bpmn:outgoing>Recorded07</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case07_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case07_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case07_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case07_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case07_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case07_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case07_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case07_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case07_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op7</bpmn:from>
+          <bpmn:to>Case07_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case07_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case07</bpmn:from>
+          <bpmn:to>Case07_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case07_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case07_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply07" sourceRef="Check07" targetRef="Case07" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasDiscountMarker"), true, "eq");</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip07" sourceRef="Check07" targetRef="Check08_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded07" sourceRef="Case07" targetRef="Check08_Merge" />
+    <bpmn:exclusiveGateway id="Check08" name="Fall 08 zutreffend?" default="Skip08" gatewayDirection="Diverging">
+      <bpmn:documentation>Die Käuferreferenz passt zum Leitweg-ID-Muster. Dieser Pilot prüft die Form und nimmt keine amtliche Prüfziffern- oder Empfängerprüfung vor.</bpmn:documentation>
+      <bpmn:outgoing>Apply08</bpmn:outgoing>
+      <bpmn:outgoing>Skip08</bpmn:outgoing>
+      <bpmn:incoming>Check08_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case08" name="Case08" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Die Käuferreferenz passt zum Leitweg-ID-Muster. Dieser Pilot prüft die Form und nimmt keine amtliche Prüfziffern- oder Empfängerprüfung vor.</bpmn:documentation>
+      <bpmn:incoming>Apply08</bpmn:incoming>
+      <bpmn:outgoing>Recorded08</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case08_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case08_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case08_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case08_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case08_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case08_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case08_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case08_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case08_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op8</bpmn:from>
+          <bpmn:to>Case08_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case08_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case08</bpmn:from>
+          <bpmn:to>Case08_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case08_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case08_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply08" sourceRef="Check08" targetRef="Case08" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("routingReferenceMatches"), true, "eq");</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip08" sourceRef="Check08" targetRef="Check09_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded08" sourceRef="Case08" targetRef="Check09_Merge" />
+    <bpmn:exclusiveGateway id="Check09" name="Fall 09 zutreffend?" default="Skip09" gatewayDirection="Diverging">
+      <bpmn:documentation>Eine Z-Gruppe wird unabhängig von vorhandenen S-Gruppen geprüft. Z erzeugt keine Vorsteuerzeile.</bpmn:documentation>
+      <bpmn:outgoing>Apply09</bpmn:outgoing>
+      <bpmn:outgoing>Skip09</bpmn:outgoing>
+      <bpmn:incoming>Check09_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case09" name="Case09" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Eine Z-Gruppe wird unabhängig von vorhandenen S-Gruppen geprüft. Z erzeugt keine Vorsteuerzeile.</bpmn:documentation>
+      <bpmn:incoming>Apply09</bpmn:incoming>
+      <bpmn:outgoing>Recorded09</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case09_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case09_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case09_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case09_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case09_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case09_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case09_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case09_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case09_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op9</bpmn:from>
+          <bpmn:to>Case09_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case09_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case09</bpmn:from>
+          <bpmn:to>Case09_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case09_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case09_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply09" sourceRef="Check09" targetRef="Case09" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasZero"), true, "eq");</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip09" sourceRef="Check09" targetRef="Check10_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded09" sourceRef="Case09" targetRef="Check10_Merge" />
+    <bpmn:exclusiveGateway id="Check10" name="Fall 10 zutreffend?" default="Skip10" gatewayDirection="Diverging">
+      <bpmn:documentation>Nach der UTF-8- und XML-Analyse markiert der Pfad umfangreiche Rechnungen. XML-Sonderzeichen bleiben als Text erhalten.</bpmn:documentation>
+      <bpmn:outgoing>Apply10</bpmn:outgoing>
+      <bpmn:outgoing>Skip10</bpmn:outgoing>
+      <bpmn:incoming>Check10_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case10" name="Case10" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Nach der UTF-8- und XML-Analyse markiert der Pfad umfangreiche Rechnungen. XML-Sonderzeichen bleiben als Text erhalten.</bpmn:documentation>
+      <bpmn:incoming>Apply10</bpmn:incoming>
+      <bpmn:outgoing>Recorded10</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case10_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case10_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case10_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case10_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case10_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case10_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case10_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case10_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case10_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op10</bpmn:from>
+          <bpmn:to>Case10_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case10_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case10</bpmn:from>
+          <bpmn:to>Case10_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case10_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case10_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply10" sourceRef="Check10" targetRef="Case10" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("lineCount"), new java.math.BigDecimal("34"), "ge");</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip10" sourceRef="Check10" targetRef="Check11_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded10" sourceRef="Case10" targetRef="Check11_Merge" />
+    <bpmn:exclusiveGateway id="Check11" name="Fall 11 zutreffend?" default="Skip11" gatewayDirection="Diverging">
+      <bpmn:documentation>Nach Entfernen von Leerzeichen entspricht die Kennung formal ATU mit acht Ziffern. Die ursprüngliche Eingabeschreibweise ist im fertigen XML nicht belegbar.</bpmn:documentation>
+      <bpmn:outgoing>Apply11</bpmn:outgoing>
+      <bpmn:outgoing>Skip11</bpmn:outgoing>
+      <bpmn:incoming>Check11_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case11" name="Case11" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Nach Entfernen von Leerzeichen entspricht die Kennung formal ATU mit acht Ziffern. Die ursprüngliche Eingabeschreibweise ist im fertigen XML nicht belegbar.</bpmn:documentation>
+      <bpmn:incoming>Apply11</bpmn:incoming>
+      <bpmn:outgoing>Recorded11</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case11_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case11_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case11_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case11_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case11_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case11_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case11_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case11_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case11_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op11</bpmn:from>
+          <bpmn:to>Case11_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case11_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case11</bpmn:from>
+          <bpmn:to>Case11_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case11_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case11_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply11" sourceRef="Check11" targetRef="Case11" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("buyerCountry"), "AT", "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("austrianVatMatches"), true, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip11" sourceRef="Check11" targetRef="Check12_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded11" sourceRef="Case11" targetRef="Check12_Merge" />
+    <bpmn:exclusiveGateway id="Check12" name="Fall 12 zutreffend?" default="Skip12" gatewayDirection="Diverging">
+      <bpmn:documentation>Große Beträge oder Mengen werden aus XML-Dezimalwerten gelesen. Ein Dezimalpunkt hat im XML seine XML-Bedeutung; die ursprüngliche formatierte Eingabe ist nicht vorhanden.</bpmn:documentation>
+      <bpmn:outgoing>Apply12</bpmn:outgoing>
+      <bpmn:outgoing>Skip12</bpmn:outgoing>
+      <bpmn:incoming>Check12_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case12" name="Case12" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Große Beträge oder Mengen werden aus XML-Dezimalwerten gelesen. Ein Dezimalpunkt hat im XML seine XML-Bedeutung; die ursprüngliche formatierte Eingabe ist nicht vorhanden.</bpmn:documentation>
+      <bpmn:incoming>Apply12</bpmn:incoming>
+      <bpmn:outgoing>Recorded12</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case12_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case12_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case12_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case12_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case12_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case12_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case12_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case12_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case12_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op12</bpmn:from>
+          <bpmn:to>Case12_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case12_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case12</bpmn:from>
+          <bpmn:to>Case12_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case12_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case12_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply12" sourceRef="Check12" targetRef="Case12" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasLargeNumber"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("decimalSyntaxValid"), true, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip12" sourceRef="Check12" targetRef="Check13_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded12" sourceRef="Case12" targetRef="Check13_Merge" />
+    <bpmn:exclusiveGateway id="Check13" name="Fall 13 zutreffend?" default="Skip13" gatewayDirection="Diverging">
+      <bpmn:documentation>Die Kombination aus AE und österreichischem Verkäufer führt zur steuerlichen Klärung.</bpmn:documentation>
+      <bpmn:outgoing>Apply13</bpmn:outgoing>
+      <bpmn:outgoing>Skip13</bpmn:outgoing>
+      <bpmn:incoming>Check13_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case13" name="Case13" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Die Kombination aus AE und österreichischem Verkäufer führt zur steuerlichen Klärung.</bpmn:documentation>
+      <bpmn:incoming>Apply13</bpmn:incoming>
+      <bpmn:outgoing>Recorded13</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case13_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case13_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case13_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case13_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case13_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case13_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case13_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case13_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case13_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op13</bpmn:from>
+          <bpmn:to>Case13_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case13_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case13</bpmn:from>
+          <bpmn:to>Case13_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case13_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case13_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply13" sourceRef="Check13" targetRef="Case13" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasReverseCharge"), true, "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("sellerCountry"), "AT", "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip13" sourceRef="Check13" targetRef="Check14_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded13" sourceRef="Case13" targetRef="Check14_Merge" />
+    <bpmn:exclusiveGateway id="Check14" name="Fall 14 zutreffend?" default="Skip14" gatewayDirection="Diverging">
+      <bpmn:documentation>Die lesbare XML-Fassung enthält Zeichen außerhalb Windows-1252. Die Originalbytes bleiben erhalten.</bpmn:documentation>
+      <bpmn:outgoing>Apply14</bpmn:outgoing>
+      <bpmn:outgoing>Skip14</bpmn:outgoing>
+      <bpmn:incoming>Check14_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Case14" name="Case14" drools:taskName="BenchmarkOperation">
+      <bpmn:documentation>Die lesbare XML-Fassung enthält Zeichen außerhalb Windows-1252. Die Originalbytes bleiben erhalten.</bpmn:documentation>
+      <bpmn:incoming>Apply14</bpmn:incoming>
+      <bpmn:outgoing>Recorded14</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="Case14_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case14_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="Case14_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="Case14_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>Case14_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case14_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>Case14_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>Case14_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case14_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op14</bpmn:from>
+          <bpmn:to>Case14_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>Case14_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>Case14</bpmn:from>
+          <bpmn:to>Case14_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>Case14_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>Case14_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:sequenceFlow id="Apply14" sourceRef="Check14" targetRef="Case14" name="Ja" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return (com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("buyerCountry"), "PL", "eq") &amp;&amp; com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("outsideWindows1252"), true, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Skip14" sourceRef="Check14" targetRef="Route_Merge" name="Weiter" />
+    <bpmn:sequenceFlow id="Recorded14" sourceRef="Case14" targetRef="Route_Merge" />
+    <bpmn:exclusiveGateway id="Route" name="Buchungsweg?" default="ReadyToImport" gatewayDirection="Diverging">
+      <bpmn:documentation>Ungültige Zahlen oder Steuergruppen werden abgelehnt. AE, K oder weitere Kategorien werden fachlich geklärt.</bpmn:documentation>
+      <bpmn:outgoing>InvalidFields</bpmn:outgoing>
+      <bpmn:outgoing>ComplexTax</bpmn:outgoing>
+      <bpmn:outgoing>ReadyToImport</bpmn:outgoing>
+      <bpmn:incoming>Route_Merge_Next</bpmn:incoming>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="RejectTax" name="RejectTax" drools:taskName="BenchmarkOperation">
+      <bpmn:incoming>InvalidFields</bpmn:incoming>
+      <bpmn:outgoing>RejectDone</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="RejectTax_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="RejectTax_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="RejectTax_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="RejectTax_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>RejectTax_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>RejectTax_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>RejectTax_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>RejectTax_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>RejectTax_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op15</bpmn:from>
+          <bpmn:to>RejectTax_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>RejectTax_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>RejectTax</bpmn:from>
+          <bpmn:to>RejectTax_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>RejectTax_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>RejectTax_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="MarkReview" name="MarkReview" drools:taskName="BenchmarkOperation">
+      <bpmn:incoming>ComplexTax</bpmn:incoming>
+      <bpmn:outgoing>ReviewDone</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="MarkReview_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="MarkReview_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="MarkReview_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="MarkReview_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>MarkReview_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>MarkReview_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>MarkReview_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>MarkReview_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>MarkReview_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op16</bpmn:from>
+          <bpmn:to>MarkReview_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>MarkReview_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>MarkReview</bpmn:from>
+          <bpmn:to>MarkReview_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>MarkReview_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>MarkReview_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="Rejected" name="Abgelehnt">
+      <bpmn:incoming>RejectDone</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="NeedsReview" name="Fachliche Klärung">
+      <bpmn:incoming>ReviewDone</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="ImportCii" name="ImportCii" drools:taskName="BenchmarkOperation">
+      <bpmn:incoming>ReadyToImport</bpmn:incoming>
+      <bpmn:outgoing>ImportDone</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="ImportCii_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="ImportCii_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="ImportCii_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="ImportCii_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>ImportCii_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>ImportCii_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>ImportCii_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>ImportCii_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>ImportCii_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op17</bpmn:from>
+          <bpmn:to>ImportCii_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>ImportCii_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>ImportCii</bpmn:from>
+          <bpmn:to>ImportCii_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>ImportCii_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>ImportCii_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="CheckTaxGroups" name="CheckTaxGroups" drools:taskName="BenchmarkOperation">
+      <bpmn:incoming>ImportDone</bpmn:incoming>
+      <bpmn:outgoing>AuditDone</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="CheckTaxGroups_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="CheckTaxGroups_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="CheckTaxGroups_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="CheckTaxGroups_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>CheckTaxGroups_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>CheckTaxGroups_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>CheckTaxGroups_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>CheckTaxGroups_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>CheckTaxGroups_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op18</bpmn:from>
+          <bpmn:to>CheckTaxGroups_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>CheckTaxGroups_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>CheckTaxGroups</bpmn:from>
+          <bpmn:to>CheckTaxGroups_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>CheckTaxGroups_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>CheckTaxGroups_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:task id="BookInvoice" name="BookInvoice" drools:taskName="BenchmarkOperation">
+      <bpmn:incoming>AuditDone</bpmn:incoming>
+      <bpmn:outgoing>PostedDone</bpmn:outgoing>
+      <bpmn:ioSpecification>
+        <bpmn:dataInput id="BookInvoice_Operation" name="Operation" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="BookInvoice_Node" name="Node" drools:dtype="java.lang.String" />
+        <bpmn:dataInput id="BookInvoice_Input" name="Input" drools:dtype="java.util.Map" />
+        <bpmn:dataOutput id="BookInvoice_Result" name="Result" drools:dtype="java.util.Map" />
+        <bpmn:inputSet>
+          <bpmn:dataInputRefs>BookInvoice_Operation</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>BookInvoice_Node</bpmn:dataInputRefs>
+          <bpmn:dataInputRefs>BookInvoice_Input</bpmn:dataInputRefs>
+        </bpmn:inputSet>
+        <bpmn:outputSet>
+          <bpmn:dataOutputRefs>BookInvoice_Result</bpmn:dataOutputRefs>
+        </bpmn:outputSet>
+      </bpmn:ioSpecification>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>BookInvoice_Operation</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>p_b6726da805263170d7835548_op19</bpmn:from>
+          <bpmn:to>BookInvoice_Operation</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:targetRef>BookInvoice_Node</bpmn:targetRef>
+        <bpmn:assignment>
+          <bpmn:from>BookInvoice</bpmn:from>
+          <bpmn:to>BookInvoice_Node</bpmn:to>
+        </bpmn:assignment>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataInputAssociation>
+        <bpmn:sourceRef>invoiceData</bpmn:sourceRef>
+        <bpmn:targetRef>BookInvoice_Input</bpmn:targetRef>
+      </bpmn:dataInputAssociation>
+      <bpmn:dataOutputAssociation>
+        <bpmn:sourceRef>BookInvoice_Result</bpmn:sourceRef>
+        <bpmn:targetRef>invoiceData</bpmn:targetRef>
+      </bpmn:dataOutputAssociation>
+    </bpmn:task>
+    <bpmn:endEvent id="Posted" name="Gebucht">
+      <bpmn:incoming>PostedDone</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="InvalidFields" sourceRef="Route" targetRef="RejectTax" name="Ungültig" drools:priority="1">
+      <bpmn:conditionExpression language="http://www.java.com/java">return ((((com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("decimalSyntaxValid"), false, "eq") || com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("lineCount"), new java.math.BigDecimal("1"), "lt")) || com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("taxGroupCount"), new java.math.BigDecimal("1"), "lt")) || com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("exemptReasonsComplete"), false, "eq")) || com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("prohibitedExemptionReason"), true, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="ComplexTax" sourceRef="Route" targetRef="MarkReview" name="AE, K oder weitere" drools:priority="2">
+      <bpmn:conditionExpression language="http://www.java.com/java">return ((com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasReverseCharge"), true, "eq") || com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasIntraCommunity"), true, "eq")) || com.revoautomation.benchmark.invoice.GatewayValues.matches(invoiceData.get("hasOtherTax"), true, "eq"));</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="ReadyToImport" sourceRef="Route" targetRef="ImportCii" name="Buchbar" />
+    <bpmn:sequenceFlow id="RejectDone" sourceRef="RejectTax" targetRef="Rejected" />
+    <bpmn:sequenceFlow id="ReviewDone" sourceRef="MarkReview" targetRef="NeedsReview" />
+    <bpmn:sequenceFlow id="ImportDone" sourceRef="ImportCii" targetRef="CheckTaxGroups" />
+    <bpmn:sequenceFlow id="AuditDone" sourceRef="CheckTaxGroups" targetRef="BookInvoice" />
+    <bpmn:sequenceFlow id="PostedDone" sourceRef="BookInvoice" targetRef="Posted" />
+    <bpmn:exclusiveGateway id="Check02_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip01</bpmn:incoming>
+      <bpmn:incoming>Recorded01</bpmn:incoming>
+      <bpmn:outgoing>Check02_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check02_Merge_Next" sourceRef="Check02_Merge" targetRef="Check02" />
+    <bpmn:exclusiveGateway id="Check03_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip02</bpmn:incoming>
+      <bpmn:incoming>Recorded02</bpmn:incoming>
+      <bpmn:outgoing>Check03_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check03_Merge_Next" sourceRef="Check03_Merge" targetRef="Check03" />
+    <bpmn:exclusiveGateway id="Check04_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip03</bpmn:incoming>
+      <bpmn:incoming>Recorded03</bpmn:incoming>
+      <bpmn:outgoing>Check04_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check04_Merge_Next" sourceRef="Check04_Merge" targetRef="Check04" />
+    <bpmn:exclusiveGateway id="Check05_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip04</bpmn:incoming>
+      <bpmn:incoming>Recorded04</bpmn:incoming>
+      <bpmn:outgoing>Check05_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check05_Merge_Next" sourceRef="Check05_Merge" targetRef="Check05" />
+    <bpmn:exclusiveGateway id="Check06_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip05</bpmn:incoming>
+      <bpmn:incoming>Recorded05</bpmn:incoming>
+      <bpmn:outgoing>Check06_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check06_Merge_Next" sourceRef="Check06_Merge" targetRef="Check06" />
+    <bpmn:exclusiveGateway id="Check07_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip06</bpmn:incoming>
+      <bpmn:incoming>Recorded06</bpmn:incoming>
+      <bpmn:outgoing>Check07_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check07_Merge_Next" sourceRef="Check07_Merge" targetRef="Check07" />
+    <bpmn:exclusiveGateway id="Check08_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip07</bpmn:incoming>
+      <bpmn:incoming>Recorded07</bpmn:incoming>
+      <bpmn:outgoing>Check08_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check08_Merge_Next" sourceRef="Check08_Merge" targetRef="Check08" />
+    <bpmn:exclusiveGateway id="Check09_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip08</bpmn:incoming>
+      <bpmn:incoming>Recorded08</bpmn:incoming>
+      <bpmn:outgoing>Check09_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check09_Merge_Next" sourceRef="Check09_Merge" targetRef="Check09" />
+    <bpmn:exclusiveGateway id="Check10_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip09</bpmn:incoming>
+      <bpmn:incoming>Recorded09</bpmn:incoming>
+      <bpmn:outgoing>Check10_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check10_Merge_Next" sourceRef="Check10_Merge" targetRef="Check10" />
+    <bpmn:exclusiveGateway id="Check11_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip10</bpmn:incoming>
+      <bpmn:incoming>Recorded10</bpmn:incoming>
+      <bpmn:outgoing>Check11_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check11_Merge_Next" sourceRef="Check11_Merge" targetRef="Check11" />
+    <bpmn:exclusiveGateway id="Check12_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip11</bpmn:incoming>
+      <bpmn:incoming>Recorded11</bpmn:incoming>
+      <bpmn:outgoing>Check12_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check12_Merge_Next" sourceRef="Check12_Merge" targetRef="Check12" />
+    <bpmn:exclusiveGateway id="Check13_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip12</bpmn:incoming>
+      <bpmn:incoming>Recorded12</bpmn:incoming>
+      <bpmn:outgoing>Check13_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check13_Merge_Next" sourceRef="Check13_Merge" targetRef="Check13" />
+    <bpmn:exclusiveGateway id="Check14_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip13</bpmn:incoming>
+      <bpmn:incoming>Recorded13</bpmn:incoming>
+      <bpmn:outgoing>Check14_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Check14_Merge_Next" sourceRef="Check14_Merge" targetRef="Check14" />
+    <bpmn:exclusiveGateway id="Route_Merge" gatewayDirection="Converging">
+      <bpmn:incoming>Skip14</bpmn:incoming>
+      <bpmn:incoming>Recorded14</bpmn:incoming>
+      <bpmn:outgoing>Route_Merge_Next</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Route_Merge_Next" sourceRef="Route_Merge" targetRef="Route" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMN-PDF-INVOICE-diagram">
+    <bpmndi:BPMNPlane id="BPMN-PDF-INVOICE-plane" bpmnElement="BpmnPdfInvoice">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="82" y="29" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="12.0" y="72" width="176" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InspectCii_di" bpmnElement="InspectCii">
+        <dc:Bounds x="14" y="104" width="172" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Begin_di" bpmnElement="Begin">
+        <di:waypoint x="100" y="65" />
+        <di:waypoint x="100" y="104" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="InspectDone_di" bpmnElement="InspectDone">
+        <di:waypoint x="100" y="162" />
+        <di:waypoint x="100" y="212" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check01_di" bpmnElement="Check01">
+        <dc:Bounds x="80" y="212" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case01_di" bpmnElement="Case01">
+        <dc:Bounds x="236" y="206" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply01_di" bpmnElement="Apply01">
+        <di:waypoint x="120" y="232" />
+        <di:waypoint x="236" y="232" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="212" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip01_di" bpmnElement="Skip01">
+        <di:waypoint x="100" y="252" />
+        <di:waypoint x="100" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded01_di" bpmnElement="Recorded01">
+        <di:waypoint x="492" y="258" />
+        <di:waypoint x="492" y="284" />
+        <di:waypoint x="100" y="284" />
+        <di:waypoint x="100" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check02_di" bpmnElement="Check02">
+        <dc:Bounds x="80" y="300" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case02_di" bpmnElement="Case02">
+        <dc:Bounds x="236" y="294" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply02_di" bpmnElement="Apply02">
+        <di:waypoint x="120" y="320" />
+        <di:waypoint x="236" y="320" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="300" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip02_di" bpmnElement="Skip02">
+        <di:waypoint x="100" y="340" />
+        <di:waypoint x="100" y="388" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded02_di" bpmnElement="Recorded02">
+        <di:waypoint x="492" y="346" />
+        <di:waypoint x="492" y="372" />
+        <di:waypoint x="100" y="372" />
+        <di:waypoint x="100" y="388" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check03_di" bpmnElement="Check03">
+        <dc:Bounds x="80" y="388" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case03_di" bpmnElement="Case03">
+        <dc:Bounds x="236" y="382" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply03_di" bpmnElement="Apply03">
+        <di:waypoint x="120" y="408" />
+        <di:waypoint x="236" y="408" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="388" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip03_di" bpmnElement="Skip03">
+        <di:waypoint x="100" y="428" />
+        <di:waypoint x="100" y="476" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded03_di" bpmnElement="Recorded03">
+        <di:waypoint x="492" y="434" />
+        <di:waypoint x="492" y="460" />
+        <di:waypoint x="100" y="460" />
+        <di:waypoint x="100" y="476" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check04_di" bpmnElement="Check04">
+        <dc:Bounds x="80" y="476" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case04_di" bpmnElement="Case04">
+        <dc:Bounds x="236" y="470" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply04_di" bpmnElement="Apply04">
+        <di:waypoint x="120" y="496" />
+        <di:waypoint x="236" y="496" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="476" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip04_di" bpmnElement="Skip04">
+        <di:waypoint x="100" y="516" />
+        <di:waypoint x="100" y="564" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded04_di" bpmnElement="Recorded04">
+        <di:waypoint x="492" y="522" />
+        <di:waypoint x="492" y="548" />
+        <di:waypoint x="100" y="548" />
+        <di:waypoint x="100" y="564" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check05_di" bpmnElement="Check05">
+        <dc:Bounds x="80" y="564" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case05_di" bpmnElement="Case05">
+        <dc:Bounds x="236" y="558" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply05_di" bpmnElement="Apply05">
+        <di:waypoint x="120" y="584" />
+        <di:waypoint x="236" y="584" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="564" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip05_di" bpmnElement="Skip05">
+        <di:waypoint x="100" y="604" />
+        <di:waypoint x="100" y="652" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded05_di" bpmnElement="Recorded05">
+        <di:waypoint x="492" y="610" />
+        <di:waypoint x="492" y="636" />
+        <di:waypoint x="100" y="636" />
+        <di:waypoint x="100" y="652" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check06_di" bpmnElement="Check06">
+        <dc:Bounds x="80" y="652" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case06_di" bpmnElement="Case06">
+        <dc:Bounds x="236" y="646" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply06_di" bpmnElement="Apply06">
+        <di:waypoint x="120" y="672" />
+        <di:waypoint x="236" y="672" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="652" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip06_di" bpmnElement="Skip06">
+        <di:waypoint x="100" y="692" />
+        <di:waypoint x="100" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded06_di" bpmnElement="Recorded06">
+        <di:waypoint x="492" y="698" />
+        <di:waypoint x="492" y="724" />
+        <di:waypoint x="100" y="724" />
+        <di:waypoint x="100" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check07_di" bpmnElement="Check07">
+        <dc:Bounds x="80" y="740" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case07_di" bpmnElement="Case07">
+        <dc:Bounds x="236" y="734" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply07_di" bpmnElement="Apply07">
+        <di:waypoint x="120" y="760" />
+        <di:waypoint x="236" y="760" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="740" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip07_di" bpmnElement="Skip07">
+        <di:waypoint x="100" y="780" />
+        <di:waypoint x="100" y="828" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded07_di" bpmnElement="Recorded07">
+        <di:waypoint x="492" y="786" />
+        <di:waypoint x="492" y="812" />
+        <di:waypoint x="100" y="812" />
+        <di:waypoint x="100" y="828" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check08_di" bpmnElement="Check08">
+        <dc:Bounds x="80" y="828" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case08_di" bpmnElement="Case08">
+        <dc:Bounds x="236" y="822" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply08_di" bpmnElement="Apply08">
+        <di:waypoint x="120" y="848" />
+        <di:waypoint x="236" y="848" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="828" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip08_di" bpmnElement="Skip08">
+        <di:waypoint x="100" y="868" />
+        <di:waypoint x="100" y="916" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded08_di" bpmnElement="Recorded08">
+        <di:waypoint x="492" y="874" />
+        <di:waypoint x="492" y="900" />
+        <di:waypoint x="100" y="900" />
+        <di:waypoint x="100" y="916" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check09_di" bpmnElement="Check09">
+        <dc:Bounds x="80" y="916" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case09_di" bpmnElement="Case09">
+        <dc:Bounds x="236" y="910" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply09_di" bpmnElement="Apply09">
+        <di:waypoint x="120" y="936" />
+        <di:waypoint x="236" y="936" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="916" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip09_di" bpmnElement="Skip09">
+        <di:waypoint x="100" y="956" />
+        <di:waypoint x="100" y="1004" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded09_di" bpmnElement="Recorded09">
+        <di:waypoint x="492" y="962" />
+        <di:waypoint x="492" y="988" />
+        <di:waypoint x="100" y="988" />
+        <di:waypoint x="100" y="1004" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check10_di" bpmnElement="Check10">
+        <dc:Bounds x="80" y="1004" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case10_di" bpmnElement="Case10">
+        <dc:Bounds x="236" y="998" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply10_di" bpmnElement="Apply10">
+        <di:waypoint x="120" y="1024" />
+        <di:waypoint x="236" y="1024" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="1004" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip10_di" bpmnElement="Skip10">
+        <di:waypoint x="100" y="1044" />
+        <di:waypoint x="100" y="1092" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded10_di" bpmnElement="Recorded10">
+        <di:waypoint x="492" y="1050" />
+        <di:waypoint x="492" y="1076" />
+        <di:waypoint x="100" y="1076" />
+        <di:waypoint x="100" y="1092" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check11_di" bpmnElement="Check11">
+        <dc:Bounds x="80" y="1092" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case11_di" bpmnElement="Case11">
+        <dc:Bounds x="236" y="1086" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply11_di" bpmnElement="Apply11">
+        <di:waypoint x="120" y="1112" />
+        <di:waypoint x="236" y="1112" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="1092" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip11_di" bpmnElement="Skip11">
+        <di:waypoint x="100" y="1132" />
+        <di:waypoint x="100" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded11_di" bpmnElement="Recorded11">
+        <di:waypoint x="492" y="1138" />
+        <di:waypoint x="492" y="1164" />
+        <di:waypoint x="100" y="1164" />
+        <di:waypoint x="100" y="1180" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check12_di" bpmnElement="Check12">
+        <dc:Bounds x="80" y="1180" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case12_di" bpmnElement="Case12">
+        <dc:Bounds x="236" y="1174" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply12_di" bpmnElement="Apply12">
+        <di:waypoint x="120" y="1200" />
+        <di:waypoint x="236" y="1200" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="1180" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip12_di" bpmnElement="Skip12">
+        <di:waypoint x="100" y="1220" />
+        <di:waypoint x="100" y="1268" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded12_di" bpmnElement="Recorded12">
+        <di:waypoint x="492" y="1226" />
+        <di:waypoint x="492" y="1252" />
+        <di:waypoint x="100" y="1252" />
+        <di:waypoint x="100" y="1268" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check13_di" bpmnElement="Check13">
+        <dc:Bounds x="80" y="1268" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case13_di" bpmnElement="Case13">
+        <dc:Bounds x="236" y="1262" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply13_di" bpmnElement="Apply13">
+        <di:waypoint x="120" y="1288" />
+        <di:waypoint x="236" y="1288" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="1268" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip13_di" bpmnElement="Skip13">
+        <di:waypoint x="100" y="1308" />
+        <di:waypoint x="100" y="1356" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded13_di" bpmnElement="Recorded13">
+        <di:waypoint x="492" y="1314" />
+        <di:waypoint x="492" y="1340" />
+        <di:waypoint x="100" y="1340" />
+        <di:waypoint x="100" y="1356" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Check14_di" bpmnElement="Check14">
+        <dc:Bounds x="80" y="1356" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Case14_di" bpmnElement="Case14">
+        <dc:Bounds x="236" y="1350" width="512" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Apply14_di" bpmnElement="Apply14">
+        <di:waypoint x="120" y="1376" />
+        <di:waypoint x="236" y="1376" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="157" y="1356" width="28" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Skip14_di" bpmnElement="Skip14">
+        <di:waypoint x="100" y="1396" />
+        <di:waypoint x="100" y="1444" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Recorded14_di" bpmnElement="Recorded14">
+        <di:waypoint x="492" y="1402" />
+        <di:waypoint x="492" y="1428" />
+        <di:waypoint x="100" y="1428" />
+        <di:waypoint x="100" y="1444" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Route_di" bpmnElement="Route">
+        <dc:Bounds x="80" y="1444" width="40" height="40" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="RejectTax_di" bpmnElement="RejectTax">
+        <dc:Bounds x="236" y="1438" width="195" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="MarkReview_di" bpmnElement="MarkReview">
+        <dc:Bounds x="500" y="1504" width="248" height="52" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Rejected_di" bpmnElement="Rejected">
+        <dc:Bounds x="605" y="1446" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="535.0" y="1489" width="176" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NeedsReview_di" bpmnElement="NeedsReview">
+        <dc:Bounds x="852" y="1512" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="782.0" y="1555" width="176" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ImportCii_di" bpmnElement="ImportCii">
+        <dc:Bounds x="14" y="1573" width="172" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CheckTaxGroups_di" bpmnElement="CheckTaxGroups">
+        <dc:Bounds x="14" y="1664" width="172" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BookInvoice_di" bpmnElement="BookInvoice">
+        <dc:Bounds x="14" y="1755" width="172" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Posted_di" bpmnElement="Posted">
+        <dc:Bounds x="82" y="1850" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="12.0" y="1893" width="176" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="InvalidFields_di" bpmnElement="InvalidFields">
+        <di:waypoint x="120" y="1464" />
+        <di:waypoint x="236" y="1464" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="137" y="1444" width="82" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ComplexTax_di" bpmnElement="ComplexTax">
+        <di:waypoint x="100" y="1484" />
+        <di:waypoint x="100" y="1530" />
+        <di:waypoint x="500" y="1530" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="229" y="1506" width="172" height="21" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ReadyToImport_di" bpmnElement="ReadyToImport">
+        <di:waypoint x="80" y="1464" />
+        <di:waypoint x="40" y="1464" />
+        <di:waypoint x="40" y="1549" />
+        <di:waypoint x="100" y="1549" />
+        <di:waypoint x="100" y="1573" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="5" y="1512" width="61" height="18" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="RejectDone_di" bpmnElement="RejectDone">
+        <di:waypoint x="431" y="1464" />
+        <di:waypoint x="605" y="1464" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ReviewDone_di" bpmnElement="ReviewDone">
+        <di:waypoint x="748" y="1530" />
+        <di:waypoint x="852" y="1530" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="ImportDone_di" bpmnElement="ImportDone">
+        <di:waypoint x="100" y="1631" />
+        <di:waypoint x="100" y="1664" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="AuditDone_di" bpmnElement="AuditDone">
+        <di:waypoint x="100" y="1722" />
+        <di:waypoint x="100" y="1755" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="PostedDone_di" bpmnElement="PostedDone">
+        <di:waypoint x="100" y="1813" />
+        <di:waypoint x="100" y="1850" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

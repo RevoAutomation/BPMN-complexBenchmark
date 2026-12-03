@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="BPMN-BROKER-TRADE-RESULT-definition" targetNamespace="urn:benchmark:bpmn-broker">
+  <bpmn:process id="BPMN-BROKER-TRADE-RESULT" name="BPMN-Broker · Ausführung abrechnen" isExecutable="true">
+    <bpmn:startEvent id="Start" name="Start" />
+    <bpmn:serviceTask id="Work" name="Ausführung abrechnen">
+      <bpmn:documentation>Verarbeitet eine Marktbestätigung und aktualisiert Bestand, Bargeld und Abrechnung atomar.
+
+SQL: sql/trade_result.sql</bpmn:documentation>
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="benchmark-a40888647b1ecccf8a9774c6-2-Work" />
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Done" name="Abgeschlossen" />
+    <bpmn:sequenceFlow id="Begin" sourceRef="Start" targetRef="Work" />
+    <bpmn:sequenceFlow id="Success" sourceRef="Work" targetRef="Done" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMN-BROKER-TRADE-RESULT-diagram">
+    <bpmndi:BPMNPlane id="BPMN-BROKER-TRADE-RESULT-plane" bpmnElement="BPMN-BROKER-TRADE-RESULT">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="100" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Work_di" bpmnElement="Work">
+        <dc:Bounds x="200" y="78" width="135" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Done_di" bpmnElement="Done">
+        <dc:Bounds x="520" y="100" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Begin_di" bpmnElement="Begin">
+        <di:waypoint x="136" y="118" />
+        <di:waypoint x="200" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Success_di" bpmnElement="Success">
+        <di:waypoint x="335" y="118" />
+        <di:waypoint x="520" y="118" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

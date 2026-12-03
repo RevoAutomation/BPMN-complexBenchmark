@@ -1,0 +1,231 @@
+# BPMN-complexBenchmark
+
+BPMN-complexBenchmark is an open benchmark suite for comparing workflow execution on your own hardware. Its workloads range from a counter update to persistent business processes with concurrent clients, history checks, and durable writes.
+
+**BPMN-Warehouse** exercises ordering, payments, fulfillment, and inventory. **BPMN-Broker** exercises order submission, market triggers, settlement, and persisted trade status against a reproducible synthetic market.
+
+Five workloads for benchmarking BPMN execution on your own hardware, with reference measurements for RevoDB, CIB seven, Operaton, Flowable, and Kogito.[^camunda8] The suite measures throughput, p95 latency, CPU time, hardware cycles, memory, and block I/O. Resource costs are reported per service and per successful completion.
+
+| Benchmark | Workflow | Unit of completion |
+|---|---|---|
+| BPMN-Simple-A | Three service tasks increment a counter from 0 to 3. | Process instance |
+| BPMN-Simple-B | A business rule task calculates a fee from age, amount, country, and customer type. The DMN table sums the contributions of matching rules. | Process instance |
+| BPMN-Warehouse | Five BPMN processes cover new orders, payments, order status, deliveries, and stock levels. | Committed business operation |
+| BPMN-Broker | A trade proceeds through order submission, market feed when needed, settlement, and status lookup. | Settled trade cycle. Individual BPMN completions are also reported. |
+| BPMN-PDF-INVOICE | Reads the structured invoice XML, checks tax groups, and posts a balanced journal entry. | Correctly posted incoming invoice |
+
+BPMN-Simple-A and BPMN-Simple-B are based on the Camunda 7 alternatives comparison suite. The runner fetches the model and reference rules for BPMN-Simple-B from a pinned commit. [Upstream benchmark](https://github.com/Marcin-Pankowski/camunda7-alternatives-benchmark/tree/656f8f2524d6abff7459546313198d5385c4a267)
+
+## Benchmark specifications
+
+The versioned rulebooks define the workload, fixtures, scoring, correctness checks, and evidence to publish with a result. Their requirements apply to engines with relational or non-relational storage.
+
+- [BPMN-Simple-A and BPMN-Simple-B specification v1.1](docs/bpmn-simple-specification.md)
+- [BPMN-Warehouse specification v1.3](docs/bpmn-warehouse-specification.md)
+- [BPMN-Broker specification v1.4](docs/bpmn-broker-specification.md)
+- [BPMN-PDF-INVOICE specification](docs/bpmn-pdf-invoice-specification.md)
+- [Resource measurement requirements for all workloads](docs/bpmn-resource-measurement.md)
+
+The rulebooks and repository-authored benchmark examples use GNU GPL version 3 only. [License and covered files](LICENSE.md)
+
+RevoAutomation maintains this repository and develops RevoDB. The same scoring and disclosure rules apply to every participating engine. See [Contributing](CONTRIBUTING.md) to submit adapters, corrections, or reproducible measurements.
+
+## Result validity
+
+The **100% correct response rule** applies to all engines and all workloads. The driver checks the expected output for every scored response. An incorrect answer, unexpected protocol status, overload rejection, timeout, or missing response invalidates the entire run. Report the reason and omit that run from throughput comparisons. A later successful retry cannot make it eligible. A New Order rejection prescribed by the workload is correct when it returns the expected outcome. It contributes zero to Warehouse throughput.
+
+The **durable acknowledgement rule** applies to all workloads. The system must confirm required writes on non-volatile storage before reporting success. Runs using a RAM disk as durable storage or confirming writes before sync are ineligible for comparison. [Shared durability requirements](docs/bpmn-durability-requirements.md)
+
+## Preliminary results
+
+Benchmark run on November 29–30, 2026, on an Intel Core i7-7820HQ with four physical cores and 8 GiB host RAM under WSL2. The original results used a five-minute measurement window, four Python load-generator processes, and 32 concurrent clients. Warm-up was two minutes for RevoDB and five minutes for the other stacks.
+
+These measurements predate the shared durability rule. They retain their original disclosures and have not been revalidated against the new disclosure requirements.
+
+![Throughput by engine for the measured workloads and the pending public Broker profile on linear axes starting at zero. The invoice panel shows correctly posted invoices per second and the different run sizes.](results/2026-11-29-multi-engine/throughput.png)
+
+| Workload | RevoDB | CIB seven | Operaton | Flowable | Kogito |
+|---|---:|---:|---:|---:|---:|
+| BPMN-Simple-A | 3,390.14 | 465.25 | 399.28* | 675.23 | **91.37**† |
+| BPMN-Simple-B | 3,080.46 | 339.07 | 337.85 | 448.56 | **110.82**† |
+| BPMN-Warehouse | 492.71 | 63.33 | 68.97 | No adapter | No adapter |
+| BPMN-Broker | Pending | Pending | Pending | Pending | Pending |
+
+Rates are completions per second in the workload-specific units above. † Kogito shows the highest result in the follow-up concurrency sweep. Both peaks used 50 clients and a 60-second measurement window. The original five-minute Kogito measurements remain in the run archive. *The Operaton result marked with an asterisk was measured separately on November 30 using the same load, warm-up, and measurement settings. The initial attempt stopped during setup when Docker Desktop could not bind the required ports in WSL.* In this November comparison, Flowable and Kogito cover BPMN-Simple-A and BPMN-Simple-B.
+
+Broker reference measurements are pending for the public synthetic fixture. Compare Broker results using the same fixture and client count.
+
+[Latency, CPU cycles, memory, and setup details](results/2026-11-29-multi-engine/README.md) · [Machine-readable results](results/2026-11-29-multi-engine/comparison.json) · [Public Broker profile](docs/bpmn-broker-specification.md#3-fixture-and-load)
+
+### CPU utilization in Kogito
+
+The Kogito Simple benchmark runs left substantial CPU capacity idle on this host. The Kogito follow-up varied concurrency while keeping durable writes enabled. From **10 to 25 concurrent users**, throughput more than doubled in both scenarios. Increasing concurrency from **25 to 50 users** added only **12.8% in Simple-A** and **10.5% in Simple-B**, while p95 latency roughly doubled. From **50 to 100 users**, throughput fell by **35.4% in Simple-A** and **15.0% in Simple-B**. On this setup, **25 users** offered the best observed balance between throughput and response time.
+
+Each of the eight measured runs used **60 seconds of warm-up and 60 seconds of measurement**, four load-generator processes, and a JDBC pool capped at 32 connections. PostgreSQL synchronous commits and Kafgres segment sync before acknowledgment stayed enabled. Every scored response was correct. Two aborted attempts were rerun in fresh containers with complete measurement windows.
+
+[All eight Kogito measurements and reproduction instructions](results/2026-11-30-kogito-concurrency/README.md)
+
+Flowable and Kogito also have runnable adapters for Warehouse and Broker. The historical table above contains no scores for those engine and workload combinations. See [Portable adapter runs](#portable-adapter-runs).
+
+### BPMN-PDF-INVOICE results
+
+RevoDB used **1,000 PDFs for warm-up** and **30,000 invoices for measurement**. The Java engines were configured for **100 warm-up PDFs** and **3,000 measured invoices**. The four scored Java engines each correctly posted all 3,000 measured invoices from the same validated corpus. All runs used four concurrent clients.
+
+| Engine | Correct bookings/s |
+| --- | ---: |
+| RevoDB | 363.82 |
+| CIB seven | 10.19 |
+| Operaton | 9.82 |
+| Flowable | 4.63 |
+| Kogito | 2.03 |
+
+The RevoDB result comes from an earlier run with a separate validated cohort. [Run report and source data](results/2026-12-01-pdf-invoice/README.md)
+
+[^camunda8]: Camunda's SaaS Trial and Free Terms expressly prohibit benchmarking. The Self-Managed Non-Production Terms permit internal performance evaluation and give no express permission to publish a competitive benchmark. We omit Camunda 8 from the published comparison. [Camunda terms](https://legal.camunda.com/licensing-and-other-legal-terms) · [Local Self-Managed evaluation guide](docs/camunda8-local-evaluation.md)
+
+## BPMN diagrams
+
+### BPMN-Simple-A · Counter increments
+
+![BPMN-Simple-A starts, increments the counter in three service tasks, and ends.](docs/bpmn/scenario-a.png)
+
+### BPMN-Simple-B · Pricing decision
+
+![BPMN-Simple-B starts, evaluates the Pricing DMN decision in one business rule task, and ends.](docs/bpmn/scenario-b.png)
+
+### BPMN-Warehouse
+
+The load generator selects one of five independently deployed processes. The numbered panels show the operations performed inside each service task. New Order includes an invalid-item case that rolls back its database changes after processing the earlier order lines. [Warehouse BPMN models and operations](benchmarks/portable/warehouse)
+
+![Warehouse process flows and service-task operations for New Order, Payment, Order Status, Delivery, and Stock Level. New Order reads master data, allocates an order number, processes 5–15 order lines, and calculates the total. A simulated invalid last item rolls back the order and follows the rejection branch.](docs/bpmn/warehouse.png)
+
+### BPMN-Broker
+
+The Python load driver calls the independently deployed models in sequence. Market orders proceed directly from Trade Order to Trade Result. Limit orders go through Market Feed before settlement. Both paths end with a Trade Status lookup. [Broker BPMN models and operations](benchmarks/portable/broker)
+
+![Broker process flows and service-task operations. Trade Order checks authorization, estimates costs and queues an event. Market Feed updates quotes and triggers eligible orders. Trade Result matches positions and posts settlement. Trade Status reads the persisted outcome.](docs/bpmn/broker.png)
+
+## Setup and first run
+
+You need Linux x86-64 or WSL2 on x86-64, Docker with Linux containers and cgroup v2, Python 3.10 or later, gzip, k6, and a C compiler with static libc for the resource sampler. Run the commands in a Linux shell. [k6 installation](https://grafana.com/docs/k6/latest/set-up/install-k6/)
+
+For the four packaged RevoDB workloads, download the evaluation build without signing in and follow the checksum and installation instructions in the [RevoDB Demo repository](https://github.com/RevoAutomation/RevoDB-Demo). Accept the evaluation agreement in the installer before installing. The reference results above were collected with a development runtime and an internal multi-engine runner. See the separate CIB seven test path below.
+
+~~~sh
+gh auth login
+gh repo clone RevoAutomation/BPMN-complexBenchmark
+cd BPMN-complexBenchmark
+# Install the evaluation build from the RevoDB Demo repository before continuing.
+
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python run.py --clients 2 --warmup 2 --measure 10 --output out/smoke
+~~~
+
+The runner builds local images from the release binaries. Each workload runs in isolated containers with a fresh test database. The runner validates the business results, writes a JSON file per workload, and removes the test containers and their volumes. If needed under WSL, set `DOCKER_BIN=docker.exe`. Use `K6_BIN` to select a different k6 binary.
+
+## Run your own measurements
+
+~~~sh
+python run.py --warmup 60 --measure 600 --clients 32 --pool-size 32 \
+  --cpu-cycles --output out/full
+
+python benchmarks/resource_report.py merge --output out/full/combined.json \
+  out/full/A.json out/full/B.json out/full/BPMN-Warehouse.json out/full/BPMN-Broker.json
+~~~
+
+Use `--case BPMN-Simple-A BPMN-Simple-B` to select the two simple workloads. Their short IDs A and B are also accepted and used in output filenames. Use the same option to select the other workloads and `--warehouses` to set the Warehouse data scale. For Broker, use `--broker-clients 32` for the public 32-client reference data scale or `--broker-clients 2` for a smoke test. The runner seeds enough distinct synthetic accounts and securities for the selected client count.
+
+### Portable adapter runs
+
+The Flowable 8.0.0 and Kogito 10.2.0 JVM runners build their images and start isolated stacks. They use the shared Warehouse and Broker models and the same example business operations. Install `requirements.txt` and make k6 available for Warehouse.
+
+~~~sh
+python run_flowable.py --clients 2 --workers 2 --warmup 5 --measure 15 --output out/flowable-smoke
+python run_kogito.py --clients 2 --warmup 5 --measure 15 --output out/kogito-smoke
+~~~
+
+Select a workload with `--case BPMN-Warehouse` or `--case BPMN-Broker`. For a timed run use `--warmup 60 --measure 600`. For Broker at 32 clients, pass `--clients 32` to generate the matching synthetic fixture. The standalone adapters use k6 for Warehouse and a threaded Python driver for Broker. Record those load-generator settings when comparing them to the historical four-process runs.
+
+### PDF invoice runs
+
+Use the [PDF invoice setup](benchmarks/portable/pdf-invoice/README.md) for the canonical BPMN model, the validated fixture downloads and the runners for RevoDB 19, CIB seven, Operaton, Flowable and Kogito. RevoDB 19 has its own demo package for this workload.
+
+The standard profile uses **60 seconds of warm-up and 600 seconds of measurement**. Label different windows as separate profiles.
+
+The console and JSON `summary` report instances/s, CPU ms/instance, RAM MiB·s/instance, and block I/O operations/instance. The JSON `resources` also reports the measurement window, service-level details, mean and sampled peak RAM, read and write counts, and IOPS. Broker retains settled trade cycles per second as its primary workload score and shows the separate BPMN instance rate in `summary`. The `--cpu-cycles` flag requests hardware counting through `CAP_PERFMON`. Missing counters are reported as `null` in JSON. The load generator runs outside the measured services. [Resource measurement requirements and reporting protocol](docs/bpmn-resource-measurement.md)
+
+## Business workloads
+
+Warehouse and Broker use individual BPMN 2.0 processes for business operations. Service tasks perform the operations and gateways route business outcomes. Compare the same workflow, fixture scale and measurement profile across engines.
+
+### Warehouse ordering and fulfillment
+
+New Order reads customer and item data, allocates an order number, creates order lines and adjusts inventory. An invalid final item exercises rollback. Payment posts and records a customer payment. Order Status retrieves the order and its lines, Delivery fulfills pending orders, and Stock Level checks recent items for low inventory. The score counts committed business operations per second across these five paths. The ACID checks cover the observable guarantees described in the [Warehouse rulebook](docs/bpmn-warehouse-specification.md).
+
+### Broker order lifecycle
+
+Concurrent clients alternate market and limit buys using distinct accounts and securities. A qualifying quote releases a pending limit order. A durable event links order submission to settlement, where the system updates holdings and financial records. The driver reads back trade status and checks the ordered history before scoring a cycle. The score counts verified settled trade cycles per second. The report includes individual BPMN completions. [Broker rulebook and fixture](docs/bpmn-broker-specification.md)
+
+## Optional implementation examples
+
+The following SQL-based examples use a relational data store. You can implement an equivalent adapter with a different storage model and use the same rulebooks and BPMN models.
+
+### Run against your own CIB seven test instance
+
+The included runner provisions RevoDB. The same load drivers also work with a prepared CIB seven instance. For Warehouse or Broker, provision a fresh relational business data store, set `BENCHMARK_DATABASE_URL`, and apply `schema.sql`, `cibseven/worker.sql`, and the matching seed.
+
+~~~sh
+package=benchmarks/portable/warehouse
+psql "$BENCHMARK_DATABASE_URL" -X -v ON_ERROR_STOP=1 -f "$package/schema.sql" -f "$package/cibseven/worker.sql"
+psql "$BENCHMARK_DATABASE_URL" -X -v ON_ERROR_STOP=1 --set=warehouses=2 --set=seed=42 -f benchmarks/seed-oltp.sql
+python benchmarks/portable/deploy.py cibseven "$API_URL" "$package/cibseven"
+python benchmarks/portable/worker.py cibseven "$API_URL" "$package/cibseven/connector.json"
+~~~
+
+Run the worker in a separate terminal or container. For a resource comparison, include the worker containers with `--service`. You can then start Warehouse in another terminal.
+
+~~~sh
+mkdir -p out
+ENGINE=cibseven API_URL="$API_URL" WAREHOUSES=2 CLIENTS=32 RUN_ID=cib-warehouse-01 \
+  python benchmarks/resource_report.py --benchmark BPMN-Warehouse --warmup 60 --measure 600 \
+  --service engine=cibseven --service postgres=postgres --service worker=worker \
+  --output out/cib-warehouse.json -- k6 run --quiet benchmarks/portable/load.js
+~~~
+
+Use `benchmarks/portable/broker` and its synthetic seed for Broker. Its load driver is `python benchmarks/portable/broker/load.py cibseven "$API_URL" --clients 2`.
+
+For BPMN-Simple-A and BPMN-Simple-B, deploy the upstream CIB seven models and DMN decision with process IDs `ScenarioA` and `ScenarioB`. Run `python -c 'from run import references; references()'` to fetch the reference rules for BPMN-Simple-B. Set `ENGINE=cibseven` and set `BENCH_SCENARIO` to the selected workload. Use `--benchmark BPMN-Simple-A` or `--benchmark BPMN-Simple-B` with `k6 run --quiet benchmarks/compare-cibseven.js`.
+
+### Measure an independently prepared BPMN-PDF-INVOICE deployment
+
+Prepare a deployment and validated corpus as described in the PDF invoice specification. Run the sampler with `--benchmark BPMN-PDF-INVOICE` and your load driver in place of the k6 command above. Include every container required for invoice processing and persistence. The driver must use the shared timestamps and return the audited counts in the documented format. [Invoice workload](docs/bpmn-pdf-invoice-specification.md) · [Driver result format](docs/bpmn-resource-measurement.md#driver-result-format)
+
+## BPMN-Warehouse ACID verification
+
+The RevoDB runner can run the ACID checks in a fresh seeded test database.
+
+~~~sh
+python run.py --acid --output out/acid-rapidoris
+~~~
+
+For a prepared deployment, use a dedicated test database with the Warehouse seed and deployed models. The CIB seven test adapter handles its own external tasks during these checks. Keep the regular workers and load generators disconnected from this database during the test. Set `BENCHMARK_DATABASE_URL` to the test database and `BENCHMARK_ENGINE_TOKEN` when the API requires a token.
+
+~~~sh
+python3 benchmarks/portable/warehouse/acid.py rapidoris "$RAPIDORIS_URL" \
+  --isolated-test-db --postgres-container "$RAPIDORIS_PG" \
+  --output results/warehouse-acid-rapidoris/acid.json
+
+python3 benchmarks/portable/warehouse/acid.py cibseven "$CIB_URL" \
+  --isolated-test-db --connector benchmarks/portable/warehouse/cibseven/connector.json --postgres-container "$CIB_PG" \
+  --output results/warehouse-acid-cibseven/acid.json
+~~~
+
+The `--postgres-container` option enables an abrupt database process stop and restart with the same volume. The suite verifies that the DSN points to the selected container before stopping it. The recovery test reports `not_run` when this option is omitted. Under WSL, `DOCKER_BIN` can point to `docker.exe`. Use `--consistency-only` to check the same invariants read-only after a load test.
+
+Each case reports `passed`, `failed`, or `not_run`. The suite checks four Warehouse invariants, business transactions, concurrent calls, and crash recovery. The RevoDB profile also tests joint rollback of business data and process history. The CIB seven profile checks task redelivery after the worker's database commit. The reports identify the additional cases for repeatable price reads, phantom rows, media failures, and power failures. [RevoDB ACID report](results/warehouse-acid-rapidoris/acid.json) · [CIB seven ACID report](results/warehouse-acid-cibseven/acid.json)
+
+## Repository and release
+
+Authorized evaluators can obtain the runtime separately from the [RevoDB Demo downloads](https://github.com/RevoAutomation/RevoDB-Demo/releases). The build recipes fetch the required Docker base images from their respective providers.

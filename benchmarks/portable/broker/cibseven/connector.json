@@ -1,0 +1,30 @@
+{
+  "operations": {
+    "trade-order": "p_a40888647b1ecccf8a9774c6_op0",
+    "market-feed": "p_a40888647b1ecccf8a9774c6_op1",
+    "trade-result": "p_a40888647b1ecccf8a9774c6_op2",
+    "trade-status": "p_a40888647b1ecccf8a9774c6_op3"
+  },
+  "topics": {
+    "benchmark-a40888647b1ecccf8a9774c6-0-Work": {
+      "operation": "trade-order",
+      "process": "BPMN-BROKER-TRADE-ORDER",
+      "node": "Work"
+    },
+    "benchmark-a40888647b1ecccf8a9774c6-1-Work": {
+      "operation": "market-feed",
+      "process": "BPMN-BROKER-MARKET-FEED",
+      "node": "Work"
+    },
+    "benchmark-a40888647b1ecccf8a9774c6-2-Work": {
+      "operation": "trade-result",
+      "process": "BPMN-BROKER-TRADE-RESULT",
+      "node": "Work"
+    },
+    "benchmark-a40888647b1ecccf8a9774c6-3-Work": {
+      "operation": "trade-status",
+      "process": "BPMN-BROKER-TRADE-STATUS",
+      "node": "Work"
+    }
+  }
+}
