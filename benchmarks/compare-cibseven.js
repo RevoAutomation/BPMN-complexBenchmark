@@ -1,3 +1,4 @@
+// Adapted from the Apache-2.0 Scenario A and B k6 drivers. See THIRD_PARTY_NOTICES.md for the pinned sources and changes.
 import http from 'k6/http';
 import { check } from 'k6';
 import { Counter, Trend } from 'k6/metrics';
