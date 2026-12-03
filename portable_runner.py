@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 from run import BENCH, DOCKER, K6, ROOT, docker, readiness
-from resource_report import BENCHMARK_UNITS, DockerSampler, Window, write_report
+from resource_report import BENCHMARK_UNITS, DockerSampler, Window, print_result_summary, write_report
 from portable.benchmark_profiles import add_timing_options, configure_timing, timed_name
 
 PORTABLE = BENCH / "portable"
@@ -182,7 +182,7 @@ def main(kind):
     else:
         parser.set_defaults(workers=0)
     parser.add_argument("--lead", type=int, default=12)
-    parser.add_argument("--cpu-cycles", action="store_true")
+    parser.add_argument("--cpu-cycles", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--output", type=Path, default=ROOT / "out" / kind)
     args = parser.parse_args()
     configure_timing(parser, args)
@@ -203,6 +203,8 @@ def main(kind):
         result = run_case(case, args, kind)
         name = result["benchmarkName"]
         write_report(result, args.output / f"{name}.json")
+        if not result["exit_code"]:
+            print_result_summary(result)
         failed |= bool(result["exit_code"])
         if result["exit_code"]:
             print(f"{name}: invalid run (see JSON report)", flush=True)

@@ -172,7 +172,7 @@ def main():
     parser.add_argument("--pool-size",type=int,default=32)
     parser.add_argument("--warehouses",type=int,default=2)
     parser.add_argument("--lead",type=int,default=8)
-    parser.add_argument("--cpu-cycles",action="store_true")
+    parser.add_argument("--cpu-cycles", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--output",type=Path,default=ROOT/"out")
     args=parser.parse_args()
     configure_timing(parser, args)

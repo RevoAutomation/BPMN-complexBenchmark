@@ -218,6 +218,8 @@ def resource_report(window, traces, observed_completed, unit, success, cycles_re
             "block_read_ops": reads, "block_write_ops": writes,
             "block_read_bytes": read_bytes, "block_write_bytes": written_bytes,
             "block_iops": (reads + writes) / window.seconds if io_counts is not None else None,
+            "block_read_iops": reads / window.seconds if io_counts is not None else None,
+            "block_write_iops": writes / window.seconds if io_counts is not None else None,
             "cpu_cycles": cycles,
             "pmu_running_fraction": ratio,
             "ram_mean_mib": memory_mib_seconds / window.seconds,
@@ -264,6 +266,11 @@ def merge(args):
     write_report({"sources": sources, "runs": runs}, options.output)
 
 
+def io_rate(total, operation, seconds):
+    count = total.get(f"block_{operation}_ops")
+    return count / seconds if count is not None and seconds > 0 else None
+
+
 def result_summary(resources):
     total = resources["services"]["total"]
     valid = resources.get("valid", total.get("cpu_usec_per_completion") is not None)
@@ -279,6 +286,11 @@ def result_summary(resources):
         "instances": instances if valid else None,
         "instances_per_second": instances / resources["window_seconds"] if valid else None,
         "cpu_ms_per_instance": cpu_usec / 1000 if valid and cpu_usec is not None else None,
+        "cpu_cycles_per_instance": metrics.get("cpu_cycles_per_completion") if valid else None,
+        "ram_mean_mib": total.get("ram_mean_mib") if valid else None,
+        "ram_sampled_peak_mib": total.get("ram_sampled_peak_mib") if valid else None,
+        "block_read_iops": io_rate(total, "read", resources["window_seconds"]) if valid else None,
+        "block_write_iops": io_rate(total, "write", resources["window_seconds"]) if valid else None,
         "ram_mib_seconds_per_instance": metrics.get("ram_mib_seconds_per_completion") if valid else None,
         "block_io_ops_per_instance": metrics.get("block_io_ops_per_completion") if valid else None,
     }
@@ -294,6 +306,11 @@ def print_result_summary(report, *, file=sys.stdout):
     name = report.get("benchmarkName", report["benchmark"])
     print(f"{name} | {value('instances_per_second')} instances/s"
           f" | {value('cpu_ms_per_instance')} CPU ms/instance"
+          f" | {value('cpu_cycles_per_instance')} CPU cycles/instance"
+          f" | {value('ram_mean_mib')} mean RAM MiB"
+          f" | {value('ram_sampled_peak_mib')} peak RAM MiB"
+          f" | {value('block_read_iops')} read IOPS"
+          f" | {value('block_write_iops')} write IOPS"
           f" | {value('ram_mib_seconds_per_instance')} RAM MiB·s/instance"
           f" | {value('block_io_ops_per_instance')} block I/O ops/instance", file=file, flush=True)
 
@@ -318,7 +335,7 @@ def main():
     parser.add_argument("--service", action="append", required=True, metavar="ROLE=CONTAINER")
     add_timing_options(parser)
     parser.add_argument("--lead", type=int, default=6, help="Seconds reserved for workload and sampler startup")
-    parser.add_argument("--cpu-cycles", action="store_true")
+    parser.add_argument("--cpu-cycles", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--output", type=Path)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()

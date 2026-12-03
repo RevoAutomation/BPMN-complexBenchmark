@@ -121,8 +121,7 @@ Run the `-1M` profile with `--short` for **15 seconds of warm-up and 60 seconds 
 
 ~~~sh
 python run.py --short --clients 32 --pool-size 32 --output out/short
-python run.py --clients 32 --pool-size 32 \
-  --cpu-cycles --output out/full
+python run.py --clients 32 --pool-size 32 --output out/full
 
 python benchmarks/resource_report.py merge --output out/full/combined.json \
   out/full/BPMN-Simple-A-10M.json out/full/BPMN-Simple-B-10M.json \
@@ -148,7 +147,7 @@ Use the [PDF invoice setup](benchmarks/portable/pdf-invoice/README.md) for the c
 
 For `-1M`, use `python run_invoice.py --short` with the same corpus and engine options as the `-10M` default. Keep results from historical fixed-count invoice runs separate from both profiles.
 
-The console and JSON `summary` report instances/s, CPU ms/instance, RAM MiB·s/instance, and block I/O operations/instance. The JSON `resources` also reports the measurement window, service-level details, mean and sampled peak RAM, read and write counts, and IOPS. Broker retains settled trade cycles per second as its primary workload score and shows the separate BPMN instance rate in `summary`. The `--cpu-cycles` flag requests hardware counting through `CAP_PERFMON`. Missing counters are reported as `null` in JSON. The load generator runs outside the measured services. [Resource measurement requirements and reporting protocol](docs/bpmn-resource-measurement.md)
+Both scored timing profiles collect CPU time, hardware cycles, RAM and separate read and write block IOPS for the engine stack. The console and JSON `summary` include per-instance CPU and RAM costs, mean and sampled peak RAM, IOPS and combined block operations per instance. The JSON `resources` object includes per-service measurements. Broker retains settled trade cycles per second as its primary score and reports BPMN instance metrics separately. Hardware counting uses `CAP_PERFMON`. Missing counters are reported as `null` in JSON. The load generator runs outside the measured services. [Resource measurement requirements and reporting protocol](docs/bpmn-resource-measurement.md)
 
 ## Business workloads
 

@@ -38,4 +38,4 @@ python run_invoice.py --short --corpus fixtures/invoices --output out/invoice-sh
 python run_invoice.py --corpus fixtures/invoices --output out/invoice-full
 ~~~
 
-Use `--engines` to select a subset. `--smoke` is unscored. `--short` selects the scored `-1M` profile and collects engine-stack resource counters for RevoDB and CIB seven. The historical reference results use fixed invoice counts and are documented separately. For LVM and other layered storage, follow the [resource measurement rules](../../../docs/bpmn-resource-measurement.md) and use only one device accounting layer.
+Use `--engines` to select a subset. `--smoke` is unscored. Both scored profiles collect CPU cycles, memory and separate read and write block IOPS for every engine. The scope includes the runtime, data stores, and required execution workers. For LVM and other layered storage, select one accounting layer. [Resource measurement rules](../../../docs/bpmn-resource-measurement.md)

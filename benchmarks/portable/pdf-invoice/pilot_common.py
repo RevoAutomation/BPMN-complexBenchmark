@@ -168,6 +168,24 @@ def run_phase(executor, clients, jobs, seconds, *, deadline=None):
 
 
 def run_measurement(executor, clients, jobs, seconds):
+    sync_dir = os.environ.get("BENCHMARK_RESOURCE_SYNC")
+    if sync_dir:
+        sync = Path(sync_dir)
+        (sync / "ready").touch()
+        wait_until = perf_counter() + 60
+        plan = sync / "window.json"
+        while not plan.is_file():
+            if perf_counter() >= wait_until:
+                raise TimeoutError("The host did not schedule resource sampling.")
+            sleep(0.05)
+        window = json.loads(plan.read_bytes())
+        now = time_ns()
+        delay = (window["start"] * 1_000_000 - now) / 1e9
+        if delay <= 0 or window["end"] - window["start"] != seconds * 1000:
+            raise ValueError("Invalid resource sampling window from the host.")
+        deadline = perf_counter() + (window["end"] * 1_000_000 - now) / 1e9
+        sleep(delay)
+        return run_phase(executor, clients, jobs, seconds, deadline=deadline), {"measurementWindow": window}
     containers = os.environ.get("BENCHMARK_RESOURCE_CONTAINERS")
     if not containers:
         return run_phase(executor, clients, jobs, seconds), {}

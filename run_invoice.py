@@ -10,14 +10,16 @@ import signal
 import socket
 import subprocess
 import sys
-from contextlib import nullcontext
+from contextlib import ExitStack, contextmanager, nullcontext
 import time
 import traceback
+import tempfile
 from urllib.error import URLError
 
 from datetime import datetime, timezone
 
 from run import BENCH, DOCKER
+from resource_report import DockerSampler, Window, print_result_summary, resource_report, result_summary
 from portable_runner import FLOWABLE_IMAGE, WORKER_IMAGE, address
 
 HERE = Path(__file__).resolve().parent
@@ -119,7 +121,7 @@ def prepare(engines):
                    str(INVOICE), timeout=600)
     if set(engines) & ADAPTERS.keys():
         docker("pull", "postgres:17", timeout=600)
-    if "cibseven" in engines:
+    if set(engines) & ADAPTERS.keys():
         docker("build", "-t", WORKER_IMAGE, "-f", str(HERE / "docker/external-worker.Dockerfile"), str(HERE), timeout=600)
 
 
@@ -134,17 +136,21 @@ def selected_images(engines):
             names |= {"kafgres": KAFGRES_IMAGE, "kogito": KOGITO_APP, "kogitoDriver": KOGITO_DRIVER}
         else:
             names[engine] = ADAPTERS[engine]
-    if "cibseven" in engines:
-        names["cibsevenWorker"] = WORKER_IMAGE
+    if set(engines) & ADAPTERS.keys():
+        names["externalWorker"] = WORKER_IMAGE
     return {name: {"tag": image, "id": docker("image", "inspect", image, "--format", "{{.Id}}")}
             for name, image in names.items()}
 
 
-def run_pilot(command, env, budget):
+def run_pilot(command, env, budget, observe=None):
+    deadline = time.monotonic() + budget
     with subprocess.Popen(command, env=env, start_new_session=True) as process:
         try:
-            status = process.wait(timeout=budget)
-        except (KeyboardInterrupt, subprocess.TimeoutExpired):
+            with observe(process, deadline) if observe else nullcontext():
+                status = process.wait(timeout=max(0, deadline - time.monotonic()))
+                if status:
+                    raise subprocess.CalledProcessError(status, command[0])
+        except BaseException:
             for stop_signal in (signal.SIGTERM, signal.SIGKILL):
                 try:
                     os.killpg(process.pid, stop_signal)
@@ -156,15 +162,38 @@ def run_pilot(command, env, budget):
                     except subprocess.TimeoutExpired:
                         pass
             raise
-        if status:
-            raise subprocess.CalledProcessError(status, command[0])
+
+
+
+@contextmanager
+def observe_kogito(process, deadline, sync, services, seconds, result):
+    with ExitStack() as stack:
+        sampler = DockerSampler(stack, services, True)
+        while not (sync / "ready").exists():
+            if process.poll() is not None:
+                raise RuntimeError("The Kogito driver exited before resource sampling could start.")
+            if time.monotonic() >= deadline:
+                raise TimeoutError("The Kogito driver did not reach its measurement window.")
+            time.sleep(0.05)
+        window = Window.schedule(0, seconds, 3)
+        with sampler.capture(window) as samples:
+            save(sync / "window.json", {"start": window.start, "end": window.end})
+            yield
+        report = json.loads(result.read_bytes())
+        if report["measurementWindow"] != {"start": window.start, "end": window.end}:
+            raise ValueError("The Kogito driver and sampler used different measurement windows.")
+        report["resources"] = resource_report(
+            window, samples, report["measurement"]["correct"], "booked_invoice", True, True, {})
+        if getattr(sampler, "block_device", None):
+            report["resources"]["block_device"] = sampler.block_device
+        save(result, report)
 
 
 def invoice_case(engine, root, build, result, budget, instance_timeout, *, smoke, short):
     prefix = f"overnight-invoice-{engine}-{secrets.token_hex(5)}"
     database, api, driver = (f"{prefix}-{role}" for role in ("db", "api", "driver"))
     worker = f"{prefix}-worker"
-    measure_resources = short and engine in ("revodb", "cibseven")
+    measure_resources = not smoke
     services = {"postgres": database}
     password = secrets.token_hex(24)
     database_image = {"revodb": REVODB_IMAGE, "kogito": KAFGRES_IMAGE}.get(engine, "postgres:17")
@@ -227,6 +256,7 @@ def invoice_case(engine, root, build, result, budget, instance_timeout, *, smoke
             env["BENCHMARK_ENGINE_URL"] = endpoint
             check = {"kogito": "q/health/ready", "flowable": "process-api/management/engine"}.get(engine, "engine-rest/version")
             wait_for(lambda: call(endpoint, check, method="GET") is not None, f"{engine} invoice API", 180)
+            services["api"] = api
             if engine == "kogito":
                 command = [DOCKER, "run", "--rm", "--name", driver, "--network", prefix,
                            "--user", f"{os.getuid()}:{os.getgid()}",
@@ -246,12 +276,12 @@ def invoice_case(engine, root, build, result, budget, instance_timeout, *, smoke
                            "-e", "BENCHMARK_DATABASE_URL=" + dsn, "--entrypoint", "sleep",
                            WORKER_IMAGE, "infinity")
                     started.append(worker)
-                    services |= {"api": api, "external_workers": worker}
+                    services["external_workers"] = worker
                     env["BENCHMARK_INVOICE_WORKER_CONTAINER"] = worker
                 command = [sys.executable, str(INVOICE / "pilot_external.py"), str(build), *corpus,
                            "--engine", engine, "--clients", "4", "--workers", "4",
                            "--timeout", str(instance_timeout)]
-        if measure_resources:
+        if measure_resources and engine != "kogito":
             env["BENCHMARK_RESOURCE_CONTAINERS"] = json.dumps(services)
         if short:
             command.append("--short")
@@ -259,7 +289,15 @@ def invoice_case(engine, root, build, result, budget, instance_timeout, *, smoke
             command.append("--smoke")
         if engine != "kogito":
             wait_for(lambda: tcp_ready(db_address), f"invoice database at {db_address}", 30)
-        run_pilot(command, env, budget)
+        if measure_resources and engine == "kogito":
+            with tempfile.TemporaryDirectory(prefix="invoice-sampling-") as directory:
+                sync = Path(directory)
+                command[2:2] = ["-v", f"{sync}:/sampling", "-e", "BENCHMARK_RESOURCE_SYNC=/sampling"]
+                _, measure_seconds = phase_lengths(smoke, short)
+                run_pilot(command, env, budget, lambda process, deadline: observe_kogito(
+                    process, deadline, sync, services, measure_seconds, result))
+        else:
+            run_pilot(command, env, budget)
     except BaseException:
         for name in started:
             subprocess.run([DOCKER, "logs", "--tail", "30", name], check=False, timeout=15)
@@ -312,8 +350,10 @@ def main():
     config = {"images": images, "benchmarkName": benchmark_name, "warmupSeconds": warmup,
               "measureSeconds": measured, "clients": 4, "smoke": args.smoke,
               "maxMinutesPerEngine": args.budget_minutes, "manifestSha256": manifest_hash,
+              "blockDevice": os.environ.get("BPMN_BLOCK_DEVICE"),
               "sourceSha256": {str(file.relative_to(HERE)): sha256(file.read_bytes()).hexdigest()
-                               for file in sorted([Path(__file__), PORTABLE / "worker.py",
+                               for file in sorted([Path(__file__), BENCH / "resource_report.py",
+                                                   BENCH / "resource_sampler.c", PORTABLE / "worker.py",
                                                    PORTABLE / "deploy.py", PORTABLE / "benchmark_profiles.py", *INVOICE.glob("*.py"),
                                                    *INVOICE.glob("*.sql"), *INVOICE.glob("*.bpmn"),
                                                    INVOICE / "package.json", *INVOICE.glob("sql/*.sql"),
@@ -349,6 +389,13 @@ def main():
                         or measurement["invoicesPerSecond"] != (
                             None if args.smoke else measurement["correct"] / measured)):
                     raise ValueError("Incorrect or incomplete invoice run")
+                if not args.smoke:
+                    resources = report["resources"]
+                    if resources["completed"] != measurement["correct"] or resources["window_seconds"] != measured:
+                        raise ValueError("Incorrect invoice resource measurement window or denominator")
+                    report.update(benchmark=PROCESS, summary=result_summary(resources))
+                    save(result, report)
+                    print_result_summary(report)
                 state["cases"][engine].update(status="completed", result=result.name,
                     measured=measurement["correct"], invoicesPerSecond=measurement["invoicesPerSecond"])
             except KeyboardInterrupt:

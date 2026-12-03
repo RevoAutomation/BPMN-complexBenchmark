@@ -33,7 +33,8 @@ phase lengths, observation tools, and available counters for each result.
 | Instances/s | Verified BPMN instances divided by measurement seconds. |
 | CPU ms/instance | Sum of CPU time for the measured services in milliseconds, divided by verified instances. Also report total CPU time and hardware cycles when available. |
 | RAM MiB·s/instance | Time integral of the combined stack's memory in MiB, divided by verified instances. Also report time-weighted mean RAM, sampled peak RAM, and the sample interval. |
-| Block I/O operations/instance | Sum of read and write operation counter deltas divided by verified instances. Also report separate read and write totals, I/O bytes and operations per second when available. Count each operation at one device layer only. |
+| Block I/O operations/instance | Sum of read and write operation counter deltas divided by verified instances. |
+| Read IOPS and write IOPS | Divide the read and write operation deltas separately by measurement seconds. Report both rates, the raw operation counts, and I/O bytes when available. Count each operation at one device layer only. |
 
 On Linux with LVM or device mapper, `io.stat` may include both a logical device and its backing device. Use `lsblk -o NAME,TYPE,MAJ:MIN,PKNAME` to identify the relevant backing device. Set `BPMN_BLOCK_DEVICE` to its exact `major:minor` value, for example `259:0`, when that single device contains the benchmark data. Record the device and accounting layer in the report. When I/O spans several devices and you cannot isolate a single layer, report the I/O result as unavailable until you can measure the relevant device set without double-counting.
 
@@ -60,7 +61,7 @@ verification failure. The object reports `measurementStartedAtMs`,
 An independently prepared invoice driver reports both `completed` and
 `verified` for the reconciled in-window bookings.
 
-Each generated result contains a `summary` with the four comparison metrics
+Each generated result contains a `summary` with the comparison metrics
 and a `resources` object with the underlying counts and measurements.
 `resource_report.py merge` preserves these summaries. Old reports without
 block I/O counters show those values as unavailable.

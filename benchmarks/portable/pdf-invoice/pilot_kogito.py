@@ -15,7 +15,7 @@ from kafka import KafkaConsumer, TopicPartition
 
 from pilot_common import (
     add_window_options, phase_lengths,
-    read_corpus, reconcile, require_durable_commit, run_phase, stage, write_report,
+    read_corpus, reconcile, require_durable_commit, run_measurement, run_phase, stage, write_report,
 )
 
 PORTABLE = Path(__file__).resolve().parents[1]
@@ -125,7 +125,7 @@ def main():
         clients = [client] * args.clients
         warm_seconds, measure_seconds = phase_lengths(args.smoke, args.short)
         warmup = run_phase(executor, clients, jobs["warmup"], warm_seconds)
-        measurement = run_phase(executor, clients, jobs["measure"], measure_seconds)
+        measurement, metrics = run_measurement(executor, clients, jobs["measure"], measure_seconds)
 
     responses = warmup.responses + measurement.responses
     with psycopg.connect(db_url) as admin:
@@ -134,7 +134,7 @@ def main():
     verified = verify_history(bootstrap, start, end, responses, args.timeout)
     properties = {"engineVersion": "Kogito 10.2.0 / Quarkus 3.27.2 JVM",
                   "databaseVersion": database, "clients": args.clients,
-                  "history": "kafgres", "historyVerifiedInstances": verified, "kafgres": kafgres}
+                  "history": "kafgres", "historyVerifiedInstances": verified, "kafgres": kafgres, **metrics}
     write_report(args.result, properties, manifest_hash, warmup, measurement, smoke=args.smoke)
 
 
