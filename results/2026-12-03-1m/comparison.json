@@ -1,0 +1,797 @@
+{
+  "date": "2026-12-03",
+  "profile": "1M",
+  "warmupSeconds": 15,
+  "measurementSeconds": 60,
+  "host": {
+    "cpu": "Intel Core i7-7820HQ",
+    "environment": "WSL2"
+  },
+  "brokerProfile": {
+    "name": "local-egen-1.14.0",
+    "customers": 1000,
+    "accounts": 5000,
+    "securities": 685,
+    "initialTrades": 28800
+  },
+  "invoiceManifestSha256": "1a0ee4e4dc434f0813f4ee88446d37e75c9b0f3b77e58c27b0f2bbc60854a914",
+  "results": [
+    {
+      "engine": "revodb",
+      "workload": "BPMN-Simple-A-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 227051,
+      "completionsPerSecond": 3784.1833333333334,
+      "unit": "process_instance",
+      "p50Ms": 8.0,
+      "p95Ms": 13.0,
+      "p99Ms": 18.0,
+      "verification": {
+        "verifiedWitnesses": 32,
+        "persistedInstances": 287354,
+        "historyEnabled": true
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 2218659.7636434105,
+        "ramMeanMiB": 680.96708984375,
+        "instances": 227051,
+        "instances_per_second": 3784.1833333333334,
+        "cpu_ms_per_instance": 0.7427678495139859,
+        "ram_mib_seconds_per_instance": 0.1799508717892676,
+        "block_io_ops_per_instance": 0.20487467573364573
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "BPMN-Simple-A-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 18492,
+      "completionsPerSecond": 308.2,
+      "unit": "process_instance",
+      "p50Ms": 99.0,
+      "p95Ms": 180.0,
+      "p99Ms": 222.09000000000015,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 22237
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 59939580.059863724,
+        "ramMeanMiB": 1360.8709635416667,
+        "instances": 18492,
+        "instances_per_second": 308.2,
+        "cpu_ms_per_instance": 21.569449059052562,
+        "ram_mib_seconds_per_instance": 4.415544982289639,
+        "block_io_ops_per_instance": 1.6218905472636815
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "BPMN-Simple-A-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 20254,
+      "completionsPerSecond": 337.56666666666666,
+      "unit": "process_instance",
+      "p50Ms": 90.0,
+      "p95Ms": 167.0,
+      "p99Ms": 209.47000000000116,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 23531
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 56730959.815690726,
+        "ramMeanMiB": 1567.47001953125,
+        "instances": 20254,
+        "instances_per_second": 337.56666666666666,
+        "cpu_ms_per_instance": 19.978783795793426,
+        "ram_mib_seconds_per_instance": 4.643438391027698,
+        "block_io_ops_per_instance": 1.4965438925644317
+      }
+    },
+    {
+      "engine": "flowable",
+      "workload": "BPMN-Simple-A-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 28447,
+      "completionsPerSecond": 474.1166666666667,
+      "unit": "process_instance",
+      "p50Ms": 62.0,
+      "p95Ms": 124.0,
+      "p99Ms": 158.0,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 32598
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 37714107.56244947,
+        "ramMeanMiB": 1123.33193359375,
+        "instances": 28447,
+        "instances_per_second": 474.1166666666667,
+        "cpu_ms_per_instance": 13.273012655113018,
+        "ram_mib_seconds_per_instance": 2.3693154292412206,
+        "block_io_ops_per_instance": 1.2174921784370936
+      }
+    },
+    {
+      "engine": "kogito",
+      "workload": "BPMN-Simple-A-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 7577,
+      "completionsPerSecond": 126.28333333333333,
+      "unit": "process_instance",
+      "p50Ms": 251.0,
+      "p95Ms": 286.0,
+      "p99Ms": 299.0,
+      "verification": {
+        "mode": "acknowledged Kafgres process events; aggregate retention audit",
+        "verifiedWitnesses": null,
+        "persistedInstances": null,
+        "retainedProcessEventRecords": 147312
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "kafgresFsyncBeforeAck": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 36798287.50296951,
+        "ramMeanMiB": 780.5855143229167,
+        "instances": 7577,
+        "instances_per_second": 126.28333333333333,
+        "cpu_ms_per_instance": 13.383890589943249,
+        "ram_mib_seconds_per_instance": 6.181223552774845,
+        "block_io_ops_per_instance": 5.631912366371915
+      }
+    },
+    {
+      "engine": "revodb",
+      "workload": "BPMN-Simple-B-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 202815,
+      "completionsPerSecond": 3380.25,
+      "unit": "process_instance",
+      "p50Ms": 9.0,
+      "p95Ms": 15.0,
+      "p99Ms": 20.0,
+      "verification": {
+        "verifiedWitnesses": 32,
+        "persistedInstances": 255505,
+        "historyEnabled": true
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 2720560.9244681112,
+        "ramMeanMiB": 696.7636393229167,
+        "instances": 202815,
+        "instances_per_second": 3380.25,
+        "cpu_ms_per_instance": 0.8947086211572123,
+        "ram_mib_seconds_per_instance": 0.2061278424148855,
+        "block_io_ops_per_instance": 0.22073318048467816
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "BPMN-Simple-B-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 13820,
+      "completionsPerSecond": 230.33333333333334,
+      "unit": "process_instance",
+      "p50Ms": 132.0,
+      "p95Ms": 240.0,
+      "p99Ms": 305.8099999999995,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 16031
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 89364715.28509407,
+        "ramMeanMiB": 1394.6222330729167,
+        "instances": 13820,
+        "instances_per_second": 230.33333333333334,
+        "cpu_ms_per_instance": 30.39950643994211,
+        "ram_mib_seconds_per_instance": 6.054799854151592,
+        "block_io_ops_per_instance": 2.217149059334298
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "BPMN-Simple-B-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 14002,
+      "completionsPerSecond": 233.36666666666667,
+      "unit": "process_instance",
+      "p50Ms": 131.0,
+      "p95Ms": 237.0,
+      "p99Ms": 291.9899999999998,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 16098
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 86778292.41051279,
+        "ramMeanMiB": 1436.8955403645834,
+        "instances": 14002,
+        "instances_per_second": 233.36666666666667,
+        "cpu_ms_per_instance": 29.92876817597486,
+        "ram_mib_seconds_per_instance": 6.157244138114198,
+        "block_io_ops_per_instance": 2.129838594486502
+      }
+    },
+    {
+      "engine": "flowable",
+      "workload": "BPMN-Simple-B-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 18709,
+      "completionsPerSecond": 311.81666666666666,
+      "unit": "process_instance",
+      "p50Ms": 96.0,
+      "p95Ms": 181.0,
+      "p99Ms": 223.0,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 21649
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 61168170.778716125,
+        "ramMeanMiB": 1122.9496744791666,
+        "instances": 18709,
+        "instances_per_second": 311.81666666666666,
+        "cpu_ms_per_instance": 21.23201560746165,
+        "ram_mib_seconds_per_instance": 3.6013138312443207,
+        "block_io_ops_per_instance": 1.5351435138168796
+      }
+    },
+    {
+      "engine": "kogito",
+      "workload": "BPMN-Simple-B-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 9132,
+      "completionsPerSecond": 152.2,
+      "unit": "process_instance",
+      "p50Ms": 207.0,
+      "p95Ms": 241.0,
+      "p99Ms": 279.6900000000005,
+      "verification": {
+        "mode": "acknowledged Kafgres process events; aggregate retention audit",
+        "verifiedWitnesses": null,
+        "persistedInstances": null,
+        "retainedProcessEventRecords": 141258
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "kafgresFsyncBeforeAck": "on",
+      "resources": {
+        "completionUnit": "process_instance",
+        "cpuCyclesPerCompletion": 41484041.35173018,
+        "ramMeanMiB": 677.60029296875,
+        "instances": 9132,
+        "instances_per_second": 152.2,
+        "cpu_ms_per_instance": 14.603620893561104,
+        "ram_mib_seconds_per_instance": 4.452038718585743,
+        "block_io_ops_per_instance": 4.8017958826106
+      }
+    },
+    {
+      "engine": "revodb",
+      "workload": "BPMN-Warehouse-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 37863,
+      "completionsPerSecond": 631.05,
+      "unit": "committed_workflow",
+      "p50Ms": 15.0,
+      "p95Ms": 211.0,
+      "p99Ms": 392.0,
+      "verification": {
+        "verifiedWitnesses": 32,
+        "persistedInstances": 50598,
+        "historyEnabled": true
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "prescribedRejections": 162,
+      "resources": {
+        "completionUnit": "committed_workflow",
+        "cpuCyclesPerCompletion": 11011084.352164382,
+        "ramMeanMiB": 1234.59375,
+        "instances": 37863,
+        "instances_per_second": 631.05,
+        "cpu_ms_per_instance": 3.7585251300742146,
+        "ram_mib_seconds_per_instance": 1.9564119324934632,
+        "block_io_ops_per_instance": 2.637086337585506
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "BPMN-Warehouse-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 2407,
+      "completionsPerSecond": 40.11666666666667,
+      "unit": "committed_workflow",
+      "p50Ms": 724.0,
+      "p95Ms": 1444.699999999999,
+      "p99Ms": 2530.819999999998,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 2865
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "prescribedRejections": 15,
+      "resources": {
+        "completionUnit": "committed_workflow",
+        "cpuCyclesPerCompletion": 422902804.6530951,
+        "ramMeanMiB": 1770.7014973958333,
+        "instances": 2407,
+        "instances_per_second": 40.11666666666667,
+        "cpu_ms_per_instance": 158.05375446614042,
+        "ram_mib_seconds_per_instance": 44.13879927035729,
+        "block_io_ops_per_instance": 18.179476526796844
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "BPMN-Warehouse-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 2549,
+      "completionsPerSecond": 42.483333333333334,
+      "unit": "committed_workflow",
+      "p50Ms": 684.0,
+      "p95Ms": 1417.9,
+      "p99Ms": 2250.860000000005,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 2989
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "prescribedRejections": 14,
+      "resources": {
+        "completionUnit": "committed_workflow",
+        "cpuCyclesPerCompletion": 389843802.61985093,
+        "ramMeanMiB": 1939.24931640625,
+        "instances": 2549,
+        "instances_per_second": 42.483333333333334,
+        "cpu_ms_per_instance": 147.36121302471557,
+        "ram_mib_seconds_per_instance": 45.64729658076697,
+        "block_io_ops_per_instance": 17.076892899176148
+      }
+    },
+    {
+      "engine": "flowable",
+      "workload": "BPMN-Warehouse-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 2368,
+      "completionsPerSecond": 39.46666666666667,
+      "unit": "committed_workflow",
+      "p50Ms": 796.5,
+      "p95Ms": 1197.9499999999998,
+      "p99Ms": 1350.19,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 2821
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "prescribedRejections": 14,
+      "resources": {
+        "completionUnit": "committed_workflow",
+        "cpuCyclesPerCompletion": 450738564.7567568,
+        "ramMeanMiB": 1854.1693684895833,
+        "instances": 2368,
+        "instances_per_second": 39.46666666666667,
+        "cpu_ms_per_instance": 163.46253378378378,
+        "ram_mib_seconds_per_instance": 46.980642782675254,
+        "block_io_ops_per_instance": 15.666385135135135
+      }
+    },
+    {
+      "engine": "kogito",
+      "workload": "BPMN-Warehouse-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 3880,
+      "completionsPerSecond": 64.66666666666667,
+      "unit": "committed_workflow",
+      "p50Ms": 487.0,
+      "p95Ms": 584.0,
+      "p99Ms": 618.0,
+      "verification": {
+        "mode": "durable Kafgres completion audit",
+        "persistedInstances": 4812,
+        "verifiedWitnesses": 32,
+        "passed": true
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "kafgresFsyncBeforeAck": "on",
+      "prescribedRejections": 21,
+      "resources": {
+        "completionUnit": "committed_workflow",
+        "cpuCyclesPerCompletion": 58363065.45309278,
+        "ramMeanMiB": 1450.4892578125,
+        "instances": 3880,
+        "instances_per_second": 64.66666666666667,
+        "cpu_ms_per_instance": 20.98327010309278,
+        "ram_mib_seconds_per_instance": 22.430246254832475,
+        "block_io_ops_per_instance": 8.726546391752578
+      }
+    },
+    {
+      "engine": "revodb",
+      "workload": "BPMN-Broker-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 26936,
+      "completionsPerSecond": 448.93333333333334,
+      "unit": "settled_trade_cycle",
+      "p50Ms": 69.0,
+      "p95Ms": 104.0,
+      "p99Ms": 129.0,
+      "verification": {
+        "verifiedWitnesses": 32,
+        "persistedInstances": 118409,
+        "historyEnabled": true
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "fixture": "local-egen-1.14.0",
+      "tradeCycles": {
+        "market": 13469,
+        "limit": 13467
+      },
+      "processCompletions": {
+        "trade_order": 26936,
+        "trade_result": 26936,
+        "trade_status": 26936,
+        "market_feed": 13467
+      },
+      "resources": {
+        "completionUnit": "settled_trade_cycle",
+        "cpuCyclesPerCompletion": 33368457.626485,
+        "ramMeanMiB": 1078.8818359375,
+        "instances": 94275,
+        "instances_per_second": 1571.25,
+        "cpu_ms_per_instance": 3.0315308406258286,
+        "ram_mib_seconds_per_instance": 0.686639195505171,
+        "block_io_ops_per_instance": 0.4513073455316892
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "BPMN-Broker-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 854,
+      "completionsPerSecond": 14.233333333333333,
+      "unit": "settled_trade_cycle",
+      "p50Ms": 2168.5,
+      "p95Ms": 3941.499999999999,
+      "p99Ms": 5320.550000000005,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 3444
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "fixture": "local-egen-1.14.0",
+      "tradeCycles": {
+        "market": 422,
+        "limit": 432
+      },
+      "processCompletions": {
+        "trade_order": 854,
+        "market_feed": 432,
+        "trade_result": 854,
+        "trade_status": 854
+      },
+      "resources": {
+        "completionUnit": "settled_trade_cycle",
+        "cpuCyclesPerCompletion": 1266318776.382904,
+        "ramMeanMiB": 1579.0867838541667,
+        "instances": 2994,
+        "instances_per_second": 49.9,
+        "cpu_ms_per_instance": 126.42806513026052,
+        "ram_mib_seconds_per_instance": 31.645025728540414,
+        "block_io_ops_per_instance": 7.193052772211089
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "BPMN-Broker-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 878,
+      "completionsPerSecond": 14.633333333333333,
+      "unit": "settled_trade_cycle",
+      "p50Ms": 2139.0,
+      "p95Ms": 3737.0499999999997,
+      "p99Ms": 4916.59,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 3504
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "fixture": "local-egen-1.14.0",
+      "tradeCycles": {
+        "market": 435,
+        "limit": 443
+      },
+      "processCompletions": {
+        "trade_order": 878,
+        "market_feed": 443,
+        "trade_result": 878,
+        "trade_status": 878
+      },
+      "resources": {
+        "completionUnit": "settled_trade_cycle",
+        "cpuCyclesPerCompletion": 1232680005.6503417,
+        "ramMeanMiB": 1571.5027994791667,
+        "instances": 3077,
+        "instances_per_second": 51.28333333333333,
+        "cpu_ms_per_instance": 123.16980792980175,
+        "ram_mib_seconds_per_instance": 30.643538501381215,
+        "block_io_ops_per_instance": 7.189470263243419
+      }
+    },
+    {
+      "engine": "flowable",
+      "workload": "BPMN-Broker-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 885,
+      "completionsPerSecond": 14.75,
+      "unit": "settled_trade_cycle",
+      "p50Ms": 2084.0,
+      "p95Ms": 3498.6,
+      "p99Ms": 4044.24,
+      "verification": {
+        "mode": "completed instance history audit",
+        "verifiedWitnesses": 32,
+        "persistedInstances": 3500
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "fixture": "local-egen-1.14.0",
+      "tradeCycles": {
+        "market": 441,
+        "limit": 444
+      },
+      "processCompletions": {
+        "trade_order": 885,
+        "market_feed": 444,
+        "trade_result": 885,
+        "trade_status": 885
+      },
+      "resources": {
+        "completionUnit": "settled_trade_cycle",
+        "cpuCyclesPerCompletion": 1231897615.780791,
+        "ramMeanMiB": 1488.4890299479166,
+        "instances": 3099,
+        "instances_per_second": 51.65,
+        "cpu_ms_per_instance": 122.9743739916102,
+        "ram_mib_seconds_per_instance": 28.818761470434012,
+        "block_io_ops_per_instance": 7.932558889964505
+      }
+    },
+    {
+      "engine": "kogito",
+      "workload": "BPMN-Broker-1M",
+      "clients": 32,
+      "loadProcesses": 4,
+      "completions": 2560,
+      "completionsPerSecond": 42.666666666666664,
+      "unit": "settled_trade_cycle",
+      "p50Ms": 751.5,
+      "p95Ms": 935.0499999999997,
+      "p99Ms": 997.4099999999999,
+      "verification": {
+        "mode": "durable Kafgres completion audit",
+        "persistedInstances": 10528,
+        "verifiedWitnesses": 32,
+        "passed": true
+      },
+      "technicalErrors": 0,
+      "commitSync": "on",
+      "fsync": "on",
+      "kafgresFsyncBeforeAck": "on",
+      "fixture": "local-egen-1.14.0",
+      "tradeCycles": {
+        "market": 1280,
+        "limit": 1280
+      },
+      "processCompletions": {
+        "trade_order": 2560,
+        "market_feed": 1280,
+        "trade_result": 2560,
+        "trade_status": 2560
+      },
+      "resources": {
+        "completionUnit": "settled_trade_cycle",
+        "cpuCyclesPerCompletion": 183639853.67734376,
+        "ramMeanMiB": 982.9541666666667,
+        "instances": 8960,
+        "instances_per_second": 149.33333333333334,
+        "cpu_ms_per_instance": 18.38637689732143,
+        "ram_mib_seconds_per_instance": 6.5822823660714285,
+        "block_io_ops_per_instance": 5.992633928571428
+      }
+    },
+    {
+      "engine": "revodb",
+      "workload": "BPMN-PDF-INVOICE-1M",
+      "clients": 4,
+      "completions": 21444,
+      "completionsPerSecond": 357.4,
+      "unit": "booked_invoice",
+      "p50Ms": 10.228601000562776,
+      "p95Ms": 16.009594000934158,
+      "p99Ms": null,
+      "verification": {
+        "correctInvoices": 21444,
+        "warmupInvoices": 4803
+      },
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "booked_invoice",
+        "cpuCyclesPerCompletion": 20764867.317478083,
+        "ramMeanMiB": 905.42099609375,
+        "instances": 21444,
+        "instances_per_second": 357.4,
+        "cpu_ms_per_instance": 6.498059363924641,
+        "ram_mib_seconds_per_instance": 2.5333547736254896,
+        "block_io_ops_per_instance": 2.045747062115277
+      }
+    },
+    {
+      "engine": "cibseven",
+      "workload": "BPMN-PDF-INVOICE-1M",
+      "clients": 4,
+      "completions": 587,
+      "completionsPerSecond": 9.783333333333333,
+      "unit": "booked_invoice",
+      "p50Ms": 392.9536680007004,
+      "p95Ms": 564.9414479994448,
+      "p99Ms": null,
+      "verification": {
+        "correctInvoices": 587,
+        "warmupInvoices": 95
+      },
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": {
+        "completionUnit": "booked_invoice",
+        "cpuCyclesPerCompletion": 1468212499.2725725,
+        "ramMeanMiB": 1295.49228515625,
+        "instances": 587,
+        "instances_per_second": 9.783333333333333,
+        "cpu_ms_per_instance": 484.476398637138,
+        "ram_mib_seconds_per_instance": 132.41829149808348,
+        "block_io_ops_per_instance": 49.47359454855196
+      }
+    },
+    {
+      "engine": "operaton",
+      "workload": "BPMN-PDF-INVOICE-1M",
+      "clients": 4,
+      "completions": 569,
+      "completionsPerSecond": 9.483333333333333,
+      "unit": "booked_invoice",
+      "p50Ms": 409.3896919985127,
+      "p95Ms": 563.3254800013674,
+      "p99Ms": null,
+      "verification": {
+        "correctInvoices": 569,
+        "warmupInvoices": 93
+      },
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": null
+    },
+    {
+      "engine": "flowable",
+      "workload": "BPMN-PDF-INVOICE-1M",
+      "clients": 4,
+      "completions": 328,
+      "completionsPerSecond": 5.466666666666667,
+      "unit": "booked_invoice",
+      "p50Ms": 692.2838374994171,
+      "p95Ms": 1013.6097659997176,
+      "p99Ms": null,
+      "verification": {
+        "correctInvoices": 328,
+        "warmupInvoices": 39
+      },
+      "commitSync": "on",
+      "fsync": "on",
+      "resources": null
+    },
+    {
+      "engine": "kogito",
+      "workload": "BPMN-PDF-INVOICE-1M",
+      "clients": 4,
+      "completions": 128,
+      "completionsPerSecond": 2.1333333333333333,
+      "unit": "booked_invoice",
+      "p50Ms": 1940.499248499691,
+      "p95Ms": 2088.573245997395,
+      "p99Ms": null,
+      "verification": {
+        "correctInvoices": 128,
+        "warmupInvoices": 32
+      },
+      "commitSync": "on",
+      "fsync": "on",
+      "kafgresFsyncBeforeAck": "on",
+      "resources": null
+    }
+  ]
+}

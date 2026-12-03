@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="775" viewBox="0 0 1040 775" role="img" aria-labelledby="title description">
+<title id="title">BPMN benchmark throughput</title>
+<desc id="description">Five linear charts of verified completions per second by engine, with separate scales starting at zero. Broker uses the local EGen fixture. Exact values are in the README table.</desc>
+<rect width="1040" height="775" fill="white"/>
+<g font-family="system-ui, sans-serif" fill="#15283a">
+<text x="24" y="40" font-size="28" font-weight="700">BPMN benchmark throughput</text>
+<text x="24" y="65" font-size="14" >December 3, 2026 · 15 s warm-up · 60 s measured · linear scales from zero</text>
+<text x="24" y="96" font-size="18" font-weight="650">BPMN-Simple-A-1M</text>
+<text x="24" y="118" font-size="12" >Process instances/s</text>
+<path d="M 108.0 126 v 131" stroke="#d7e1eb"/>
+<text x="108.0" y="274" font-size="11" text-anchor="middle">0</text>
+<path d="M 189.5 126 v 131" stroke="#d7e1eb"/>
+<text x="189.5" y="274" font-size="11" text-anchor="middle">1,000</text>
+<path d="M 271.0 126 v 131" stroke="#d7e1eb"/>
+<text x="271.0" y="274" font-size="11" text-anchor="middle">2,000</text>
+<path d="M 352.5 126 v 131" stroke="#d7e1eb"/>
+<text x="352.5" y="274" font-size="11" text-anchor="middle">3,000</text>
+<path d="M 434.0 126 v 131" stroke="#d7e1eb"/>
+<text x="434.0" y="274" font-size="11" text-anchor="middle">4,000</text>
+<text x="24" y="143" font-size="13" >RevoDB</text>
+<rect x="108" y="129" width="308.41" height="17" rx="2" fill="#1768ac"/>
+<text x="421.41094166666664" y="143" font-size="12" >3,784.18</text>
+<text x="24" y="169" font-size="13" >CIB seven</text>
+<rect x="108" y="155" width="25.12" height="17" rx="2" fill="#497467"/>
+<text x="138.1183" y="169" font-size="12" >308.20</text>
+<text x="24" y="195" font-size="13" >Operaton</text>
+<rect x="108" y="181" width="27.51" height="17" rx="2" fill="#8556a6"/>
+<text x="140.51168333333334" y="195" font-size="12" >337.57</text>
+<text x="24" y="221" font-size="13" >Flowable</text>
+<rect x="108" y="207" width="38.64" height="17" rx="2" fill="#a85922"/>
+<text x="151.64050833333334" y="221" font-size="12" >474.12</text>
+<text x="24" y="247" font-size="13" >Kogito</text>
+<rect x="108" y="233" width="10.29" height="17" rx="2" fill="#5277a1"/>
+<text x="123.29209166666666" y="247" font-size="12" >126.28</text>
+<text x="536" y="96" font-size="18" font-weight="650">BPMN-Simple-B-1M</text>
+<text x="536" y="118" font-size="12" >Process instances/s</text>
+<path d="M 620.0 126 v 131" stroke="#d7e1eb"/>
+<text x="620.0" y="274" font-size="11" text-anchor="middle">0</text>
+<path d="M 701.5 126 v 131" stroke="#d7e1eb"/>
+<text x="701.5" y="274" font-size="11" text-anchor="middle">1,000</text>
+<path d="M 783.0 126 v 131" stroke="#d7e1eb"/>
+<text x="783.0" y="274" font-size="11" text-anchor="middle">2,000</text>
+<path d="M 864.5 126 v 131" stroke="#d7e1eb"/>
+<text x="864.5" y="274" font-size="11" text-anchor="middle">3,000</text>
+<path d="M 946.0 126 v 131" stroke="#d7e1eb"/>
+<text x="946.0" y="274" font-size="11" text-anchor="middle">4,000</text>
+<text x="536" y="143" font-size="13" >RevoDB</text>
+<rect x="620" y="129" width="275.49" height="17" rx="2" fill="#1768ac"/>
+<text x="900.490375" y="143" font-size="12" >3,380.25</text>
+<text x="536" y="169" font-size="13" >CIB seven</text>
+<rect x="620" y="155" width="18.77" height="17" rx="2" fill="#497467"/>
+<text x="643.7721666666666" y="169" font-size="12" >230.33</text>
+<text x="536" y="195" font-size="13" >Operaton</text>
+<rect x="620" y="181" width="19.02" height="17" rx="2" fill="#8556a6"/>
+<text x="644.0193833333333" y="195" font-size="12" >233.37</text>
+<text x="536" y="221" font-size="13" >Flowable</text>
+<rect x="620" y="207" width="25.41" height="17" rx="2" fill="#a85922"/>
+<text x="650.4130583333333" y="221" font-size="12" >311.82</text>
+<text x="536" y="247" font-size="13" >Kogito</text>
+<rect x="620" y="233" width="12.40" height="17" rx="2" fill="#5277a1"/>
+<text x="637.4043" y="247" font-size="12" >152.20</text>
+<text x="24" y="320" font-size="18" font-weight="650">BPMN-Warehouse-1M</text>
+<text x="24" y="342" font-size="12" >Committed operations/s</text>
+<path d="M 108.0 350 v 131" stroke="#d7e1eb"/>
+<text x="108.0" y="498" font-size="11" text-anchor="middle">0</text>
+<path d="M 189.5 350 v 131" stroke="#d7e1eb"/>
+<text x="189.5" y="498" font-size="11" text-anchor="middle">200</text>
+<path d="M 271.0 350 v 131" stroke="#d7e1eb"/>
+<text x="271.0" y="498" font-size="11" text-anchor="middle">400</text>
+<path d="M 352.5 350 v 131" stroke="#d7e1eb"/>
+<text x="352.5" y="498" font-size="11" text-anchor="middle">600</text>
+<path d="M 434.0 350 v 131" stroke="#d7e1eb"/>
+<text x="434.0" y="498" font-size="11" text-anchor="middle">800</text>
+<text x="24" y="367" font-size="13" >RevoDB</text>
+<rect x="108" y="353" width="257.15" height="17" rx="2" fill="#1768ac"/>
+<text x="370.152875" y="367" font-size="12" >631.05</text>
+<text x="24" y="393" font-size="13" >CIB seven</text>
+<rect x="108" y="379" width="16.35" height="17" rx="2" fill="#497467"/>
+<text x="129.34754166666667" y="393" font-size="12" >40.12</text>
+<text x="24" y="419" font-size="13" >Operaton</text>
+<rect x="108" y="405" width="17.31" height="17" rx="2" fill="#8556a6"/>
+<text x="130.31195833333334" y="419" font-size="12" >42.48</text>
+<text x="24" y="445" font-size="13" >Flowable</text>
+<rect x="108" y="431" width="16.08" height="17" rx="2" fill="#a85922"/>
+<text x="129.08266666666668" y="445" font-size="12" >39.47</text>
+<text x="24" y="471" font-size="13" >Kogito</text>
+<rect x="108" y="457" width="26.35" height="17" rx="2" fill="#5277a1"/>
+<text x="139.35166666666666" y="471" font-size="12" >64.67</text>
+<text x="536" y="320" font-size="18" font-weight="650">BPMN-Broker-1M</text>
+<text x="536" y="342" font-size="12" >Settled trade cycles/s · local EGen fixture</text>
+<path d="M 620.0 350 v 131" stroke="#d7e1eb"/>
+<text x="620.0" y="498" font-size="11" text-anchor="middle">0</text>
+<path d="M 728.6666666666666 350 v 131" stroke="#d7e1eb"/>
+<text x="728.6666666666666" y="498" font-size="11" text-anchor="middle">150</text>
+<path d="M 837.3333333333334 350 v 131" stroke="#d7e1eb"/>
+<text x="837.3333333333334" y="498" font-size="11" text-anchor="middle">300</text>
+<path d="M 946.0 350 v 131" stroke="#d7e1eb"/>
+<text x="946.0" y="498" font-size="11" text-anchor="middle">450</text>
+<text x="536" y="367" font-size="13" >RevoDB</text>
+<rect x="620" y="353" width="325.23" height="17" rx="2" fill="#1768ac"/>
+<text x="950.2272592592592" y="367" font-size="12" >448.93</text>
+<text x="536" y="393" font-size="13" >CIB seven</text>
+<rect x="620" y="379" width="10.31" height="17" rx="2" fill="#497467"/>
+<text x="635.3112592592593" y="393" font-size="12" >14.23</text>
+<text x="536" y="419" font-size="13" >Operaton</text>
+<rect x="620" y="405" width="10.60" height="17" rx="2" fill="#8556a6"/>
+<text x="635.601037037037" y="419" font-size="12" >14.63</text>
+<text x="536" y="445" font-size="13" >Flowable</text>
+<rect x="620" y="431" width="10.69" height="17" rx="2" fill="#a85922"/>
+<text x="635.6855555555555" y="445" font-size="12" >14.75</text>
+<text x="536" y="471" font-size="13" >Kogito</text>
+<rect x="620" y="457" width="30.91" height="17" rx="2" fill="#5277a1"/>
+<text x="655.9096296296296" y="471" font-size="12" >42.67</text>
+<text x="24" y="544" font-size="18" font-weight="650">BPMN-PDF-INVOICE-1M</text>
+<text x="24" y="566" font-size="12" >Correctly posted invoices/s</text>
+<path d="M 108.0 574 v 131" stroke="#d7e1eb"/>
+<text x="108.0" y="722" font-size="11" text-anchor="middle">0</text>
+<path d="M 189.5 574 v 131" stroke="#d7e1eb"/>
+<text x="189.5" y="722" font-size="11" text-anchor="middle">100</text>
+<path d="M 271.0 574 v 131" stroke="#d7e1eb"/>
+<text x="271.0" y="722" font-size="11" text-anchor="middle">200</text>
+<path d="M 352.5 574 v 131" stroke="#d7e1eb"/>
+<text x="352.5" y="722" font-size="11" text-anchor="middle">300</text>
+<path d="M 434.0 574 v 131" stroke="#d7e1eb"/>
+<text x="434.0" y="722" font-size="11" text-anchor="middle">400</text>
+<text x="24" y="591" font-size="13" >RevoDB</text>
+<rect x="108" y="577" width="291.28" height="17" rx="2" fill="#1768ac"/>
+<text x="404.281" y="591" font-size="12" >357.40</text>
+<text x="24" y="617" font-size="13" >CIB seven</text>
+<rect x="108" y="603" width="7.97" height="17" rx="2" fill="#497467"/>
+<text x="120.97341666666667" y="617" font-size="12" >9.78</text>
+<text x="24" y="643" font-size="13" >Operaton</text>
+<rect x="108" y="629" width="7.73" height="17" rx="2" fill="#8556a6"/>
+<text x="120.72891666666666" y="643" font-size="12" >9.48</text>
+<text x="24" y="669" font-size="13" >Flowable</text>
+<rect x="108" y="655" width="4.46" height="17" rx="2" fill="#a85922"/>
+<text x="117.45533333333333" y="669" font-size="12" >5.47</text>
+<text x="24" y="695" font-size="13" >Kogito</text>
+<rect x="108" y="681" width="1.74" height="17" rx="2" fill="#5277a1"/>
+<text x="114.73866666666666" y="695" font-size="12" >2.13</text>
+</g>
+</svg>

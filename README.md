@@ -36,50 +36,25 @@ The **100% correct response rule** applies to all engines and all workloads. The
 
 The **durable acknowledgement rule** applies to all workloads. The system must confirm required writes on non-volatile storage before reporting success. Runs using a RAM disk as durable storage or confirming writes before sync are ineligible for comparison. [Shared durability requirements](docs/bpmn-durability-requirements.md)
 
-## Preliminary results
+## Latest results · December 3, 2026
 
-Benchmark run on November 29–30, 2026, on an Intel Core i7-7820HQ with four physical cores and 8 GiB host RAM under WSL2. The original results used a five-minute measurement window, four Python load-generator processes, and 32 concurrent clients. Warm-up was two minutes for RevoDB and five minutes for the other stacks.
+The five engines ran sequentially on an Intel Core i7-7820HQ under WSL2. Each case used the same **-1M** window of **15 seconds of warm-up and 60 seconds of measurement**. The first four workloads used 32 clients in four load-generator processes. PDF Invoice used four clients and the same validated corpus across engines.
 
-These measurements predate the shared durability rule. They retain their original disclosures and have not been revalidated against the new disclosure requirements.
-
-![Throughput by engine for the measured workloads and the pending public Broker profile on linear axes starting at zero. The invoice panel shows correctly posted invoices per second and the different run sizes.](results/2026-11-29-multi-engine/throughput.png)
+![Five linear throughput charts from the December 3 short run](results/2026-12-03-1m/throughput.svg)
 
 | Workload | RevoDB | CIB seven | Operaton | Flowable | Kogito |
 |---|---:|---:|---:|---:|---:|
-| BPMN-Simple-A | 3,390.14 | 465.25 | 399.28* | 675.23 | **91.37**† |
-| BPMN-Simple-B | 3,080.46 | 339.07 | 337.85 | 448.56 | **110.82**† |
-| BPMN-Warehouse | 492.71 | 63.33 | 68.97 | No adapter | No adapter |
-| BPMN-Broker | Pending | Pending | Pending | Pending | Pending |
+| BPMN-Simple-A-1M | 3,784.18 | 308.20 | 337.57 | 474.12 | 126.28 |
+| BPMN-Simple-B-1M | 3,380.25 | 230.33 | 233.37 | 311.82 | 152.20 |
+| BPMN-Warehouse-1M | 631.05 | 40.12 | 42.48 | 39.47 | 64.67 |
+| BPMN-Broker-1M (local EGen fixture) | 448.93 | 14.23 | 14.63 | 14.75 | 42.67 |
+| BPMN-PDF-INVOICE-1M | 357.40 | 9.78 | 9.48 | 5.47 | 2.13 |
 
-Rates are completions per second in the workload-specific units above. † Kogito shows the highest result in the follow-up concurrency sweep. Both peaks used 50 clients and a 60-second measurement window. The original five-minute Kogito measurements remain in the run archive. *The Operaton result marked with an asterisk was measured separately on November 30 using the same load, warm-up, and measurement settings. The initial attempt stopped during setup when Docker Desktop could not bind the required ports in WSL.* In this November comparison, Flowable and Kogito cover BPMN-Simple-A and BPMN-Simple-B.
+Rates are verified completions per second in the units listed above. The PDF Invoice counts vary because all engines ran for the same duration. The Broker row uses the **local EGen fixture**. Results for the public synthetic Broker profile remain pending.
 
-Broker reference measurements are pending for the public synthetic fixture. Compare Broker results using the same fixture and client count.
+[Run report and validation notes](results/2026-12-03-1m/README.md) · [Machine-readable results and resource metrics](results/2026-12-03-1m/comparison.json)
 
-[Latency, CPU cycles, memory, and setup details](results/2026-11-29-multi-engine/README.md) · [Machine-readable results](results/2026-11-29-multi-engine/comparison.json) · [Public Broker profile](docs/bpmn-broker-specification.md#3-fixture-and-load)
-
-### CPU utilization in Kogito
-
-The Kogito Simple benchmark runs left substantial CPU capacity idle on this host. The Kogito follow-up varied concurrency while keeping durable writes enabled. From **10 to 25 concurrent users**, throughput more than doubled in both scenarios. Increasing concurrency from **25 to 50 users** added only **12.8% in Simple-A** and **10.5% in Simple-B**, while p95 latency roughly doubled. From **50 to 100 users**, throughput fell by **35.4% in Simple-A** and **15.0% in Simple-B**. On this setup, **25 users** offered the best observed balance between throughput and response time.
-
-Each of the eight measured runs used **60 seconds of warm-up and 60 seconds of measurement**, four load-generator processes, and a JDBC pool capped at 32 connections. PostgreSQL synchronous commits and Kafgres segment sync before acknowledgment stayed enabled. Every scored response was correct. Two aborted attempts were rerun in fresh containers with complete measurement windows.
-
-[All eight Kogito measurements and reproduction instructions](results/2026-11-30-kogito-concurrency/README.md)
-
-Flowable and Kogito also have runnable adapters for Warehouse and Broker. The historical table above contains no scores for those engine and workload combinations. See [Portable adapter runs](#portable-adapter-runs).
-
-### BPMN-PDF-INVOICE results
-
-RevoDB used **1,000 PDFs for warm-up** and **30,000 invoices for measurement**. The Java engines were configured for **100 warm-up PDFs** and **3,000 measured invoices**. The four scored Java engines each correctly posted all 3,000 measured invoices from the same validated corpus. All runs used four concurrent clients.
-
-| Engine | Correct bookings/s |
-| --- | ---: |
-| RevoDB | 363.82 |
-| CIB seven | 10.19 |
-| Operaton | 9.82 |
-| Flowable | 4.63 |
-| Kogito | 2.03 |
-
-The RevoDB result comes from an earlier run with a separate validated cohort. [Run report and source data](results/2026-12-01-pdf-invoice/README.md)
+Earlier results remain available in the [November multi-engine run](results/2026-11-29-multi-engine/README.md), the [Kogito concurrency sweep](results/2026-11-30-kogito-concurrency/README.md), and the [December 1 fixed-count invoice run](results/2026-12-01-pdf-invoice/README.md).
 
 [^camunda8]: Camunda 8 is excluded from the benchmark runners and published comparisons. The archived Self-Managed guide is available for internal evaluation under the applicable license terms. [Camunda terms](https://legal.camunda.com/licensing-and-other-legal-terms) · [Archived Self-Managed evaluation guide](https://github.com/RevoAutomation/BPMN-complexBenchmark/blob/1e31f65971fe0e8d92bfb65f95acbc8c15a220c3/docs/camunda8-local-evaluation.md)
 
