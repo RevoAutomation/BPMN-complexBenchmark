@@ -107,21 +107,32 @@ The Python load driver calls the independently deployed models in sequence. Mark
 
 ## Setup and first run
 
-You need Linux x86-64 or WSL2 on x86-64, Docker with Linux containers and cgroup v2, Python 3.10 or later, gzip, k6, and a C compiler with static libc for the resource sampler. Run the commands in a Linux shell. [k6 installation](https://grafana.com/docs/k6/latest/set-up/install-k6/)
+Use Linux x86-64 or WSL2 on x86-64 with Docker running Linux containers and cgroup v2. Install Git, curl, tar, gzip, Python 3.10 or later with `venv`, and a C compiler with static libc for the resource sampler. On Debian or Ubuntu, the Python and compiler packages are `python3`, `python3-venv`, `gcc`, and `libc6-dev`. Install k6 for Simple-A, Simple-B and Warehouse. [k6 installation](https://grafana.com/docs/k6/latest/set-up/install-k6/)
 
-For the four packaged RevoDB workloads, download the evaluation build without signing in and follow the checksum and installation instructions in the [RevoDB Demo repository](https://github.com/RevoAutomation/RevoDB-Demo). Accept the evaluation agreement in the installer before installing. The reference results above were collected with a development runtime and an internal multi-engine runner. See the separate CIB seven test path below.
+Clone the public repository and prepare the Python environment in a Linux shell.
 
 ~~~sh
-gh auth login
-gh repo clone RevoAutomation/BPMN-complexBenchmark
+git clone https://github.com/RevoAutomation/BPMN-complexBenchmark.git
 cd BPMN-complexBenchmark
-# Install the evaluation build from the RevoDB Demo repository before continuing.
-
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python run.py --clients 2 --warmup 2 --measure 10 --output out/smoke
 ~~~
+
+For a first run with Flowable, use the synthetic two-client Broker fixture. This command builds the engine and worker images and provisions a fresh test database.
+
+~~~sh
+python run_flowable.py --case BPMN-Broker --clients 2 --workers 2 \
+  --warmup 5 --measure 15 --output out/flowable-smoke
+~~~
+
+For the four packaged RevoDB workloads, follow the checksum and installation steps for the [four-workload demo](https://github.com/RevoAutomation/RevoDB-Demo/releases/tag/v0.1.0-demo.2). Accept the evaluation agreement in the installer. Then start with Simple-A from the benchmark checkout.
+
+~~~sh
+python run.py --case BPMN-Simple-A --clients 2 --warmup 2 --measure 10 --output out/revodb-smoke
+~~~
+
+Once Simple-A passes, drop `--case BPMN-Simple-A` to check all four workloads. The reference results above were collected with a development runtime and an internal multi-engine runner. Treat these short setup checks as function tests with their own profile.
 
 The runner builds local images from the release binaries. Each workload runs in isolated containers with a fresh test database. The runner validates the business results, writes a JSON file per workload, and removes the test containers and their volumes. If needed under WSL, set `DOCKER_BIN=docker.exe`. Use `K6_BIN` to select a different k6 binary.
 
@@ -229,3 +240,5 @@ Each case reports `passed`, `failed`, or `not_run`. The suite checks four Wareho
 ## Repository and release
 
 Authorized evaluators can obtain the runtime separately from the [RevoDB Demo downloads](https://github.com/RevoAutomation/RevoDB-Demo/releases). The build recipes fetch the required Docker base images from their respective providers.
+
+Use [GitHub Releases](https://github.com/RevoAutomation/BPMN-complexBenchmark/releases) for versioned source and approved fixtures. Share a reproducible measurement through the [benchmark result form](https://github.com/RevoAutomation/BPMN-complexBenchmark/issues/new?template=benchmark-result.yml). [Contributing](CONTRIBUTING.md) · [Private vulnerability reporting](SECURITY.md)

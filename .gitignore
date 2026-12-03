@@ -1,7 +1,13 @@
 .rapidoris/
+.revodb19/
 .venv/
 __pycache__/
 benchmarks/.scenario-b-reference/
 out/
+fixtures/invoices/
+/revodb-demo-linux-amd64.tar.gz
+/revodb19-demo-linux-amd64.tar.gz
+/install-revodb-demo.sh
+/install-revodb19-demo.sh
 rapidoris-binaries-linux-amd64.tar.gz
 SHA256SUMS

@@ -1,0 +1,34 @@
+name: Benchmark result
+description: Submit a reproducible, public measurement for review.
+title: "[Benchmark result] "
+body:
+  - type: input
+    id: workload
+    attributes:
+      label: Workload and versions
+      description: Include the workload, rulebook version, commit or release, engine edition and version, and fixture checksum or revision.
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Host and measurement profile
+      description: Include CPU, RAM, storage, OS, engine and worker layout, durability and history settings, clients, load-generator processes, timing, and deviations.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Reproduction and evidence
+      description: Include the commands, sanitized result JSON, correctness evidence, and any failed or repeated runs.
+    validations:
+      required: true
+  - type: checkboxes
+    id: publication
+    attributes:
+      label: Publication checks
+      options:
+        - label: I may publish these results and attachments under the applicable license terms.
+          required: true
+        - label: I reviewed the attachments for credentials, customer data, personal metadata, and internal addresses.
+          required: true
