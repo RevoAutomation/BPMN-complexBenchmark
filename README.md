@@ -2,6 +2,10 @@
 
 BPMN-complexBenchmark is an open benchmark suite for comparing workflow execution on your own hardware. Its workloads range from a counter update to persistent business processes with concurrent clients, history checks, and durable writes.
 
+Please feel free to critisize, suggest improvements or comment on this attempt to create a benchmark for execution time and ressource usage of BPMN workflow engines.
+
+Bevor this benchmark results can be used to judge the execution speed and/or ressource usage, more input from the community is needed, more tests on different hardware and/or the parameters. Right now, its just a starting point in the hope, to build a community of experts. 
+
 **BPMN-Warehouse** exercises ordering, payments, fulfillment, and inventory. **BPMN-Broker** exercises order submission, market triggers, settlement, and persisted trade status against a reproducible synthetic market.
 
 Five workloads for benchmarking BPMN execution on your own hardware, with reference measurements for RevoDB, CIB seven, Operaton, Flowable, and Kogito.[^camunda8] The suite measures throughput, p95 latency, CPU time, hardware cycles, memory, and block I/O. Resource costs are reported per service and per successful completion.
@@ -36,9 +40,9 @@ The **100% correct response rule** applies to all engines and all workloads. The
 
 The **durable acknowledgement rule** applies to all workloads. The system must confirm required writes on non-volatile storage before reporting success. Runs using a RAM disk as durable storage or confirming writes before sync are ineligible for comparison. [Shared durability requirements](docs/bpmn-durability-requirements.md)
 
-## Latest results · December 3, 2026
+## Latest results · December 3, 2026 · short run
 
-The five engines ran sequentially on an Intel Core i7-7820HQ under WSL2. Each case used the same **-1M** window of **15 seconds of warm-up and 60 seconds of measurement**. The first four workloads used 32 clients in four load-generator processes. PDF Invoice used four clients and the same validated corpus across engines.
+The five engines ran sequentially on an Intel Core i7-7820HQ with 8GB RAM under WSL2. Each case used the same **-1M** window of **15 seconds of warm-up and 60 seconds of measurement**. The first four workloads used 32 clients in four load-generator processes. PDF Invoice used four clients and the same validated corpus across engines.
 
 ![Five linear throughput charts from the December 3 short run](results/2026-12-03-1m/throughput.svg)
 
