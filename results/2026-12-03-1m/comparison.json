@@ -43,7 +43,15 @@
         "instances_per_second": 3784.1833333333334,
         "cpu_ms_per_instance": 0.7427678495139859,
         "ram_mib_seconds_per_instance": 0.1799508717892676,
-        "block_io_ops_per_instance": 0.20487467573364573
+        "block_io_ops_per_instance": 0.20487467573364573,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 168.646183,
+        "cpuCycles": 503748917995,
+        "ramPeakMiB": 833.62890625,
+        "blockReadOperations": 185,
+        "blockWriteOperations": 46332,
+        "blockReadIops": 3.0833333333333335,
+        "blockWriteIops": 772.2
       }
     },
     {
@@ -73,7 +81,15 @@
         "instances_per_second": 308.2,
         "cpu_ms_per_instance": 21.569449059052562,
         "ram_mib_seconds_per_instance": 4.415544982289639,
-        "block_io_ops_per_instance": 1.6218905472636815
+        "block_io_ops_per_instance": 1.6218905472636815,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 398.862252,
+        "cpuCycles": 1108402714467,
+        "ramPeakMiB": 1554.98046875,
+        "blockReadOperations": 81,
+        "blockWriteOperations": 29911,
+        "blockReadIops": 1.35,
+        "blockWriteIops": 498.51666666666665
       }
     },
     {
@@ -103,7 +119,15 @@
         "instances_per_second": 337.56666666666666,
         "cpu_ms_per_instance": 19.978783795793426,
         "ram_mib_seconds_per_instance": 4.643438391027698,
-        "block_io_ops_per_instance": 1.4965438925644317
+        "block_io_ops_per_instance": 1.4965438925644317,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 404.650287,
+        "cpuCycles": 1149028860107,
+        "ramPeakMiB": 1817.2265625,
+        "blockReadOperations": 151,
+        "blockWriteOperations": 30160,
+        "blockReadIops": 2.5166666666666666,
+        "blockWriteIops": 502.6666666666667
       }
     },
     {
@@ -133,7 +157,15 @@
         "instances_per_second": 474.1166666666667,
         "cpu_ms_per_instance": 13.273012655113018,
         "ram_mib_seconds_per_instance": 2.3693154292412206,
-        "block_io_ops_per_instance": 1.2174921784370936
+        "block_io_ops_per_instance": 1.2174921784370936,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 377.577391,
+        "cpuCycles": 1072853217829,
+        "ramPeakMiB": 1459.796875,
+        "blockReadOperations": 2,
+        "blockWriteOperations": 34632,
+        "blockReadIops": 0.03333333333333333,
+        "blockWriteIops": 577.2
       }
     },
     {
@@ -165,7 +197,15 @@
         "instances_per_second": 126.28333333333333,
         "cpu_ms_per_instance": 13.383890589943249,
         "ram_mib_seconds_per_instance": 6.181223552774845,
-        "block_io_ops_per_instance": 5.631912366371915
+        "block_io_ops_per_instance": 5.631912366371915,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 101.409739,
+        "cpuCycles": 278820624410,
+        "ramPeakMiB": 867.6328125,
+        "blockReadOperations": 0,
+        "blockWriteOperations": 42673,
+        "blockReadIops": 0.0,
+        "blockWriteIops": 711.2166666666667
       }
     },
     {
@@ -195,7 +235,15 @@
         "instances_per_second": 3380.25,
         "cpu_ms_per_instance": 0.8947086211572123,
         "ram_mib_seconds_per_instance": 0.2061278424148855,
-        "block_io_ops_per_instance": 0.22073318048467816
+        "block_io_ops_per_instance": 0.22073318048467816,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 181.460329,
+        "cpuCycles": 551770563896,
+        "ramPeakMiB": 859.14453125,
+        "blockReadOperations": 29,
+        "blockWriteOperations": 44739,
+        "blockReadIops": 0.48333333333333334,
+        "blockWriteIops": 745.65
       }
     },
     {
@@ -225,7 +273,15 @@
         "instances_per_second": 230.33333333333334,
         "cpu_ms_per_instance": 30.39950643994211,
         "ram_mib_seconds_per_instance": 6.054799854151592,
-        "block_io_ops_per_instance": 2.217149059334298
+        "block_io_ops_per_instance": 2.217149059334298,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 420.121179,
+        "cpuCycles": 1235020365240,
+        "ramPeakMiB": 1600.7109375,
+        "blockReadOperations": 201,
+        "blockWriteOperations": 30440,
+        "blockReadIops": 3.35,
+        "blockWriteIops": 507.3333333333333
       }
     },
     {
@@ -255,7 +311,15 @@
         "instances_per_second": 233.36666666666667,
         "cpu_ms_per_instance": 29.92876817597486,
         "ram_mib_seconds_per_instance": 6.157244138114198,
-        "block_io_ops_per_instance": 2.129838594486502
+        "block_io_ops_per_instance": 2.129838594486502,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 419.062612,
+        "cpuCycles": 1215069650332,
+        "ramPeakMiB": 1710.84765625,
+        "blockReadOperations": 185,
+        "blockWriteOperations": 29637,
+        "blockReadIops": 3.0833333333333335,
+        "blockWriteIops": 493.95
       }
     },
     {
@@ -285,7 +349,15 @@
         "instances_per_second": 311.81666666666666,
         "cpu_ms_per_instance": 21.23201560746165,
         "ram_mib_seconds_per_instance": 3.6013138312443207,
-        "block_io_ops_per_instance": 1.5351435138168796
+        "block_io_ops_per_instance": 1.5351435138168796,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 397.22978,
+        "cpuCycles": 1144395307099,
+        "ramPeakMiB": 1425.7421875,
+        "blockReadOperations": 2,
+        "blockWriteOperations": 28719,
+        "blockReadIops": 0.03333333333333333,
+        "blockWriteIops": 478.65
       }
     },
     {
@@ -317,7 +389,15 @@
         "instances_per_second": 152.2,
         "cpu_ms_per_instance": 14.603620893561104,
         "ram_mib_seconds_per_instance": 4.452038718585743,
-        "block_io_ops_per_instance": 4.8017958826106
+        "block_io_ops_per_instance": 4.8017958826106,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 133.360266,
+        "cpuCycles": 378832265624,
+        "ramPeakMiB": 768.25,
+        "blockReadOperations": 0,
+        "blockWriteOperations": 43850,
+        "blockReadIops": 0.0,
+        "blockWriteIops": 730.8333333333334
       }
     },
     {
@@ -348,7 +428,15 @@
         "instances_per_second": 631.05,
         "cpu_ms_per_instance": 3.7585251300742146,
         "ram_mib_seconds_per_instance": 1.9564119324934632,
-        "block_io_ops_per_instance": 2.637086337585506
+        "block_io_ops_per_instance": 2.637086337585506,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 142.309037,
+        "cpuCycles": 416912686826,
+        "ramPeakMiB": 1382.8046875,
+        "blockReadOperations": 1978,
+        "blockWriteOperations": 97870,
+        "blockReadIops": 32.96666666666667,
+        "blockWriteIops": 1631.1666666666667
       }
     },
     {
@@ -379,7 +467,15 @@
         "instances_per_second": 40.11666666666667,
         "cpu_ms_per_instance": 158.05375446614042,
         "ram_mib_seconds_per_instance": 44.13879927035729,
-        "block_io_ops_per_instance": 18.179476526796844
+        "block_io_ops_per_instance": 18.179476526796844,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 380.435387,
+        "cpuCycles": 1017927050800,
+        "ramPeakMiB": 1892.42578125,
+        "blockReadOperations": 5188,
+        "blockWriteOperations": 38570,
+        "blockReadIops": 86.46666666666667,
+        "blockWriteIops": 642.8333333333334
       }
     },
     {
@@ -410,7 +506,15 @@
         "instances_per_second": 42.483333333333334,
         "cpu_ms_per_instance": 147.36121302471557,
         "ram_mib_seconds_per_instance": 45.64729658076697,
-        "block_io_ops_per_instance": 17.076892899176148
+        "block_io_ops_per_instance": 17.076892899176148,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 375.623732,
+        "cpuCycles": 993711852878,
+        "ramPeakMiB": 2031.66015625,
+        "blockReadOperations": 4491,
+        "blockWriteOperations": 39038,
+        "blockReadIops": 74.85,
+        "blockWriteIops": 650.6333333333333
       }
     },
     {
@@ -441,7 +545,15 @@
         "instances_per_second": 39.46666666666667,
         "cpu_ms_per_instance": 163.46253378378378,
         "ram_mib_seconds_per_instance": 46.980642782675254,
-        "block_io_ops_per_instance": 15.666385135135135
+        "block_io_ops_per_instance": 15.666385135135135,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 387.07928,
+        "cpuCycles": 1067348921344,
+        "ramPeakMiB": 1932.23828125,
+        "blockReadOperations": 3060,
+        "blockWriteOperations": 34038,
+        "blockReadIops": 51.0,
+        "blockWriteIops": 567.3
       }
     },
     {
@@ -474,7 +586,15 @@
         "instances_per_second": 64.66666666666667,
         "cpu_ms_per_instance": 20.98327010309278,
         "ram_mib_seconds_per_instance": 22.430246254832475,
-        "block_io_ops_per_instance": 8.726546391752578
+        "block_io_ops_per_instance": 8.726546391752578,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 81.415088,
+        "cpuCycles": 226448693958,
+        "ramPeakMiB": 1489.66796875,
+        "blockReadOperations": 141,
+        "blockWriteOperations": 33718,
+        "blockReadIops": 2.35,
+        "blockWriteIops": 561.9666666666667
       }
     },
     {
@@ -515,7 +635,15 @@
         "instances_per_second": 1571.25,
         "cpu_ms_per_instance": 3.0315308406258286,
         "ram_mib_seconds_per_instance": 0.686639195505171,
-        "block_io_ops_per_instance": 0.4513073455316892
+        "block_io_ops_per_instance": 0.4513073455316892,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 285.79757,
+        "cpuCycles": 898812774627,
+        "ramPeakMiB": 1335.125,
+        "blockReadOperations": 67,
+        "blockWriteOperations": 42480,
+        "blockReadIops": 1.1166666666666667,
+        "blockWriteIops": 708.0
       }
     },
     {
@@ -556,7 +684,15 @@
         "instances_per_second": 49.9,
         "cpu_ms_per_instance": 126.42806513026052,
         "ram_mib_seconds_per_instance": 31.645025728540414,
-        "block_io_ops_per_instance": 7.193052772211089
+        "block_io_ops_per_instance": 7.193052772211089,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 378.525627,
+        "cpuCycles": 1081436235031,
+        "ramPeakMiB": 1783.671875,
+        "blockReadOperations": 274,
+        "blockWriteOperations": 21262,
+        "blockReadIops": 4.566666666666666,
+        "blockWriteIops": 354.3666666666667
       }
     },
     {
@@ -597,7 +733,15 @@
         "instances_per_second": 51.28333333333333,
         "cpu_ms_per_instance": 123.16980792980175,
         "ram_mib_seconds_per_instance": 30.643538501381215,
-        "block_io_ops_per_instance": 7.189470263243419
+        "block_io_ops_per_instance": 7.189470263243419,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 378.993499,
+        "cpuCycles": 1082293044961,
+        "ramPeakMiB": 1844.1953125,
+        "blockReadOperations": 231,
+        "blockWriteOperations": 21891,
+        "blockReadIops": 3.85,
+        "blockWriteIops": 364.85
       }
     },
     {
@@ -638,7 +782,15 @@
         "instances_per_second": 51.65,
         "cpu_ms_per_instance": 122.9743739916102,
         "ram_mib_seconds_per_instance": 28.818761470434012,
-        "block_io_ops_per_instance": 7.932558889964505
+        "block_io_ops_per_instance": 7.932558889964505,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 381.097585,
+        "cpuCycles": 1090229389966,
+        "ramPeakMiB": 1713.9140625,
+        "blockReadOperations": 1,
+        "blockWriteOperations": 24582,
+        "blockReadIops": 0.016666666666666666,
+        "blockWriteIops": 409.7
       }
     },
     {
@@ -681,7 +833,15 @@
         "instances_per_second": 149.33333333333334,
         "cpu_ms_per_instance": 18.38637689732143,
         "ram_mib_seconds_per_instance": 6.5822823660714285,
-        "block_io_ops_per_instance": 5.992633928571428
+        "block_io_ops_per_instance": 5.992633928571428,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 164.741937,
+        "cpuCycles": 470118025414,
+        "ramPeakMiB": 1087.28125,
+        "blockReadOperations": 0,
+        "blockWriteOperations": 53694,
+        "blockReadIops": 0.0,
+        "blockWriteIops": 894.9
       }
     },
     {
@@ -708,7 +868,15 @@
         "instances_per_second": 357.4,
         "cpu_ms_per_instance": 6.498059363924641,
         "ram_mib_seconds_per_instance": 2.5333547736254896,
-        "block_io_ops_per_instance": 2.045747062115277
+        "block_io_ops_per_instance": 2.045747062115277,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 139.344385,
+        "cpuCycles": 445281814756,
+        "ramPeakMiB": 1096.64453125,
+        "blockReadOperations": 835,
+        "blockWriteOperations": 43034,
+        "blockReadIops": 13.916666666666666,
+        "blockWriteIops": 717.2333333333333
       }
     },
     {
@@ -735,7 +903,15 @@
         "instances_per_second": 9.783333333333333,
         "cpu_ms_per_instance": 484.476398637138,
         "ram_mib_seconds_per_instance": 132.41829149808348,
-        "block_io_ops_per_instance": 49.47359454855196
+        "block_io_ops_per_instance": 49.47359454855196,
+        "measurementSeconds": 60.0,
+        "cpuTimeSeconds": 284.387646,
+        "cpuCycles": 861840737073,
+        "ramPeakMiB": 1489.609375,
+        "blockReadOperations": 570,
+        "blockWriteOperations": 28471,
+        "blockReadIops": 9.5,
+        "blockWriteIops": 474.51666666666665
       }
     },
     {
@@ -793,5 +969,115 @@
       "kafgresFsyncBeforeAck": "on",
       "resources": null
     }
-  ]
+  ],
+  "resourceFollowUp": {
+    "purpose": "Resource measurements for the three original invoice cases without counters",
+    "profile": "1M",
+    "warmupSeconds": 15,
+    "measurementSeconds": 60,
+    "clients": 4,
+    "invoiceManifestSha256": "1a0ee4e4dc434f0813f4ee88446d37e75c9b0f3b77e58c27b0f2bbc60854a914",
+    "results": [
+      {
+        "engine": "operaton",
+        "workload": "BPMN-PDF-INVOICE-1M",
+        "completions": 353,
+        "completionsPerSecond": 5.883333333333334,
+        "unit": "booked_invoice",
+        "warmupInvoices": 34,
+        "p50Ms": 631.0709999997925,
+        "p95Ms": 1075.7333290021052,
+        "commitSync": "on",
+        "fsync": "on",
+        "resources": {
+          "measurementSeconds": 60.0,
+          "cpuTimeSeconds": 295.535693,
+          "cpuCycles": 775075141625,
+          "ramMeanMiB": 1251.6956705729167,
+          "ramPeakMiB": 1451.8046875,
+          "blockReadOperations": 9,
+          "blockWriteOperations": 14028,
+          "blockReadIops": 0.15,
+          "blockWriteIops": 233.8,
+          "instances": 353,
+          "instances_per_second": 5.883333333333334,
+          "cpu_ms_per_instance": 837.2115949008498,
+          "cpu_cycles_per_instance": 2195680287.8895183,
+          "ram_mean_mib": 1251.6956705729167,
+          "ram_sampled_peak_mib": 1451.8046875,
+          "block_read_iops": 0.15,
+          "block_write_iops": 233.8,
+          "ram_mib_seconds_per_instance": 212.75280519652975,
+          "block_io_ops_per_instance": 39.76487252124646
+        }
+      },
+      {
+        "engine": "flowable",
+        "workload": "BPMN-PDF-INVOICE-1M",
+        "completions": 181,
+        "completionsPerSecond": 3.0166666666666666,
+        "unit": "booked_invoice",
+        "warmupInvoices": 20,
+        "p50Ms": 1232.4520529982692,
+        "p95Ms": 2006.3709509995533,
+        "commitSync": "on",
+        "fsync": "on",
+        "resources": {
+          "measurementSeconds": 60.0,
+          "cpuTimeSeconds": 318.045818,
+          "cpuCycles": 834044756325,
+          "ramMeanMiB": 904.7082356770833,
+          "ramPeakMiB": 989.44921875,
+          "blockReadOperations": 26,
+          "blockWriteOperations": 10635,
+          "blockReadIops": 0.43333333333333335,
+          "blockWriteIops": 177.25,
+          "instances": 181,
+          "instances_per_second": 3.0166666666666666,
+          "cpu_ms_per_instance": 1757.1592154696132,
+          "cpu_cycles_per_instance": 4607982079.143646,
+          "ram_mean_mib": 904.7082356770833,
+          "ram_sampled_peak_mib": 989.44921875,
+          "block_read_iops": 0.43333333333333335,
+          "block_write_iops": 177.25,
+          "ram_mib_seconds_per_instance": 299.9032825448895,
+          "block_io_ops_per_instance": 58.90055248618785
+        }
+      },
+      {
+        "engine": "kogito",
+        "workload": "BPMN-PDF-INVOICE-1M",
+        "completions": 116,
+        "completionsPerSecond": 1.9333333333333333,
+        "unit": "booked_invoice",
+        "warmupInvoices": 24,
+        "p50Ms": 2086.729608501628,
+        "p95Ms": 2204.1125780015136,
+        "commitSync": "on",
+        "fsync": "on",
+        "kafgresFsyncBeforeAck": "on",
+        "resources": {
+          "measurementSeconds": 60.0,
+          "cpuTimeSeconds": 30.732873,
+          "cpuCycles": 88249849285,
+          "ramMeanMiB": 640.6393880208333,
+          "ramPeakMiB": 648.52734375,
+          "blockReadOperations": 4,
+          "blockWriteOperations": 17681,
+          "blockReadIops": 0.06666666666666667,
+          "blockWriteIops": 294.68333333333334,
+          "instances": 116,
+          "instances_per_second": 1.9333333333333333,
+          "cpu_ms_per_instance": 264.9385603448276,
+          "cpu_cycles_per_instance": 760774562.8017242,
+          "ram_mean_mib": 640.6393880208333,
+          "ram_sampled_peak_mib": 648.52734375,
+          "block_read_iops": 0.06666666666666667,
+          "block_write_iops": 294.68333333333334,
+          "ram_mib_seconds_per_instance": 331.36520070043105,
+          "block_io_ops_per_instance": 152.45689655172413
+        }
+      }
+    ]
+  }
 }

@@ -58,6 +58,8 @@ Rates are verified completions per second in the units listed above. The PDF Inv
 
 [Run report and validation notes](results/2026-12-03-1m/README.md) · [Machine-readable results and resource metrics](results/2026-12-03-1m/comparison.json)
 
+The three PDF Invoice cases with missing resource counters were rerun. Their CPU, RAM, and separate read and write IOPS are reported alongside the throughput measured in those follow-up windows. [PDF Invoice resource follow-up](results/2026-12-03-1m/README.md#pdf-invoice-resource-follow-up)
+
 Earlier results remain available in the [November multi-engine run](results/2026-11-29-multi-engine/README.md), the [Kogito concurrency sweep](results/2026-11-30-kogito-concurrency/README.md), and the [December 1 fixed-count invoice run](results/2026-12-01-pdf-invoice/README.md).
 
 [^camunda8]: Camunda 8 is excluded from the benchmark runners and published comparisons. The archived Self-Managed guide is available for internal evaluation under the applicable license terms. [Camunda terms](https://legal.camunda.com/licensing-and-other-legal-terms) · [Archived Self-Managed evaluation guide](https://github.com/RevoAutomation/BPMN-complexBenchmark/blob/1e31f65971fe0e8d92bfb65f95acbc8c15a220c3/docs/camunda8-local-evaluation.md)
