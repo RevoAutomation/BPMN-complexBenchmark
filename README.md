@@ -58,7 +58,39 @@ Rates are verified completions per second in the units listed above. The PDF Inv
 
 [Run report and validation notes](results/2026-12-03-1m/README.md) · [Machine-readable results and resource metrics](results/2026-12-03-1m/comparison.json)
 
-The three PDF Invoice cases with missing resource counters were rerun. Their CPU, RAM, and separate read and write IOPS are reported alongside the throughput measured in those follow-up windows. [PDF Invoice resource follow-up](results/2026-12-03-1m/README.md#pdf-invoice-resource-follow-up)
+### Resource usage
+
+Values cover the measured engine stack over each 60-second window. CPU cycles are totals, RAM is the time-weighted mean and sampled peak, and IOPS are block operations per second.
+
+| Workload | Engine | CPU cycles (billions) | Mean RAM (MiB) | Peak RAM (MiB) | Read IOPS | Write IOPS |
+|---|---|---:|---:|---:|---:|---:|
+| BPMN-Simple-A-1M | RevoDB | 503.75 | 680.97 | 833.63 | 3.08 | 772.20 |
+| BPMN-Simple-A-1M | CIB seven | 1,108.40 | 1,360.87 | 1,554.98 | 1.35 | 498.52 |
+| BPMN-Simple-A-1M | Operaton | 1,149.03 | 1,567.47 | 1,817.23 | 2.52 | 502.67 |
+| BPMN-Simple-A-1M | Flowable | 1,072.85 | 1,123.33 | 1,459.80 | 0.03 | 577.20 |
+| BPMN-Simple-A-1M | Kogito | 278.82 | 780.59 | 867.63 | 0.00 | 711.22 |
+| BPMN-Simple-B-1M | RevoDB | 551.77 | 696.76 | 859.14 | 0.48 | 745.65 |
+| BPMN-Simple-B-1M | CIB seven | 1,235.02 | 1,394.62 | 1,600.71 | 3.35 | 507.33 |
+| BPMN-Simple-B-1M | Operaton | 1,215.07 | 1,436.90 | 1,710.85 | 3.08 | 493.95 |
+| BPMN-Simple-B-1M | Flowable | 1,144.40 | 1,122.95 | 1,425.74 | 0.03 | 478.65 |
+| BPMN-Simple-B-1M | Kogito | 378.83 | 677.60 | 768.25 | 0.00 | 730.83 |
+| BPMN-Warehouse-1M | RevoDB | 416.91 | 1,234.59 | 1,382.80 | 32.97 | 1,631.17 |
+| BPMN-Warehouse-1M | CIB seven | 1,017.93 | 1,770.70 | 1,892.43 | 86.47 | 642.83 |
+| BPMN-Warehouse-1M | Operaton | 993.71 | 1,939.25 | 2,031.66 | 74.85 | 650.63 |
+| BPMN-Warehouse-1M | Flowable | 1,067.35 | 1,854.17 | 1,932.24 | 51.00 | 567.30 |
+| BPMN-Warehouse-1M | Kogito | 226.45 | 1,450.49 | 1,489.67 | 2.35 | 561.97 |
+| BPMN-Broker-1M (local EGen) | RevoDB | 898.81 | 1,078.88 | 1,335.12 | 1.12 | 708.00 |
+| BPMN-Broker-1M (local EGen) | CIB seven | 1,081.44 | 1,579.09 | 1,783.67 | 4.57 | 354.37 |
+| BPMN-Broker-1M (local EGen) | Operaton | 1,082.29 | 1,571.50 | 1,844.20 | 3.85 | 364.85 |
+| BPMN-Broker-1M (local EGen) | Flowable | 1,090.23 | 1,488.49 | 1,713.91 | 0.02 | 409.70 |
+| BPMN-Broker-1M (local EGen) | Kogito | 470.12 | 982.95 | 1,087.28 | 0.00 | 894.90 |
+| BPMN-PDF-INVOICE-1M | RevoDB | 445.28 | 905.42 | 1,096.64 | 13.92 | 717.23 |
+| BPMN-PDF-INVOICE-1M | CIB seven | 861.84 | 1,295.49 | 1,489.61 | 9.50 | 474.52 |
+| BPMN-PDF-INVOICE-1M | Operaton † | 775.08 | 1,251.70 | 1,451.80 | 0.15 | 233.80 |
+| BPMN-PDF-INVOICE-1M | Flowable † | 834.04 | 904.71 | 989.45 | 0.43 | 177.25 |
+| BPMN-PDF-INVOICE-1M | Kogito † | 88.25 | 640.64 | 648.53 | 0.07 | 294.68 |
+
+† The Operaton, Flowable, and Kogito invoice resource values come from separate follow-up runs. Their matching throughput and invoice counts are in the [PDF Invoice resource follow-up](results/2026-12-03-1m/README.md#pdf-invoice-resource-follow-up).
 
 Earlier results remain available in the [November multi-engine run](results/2026-11-29-multi-engine/README.md), the [Kogito concurrency sweep](results/2026-11-30-kogito-concurrency/README.md), and the [December 1 fixed-count invoice run](results/2026-12-01-pdf-invoice/README.md).
 
