@@ -30,6 +30,6 @@ The following components are embedded in PDFs in both `pdf-invoice-corpus-3100.t
 
 ## Files fetched by setup and build commands
 
-At the same Apache-2.0 upstream revision, [`run.py`](run.py) fetches `k8s/camunda8/scenario-b.bpmn`, `k8s/camunda8/pricing.dmn`, and `load/scenario-b-rules.json` into a local cache. The [Camunda local evaluation guide](docs/camunda8-local-evaluation.md) also fetches `k8s/camunda8/scenario-a.bpmn`. The [Flowable](docker/flowable.Dockerfile) and [invoice Spring Boot](docker/invoice-spring.Dockerfile) build recipes fetch the upstream `apps/flowable`, `apps/cibseven`, and `apps/operaton` projects at build time.
+At the same Apache-2.0 upstream revision, [`run.py`](run.py) fetches `k8s/camunda8/scenario-b.bpmn`, `k8s/camunda8/pricing.dmn`, and `load/scenario-b-rules.json` into a local cache. The [Flowable](docker/flowable.Dockerfile) and [invoice Spring Boot](docker/invoice-spring.Dockerfile) build recipes fetch the upstream `apps/flowable`, `apps/cibseven`, and `apps/operaton` projects at build time.
 
 Base images, external tools and engine binaries are downloaded under their publishers' terms. The [RevoDB Demo](https://github.com/RevoAutomation/RevoDB-Demo/releases) is distributed separately with its evaluation agreement and third-party notices.

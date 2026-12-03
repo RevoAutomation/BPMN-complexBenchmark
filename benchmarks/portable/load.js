@@ -16,7 +16,7 @@ const token = __ENV.BENCHMARK_ENGINE_TOKEN;
 const headers = { 'Content-Type': 'application/json' };
 
 if (token) headers.Authorization = 'Bearer ' + token;
-if (!['diefirma', 'rapidoris', 'cibseven', 'camunda7', 'camunda8', 'flowable', 'kogito'].includes(engine) ||
+if (!['diefirma', 'rapidoris', 'cibseven', 'camunda7', 'flowable', 'kogito'].includes(engine) ||
     !Number.isInteger(warehouses) || warehouses < 1 || !Number.isInteger(clients) || clients < 1 ||
     !Number.isInteger(warmup) || warmup < 0 || !Number.isInteger(measure) || measure < 1 ||
     !Number.isFinite(thinkSeconds) || thinkSeconds < 0 || !Number.isFinite(pollSeconds) ||
@@ -117,11 +117,6 @@ function execute(code, variables) {
     const response = request('POST', '/api/processes/' + code + '/execute', { variables }, 'execute');
     if (response.status !== 'completed') throw new Error('Process did not complete');
     return response.variables;
-  }
-  if (engine === 'camunda8') {
-    return request('POST', '/v2/process-instances', {
-      processDefinitionId: code, variables, awaitCompletion: true, requestTimeout: 25000,
-    }, 'start_and_await').variables;
   }
   if (engine === 'kogito') {
     const endpoint = code.toLowerCase().split('-').map(word => word[0].toUpperCase() + word.slice(1)).join('');

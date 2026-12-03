@@ -21,8 +21,7 @@ const countries = ['DE', 'AT', 'CH', 'FR', 'NL'];
 const customerTypes = ['standard', 'premium', 'business', 'student'];
 
 const java7 = ['cibseven', 'camunda7'].includes(engine);
-const camunda8 = engine === 'camunda8';
-if (!['cibseven', 'camunda7', 'camunda8', 'diefirma', 'rapidoris'].includes(engine) || !['A', 'B'].includes(scenario))
+if (!['cibseven', 'camunda7', 'diefirma', 'rapidoris'].includes(engine) || !['A', 'B'].includes(scenario))
     throw new Error('Set ENGINE and BENCH_SCENARIO.');
 if ((engine === 'diefirma' || engine === 'rapidoris') && !__ENV.API_TOKEN)
     throw new Error('API_TOKEN required for dieFirma or RevoDB.');
@@ -73,9 +72,6 @@ export default function () {
         for (const name of Object.keys(variables))
             typed[name] = { value: variables[name], type: typeof variables[name] === 'number' ? 'Integer' : 'String' };
         body = { variables: typed, withVariablesInReturn: true };
-    } else if (camunda8) {
-        path = '/v2/process-instances';
-        body = { processDefinitionId: processId, variables, awaitCompletion: true };
     } else {
         path = '/api/processes/SCENARIO-' + scenario + '/execute';
         body = { variables };
@@ -87,8 +83,6 @@ export default function () {
     const valid = check(response, {
         'completed with the expected result': result => {
             try {
-                if (camunda8)
-                    return result.status === 200 && result.json('variables.' + key) === value;
                 if (result.status !== 200) return false;
                 if (java7)
                     return result.json('ended') === true && Number(result.json('variables.' + key + '.value')) === value;

@@ -26,10 +26,6 @@ class Engine:
             if result.get("status") != "completed":
                 raise RuntimeError(f"Incomplete process {code}")
             return result["variables"]
-        if self.kind == "camunda8":
-            result = call(self.url, "v2/process-instances", {"processDefinitionId": code, "awaitCompletion": True,
-                          "requestTimeout": 25000, "variables": payload}, token=self.token)
-            return result["variables"]
         if self.kind == "kogito":
             return execute_kogito(self.url, code, payload, self.token)["variables"]
         if self.kind == "flowable":
@@ -165,7 +161,7 @@ def verify(engine, market):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("engine", choices=("rapidoris", "diefirma", "cibseven", "camunda7", "camunda8", "flowable", "kogito"))
+    parser.add_argument("engine", choices=("rapidoris", "diefirma", "cibseven", "camunda7", "flowable", "kogito"))
     parser.add_argument("url")
     parser.add_argument("command", choices=("verify", "drain"))
     args = parser.parse_args()

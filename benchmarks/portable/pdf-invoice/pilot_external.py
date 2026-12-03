@@ -167,7 +167,6 @@ def verify_flowable_history(db, definition, responses):
 
 ENGINES = {"cibseven": ("CIB seven", "CIBSEVEN_URL"),
            "operaton": ("Operaton", "OPERATON_URL"),
-           "camunda8": ("Camunda 8", "CAMUNDA8_URL"),
            "flowable": ("Flowable", "FLOWABLE_URL")}
 
 

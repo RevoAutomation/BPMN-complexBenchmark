@@ -59,7 +59,7 @@ def now_ms():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("engine", choices=("rapidoris", "diefirma", "cibseven", "camunda7", "camunda8", "flowable", "kogito"))
+    parser.add_argument("engine", choices=("rapidoris", "diefirma", "cibseven", "camunda7", "flowable", "kogito"))
     parser.add_argument("url")
     parser.add_argument("--clients", type=int, default=2)
     args = parser.parse_args()

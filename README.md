@@ -81,7 +81,7 @@ RevoDB used **1,000 PDFs for warm-up** and **30,000 invoices for measurement**. 
 
 The RevoDB result comes from an earlier run with a separate validated cohort. [Run report and source data](results/2026-12-01-pdf-invoice/README.md)
 
-[^camunda8]: Camunda's SaaS Trial and Free Terms expressly prohibit benchmarking. The Self-Managed Non-Production Terms permit internal performance evaluation and give no express permission to publish a competitive benchmark. We omit Camunda 8 from the published comparison. [Camunda terms](https://legal.camunda.com/licensing-and-other-legal-terms) · [Local Self-Managed evaluation guide](docs/camunda8-local-evaluation.md)
+[^camunda8]: Camunda 8 is excluded from the benchmark runners and published comparisons. The archived Self-Managed guide is available for internal evaluation under the applicable license terms. [Camunda terms](https://legal.camunda.com/licensing-and-other-legal-terms) · [Archived Self-Managed evaluation guide](https://github.com/RevoAutomation/BPMN-complexBenchmark/blob/1e31f65971fe0e8d92bfb65f95acbc8c15a220c3/docs/camunda8-local-evaluation.md)
 
 ## BPMN diagrams
 
