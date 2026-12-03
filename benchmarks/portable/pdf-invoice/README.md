@@ -4,11 +4,11 @@
 
 ## Get the validated corpus
 
-Download the archive and `SHA256SUMS` from the [invoice fixture release](https://github.com/RevoAutomation/BPMN-complexBenchmark/releases/tag/invoice-fixtures-v1). The release contains two separate synthetic corpora. The 3,100-invoice set has 100 warm-up and 3,000 measurement invoices. The 31,000-invoice set has 1,000 warm-up and 30,000 measurement invoices. Both archives include `corpus/manifest.json` and `fixture-validation.json`. The release also includes the font notice.
+Download the archive and `SHA256SUMS` from the [invoice fixture release](https://github.com/RevoAutomation/BPMN-complexBenchmark/releases/tag/invoice-fixtures-v2). The release contains two synthetic corpora. The 3,100-invoice set has 100 warm-up and 3,000 measurement invoices. The 31,000-invoice set has 1,000 warm-up and 30,000 measurement invoices. Both archives include `corpus/manifest.json` and `fixture-validation.json`. Version 2 uses neutral archive metadata and preserves the original PDF, manifest, and validation-report bytes. Use the checksum file from the same release as the archive.
 
 ~~~sh
 mkdir -p fixtures/invoices
-release=https://github.com/RevoAutomation/BPMN-complexBenchmark/releases/download/invoice-fixtures-v1
+release=https://github.com/RevoAutomation/BPMN-complexBenchmark/releases/download/invoice-fixtures-v2
 (
   cd fixtures/invoices &&
   curl -fsSLO "$release/SHA256SUMS" &&

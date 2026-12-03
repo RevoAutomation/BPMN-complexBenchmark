@@ -8,4 +8,6 @@ Provide the workload and rulebook version, exact code and fixture revisions, eng
 
 Confirm that you can publish the results under the applicable engine terms and have the right to share the attached files. Provide synthetic inputs and sanitized logs. Keep credentials, private URLs, customer information, and logs with personal data out of public issues and pull requests. Maintainers review evidence before adding a score to a comparison.
 
+Public releases accept approved synthetic fixtures and sanitized results. Review archive filenames and headers, embedded documents, images and metadata, and machine-readable reports before uploading. Use neutral file ownership and timestamps for archive members.
+
 Use issues for reproducible problems or corrections. For an issue involving private data or a security vulnerability, contact a maintainer privately through the repository owner’s GitHub profile.

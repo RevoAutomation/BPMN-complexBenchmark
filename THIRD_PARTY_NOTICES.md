@@ -11,7 +11,7 @@ These adaptations use the [camunda7-alternatives-benchmark revision `656f8f2524d
 
 ## Embedded material in the invoice releases
 
-The following components are embedded in PDFs in both `pdf-invoice-corpus-3100.tar.gz` and `pdf-invoice-corpus-31000.tar.gz` from the [invoice fixture release](https://github.com/RevoAutomation/BPMN-complexBenchmark/releases/tag/invoice-fixtures-v1).
+The following components are embedded in PDFs in both `pdf-invoice-corpus-3100.tar.gz` and `pdf-invoice-corpus-31000.tar.gz` from the [invoice fixture release](https://github.com/RevoAutomation/BPMN-complexBenchmark/releases/tag/invoice-fixtures-v2).
 
 | Embedded component | Source and version | Terms |
 |---|---|---|
