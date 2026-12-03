@@ -4,7 +4,7 @@ BPMN-complexBenchmark is an open benchmark suite for comparing workflow executio
 
 Please feel free to critisize, suggest improvements or comment on this attempt to create a benchmark for execution time and ressource usage of BPMN workflow engines.
 
-Bevor this benchmark results can be used to judge the execution speed and/or ressource usage, more input from the community is needed, more tests on different hardware and/or the parameters. Right now, its just a starting point in the hope, to build a community of experts. 
+Bevor these benchmark results can be used to judge the execution speed and/or ressource usage, more input from the community is needed, more tests on different hardware and/or more different parameters must be tested. Right now, its just a starting point in the hope, to build a community of experts. 
 
 **BPMN-Warehouse** exercises ordering, payments, fulfillment, and inventory. **BPMN-Broker** exercises order submission, market triggers, settlement, and persisted trade status against a reproducible synthetic market.
 
