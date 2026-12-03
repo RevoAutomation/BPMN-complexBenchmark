@@ -181,7 +181,7 @@ Select a workload with `--case BPMN-Warehouse` or `--case BPMN-Broker`. Use `--s
 
 ### PDF invoice runs
 
-Use the [PDF invoice setup](benchmarks/portable/pdf-invoice/README.md) for the canonical BPMN model, the validated fixture downloads and the runners for RevoDB 19, CIB seven, Operaton, Flowable and Kogito. RevoDB 19 has its own demo package for this workload.
+Use the [PDF invoice setup](benchmarks/portable/pdf-invoice/README.md) for the canonical BPMN model, the validated fixture downloads and the runners for RevoDB 0.1, CIB seven, Operaton, Flowable and Kogito. RevoDB 0.1 has its own demo package for this workload.
 
 For `-1M`, use `python run_invoice.py --short` with the same corpus and engine options as the `-10M` default. Keep results from historical fixed-count invoice runs separate from both profiles.
 

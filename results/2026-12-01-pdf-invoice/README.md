@@ -17,6 +17,6 @@ Manifest SHA-256: `bf1adeed17692715c4ceede958b62b2fb9d6015e56f0c1d0fdec6f0a88c86
 
 ## Earlier RevoDB run
 
-RevoDB 19 correctly posted 30,000 measured invoices in 82.46 seconds, or 363.82 bookings/s, after 1,000 warm-up invoices. This was an earlier run with a different measurement cohort and is reported separately from the standard run.
+The RevoDB 0.1 development build correctly posted 30,000 measured invoices in 82.46 seconds, or 363.82 bookings/s, after 1,000 warm-up invoices. This was an earlier run with a different measurement cohort and is reported separately from the standard run.
 
 [Benchmark rulebook](../../docs/bpmn-pdf-invoice-specification.md) · [Standard run machine-readable results](java-3100.json) · [Earlier RevoDB run](revodb-31000.json)

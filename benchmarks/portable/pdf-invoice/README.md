@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt -r benchmarks/portable/pdf-invoice/req
 python run_invoice.py --prepare --engines cibseven operaton flowable kogito
 ~~~
 
-For RevoDB, install the [RevoDB 19 invoice demo](https://github.com/RevoAutomation/RevoDB-Demo/releases/tag/v0.1.0-demo.3) and build it with the tag `revodb:invoice-demo`. The earlier `.rapidoris` distribution is for Simple-A, Simple-B, Warehouse and Broker.
+For RevoDB, install the [RevoDB 0.1 invoice demo](https://github.com/RevoAutomation/RevoDB-Demo/releases/tag/v0.1.0-demo.3) and build it with the tag `revodb:invoice-demo`. The earlier `.rapidoris` distribution is for Simple-A, Simple-B, Warehouse and Broker.
 
 ~~~sh
 python run_invoice.py --check --corpus fixtures/invoices
