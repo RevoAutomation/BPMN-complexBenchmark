@@ -14,6 +14,11 @@ import tempfile
 import time
 import uuid
 
+if __package__:
+    from .portable.benchmark_profiles import add_timing_options, configure_timing, timed_name
+else:
+    from portable.benchmark_profiles import add_timing_options, configure_timing, timed_name
+
 
 BENCHMARK_UNITS = {
     "A": "process_instance",
@@ -252,7 +257,7 @@ def merge(args):
     for row in runs:
         name = row.get("benchmark")
         row["benchmark"] = LEGACY_REPORT_NAMES.get(name, name)
-        row["benchmarkName"] = BENCHMARK_NAMES.get(row["benchmark"], row["benchmark"])
+        row.setdefault("benchmarkName", BENCHMARK_NAMES.get(row["benchmark"], row["benchmark"]))
     if not runs or any(row["benchmark"] not in BENCHMARK_UNITS or
                        "resources" not in row for row in runs):
         parser.error("Each input must contain resource measurements from a supported benchmark.")
@@ -311,13 +316,13 @@ def main():
     parser.add_argument("--benchmark", type=benchmark_id, choices=BENCHMARK_UNITS,
                         metavar="{" + ",".join(BENCHMARK_OPTIONS) + "}", required=True)
     parser.add_argument("--service", action="append", required=True, metavar="ROLE=CONTAINER")
-    parser.add_argument("--warmup", type=int, default=60)
-    parser.add_argument("--measure", type=int, default=600)
+    add_timing_options(parser)
     parser.add_argument("--lead", type=int, default=6, help="Seconds reserved for workload and sampler startup")
     parser.add_argument("--cpu-cycles", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    configure_timing(parser, args)
     if args.warmup < 0 or min(args.measure, args.lead) <= 0:
         parser.error("Invalid warmup, measurement or lead time.")
     services = dict(item.partition("=")[::2] for item in args.service)
@@ -333,8 +338,9 @@ def main():
     with ExitStack() as stack:
         sampler = DockerSampler(stack, services, args.cpu_cycles)
         row = sampler.run(Window.schedule(args.warmup, args.measure, args.lead), command, env, unit)
-    row["benchmark"] = args.benchmark
-    row["benchmarkName"] = BENCHMARK_NAMES.get(args.benchmark, args.benchmark)
+    row.update(benchmark=args.benchmark,
+               benchmarkName=timed_name(BENCHMARK_NAMES.get(args.benchmark, args.benchmark), args.warmup, args.measure),
+               warmupSeconds=args.warmup, measurementSeconds=args.measure)
     write_report(row, args.output)
     if args.output:
         print_result_summary(row)

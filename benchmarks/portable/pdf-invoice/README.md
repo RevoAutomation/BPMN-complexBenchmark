@@ -18,7 +18,7 @@ release=https://github.com/RevoAutomation/BPMN-complexBenchmark/releases/downloa
 )
 ~~~
 
-The timed runner defaults to 60 seconds of warm-up and 600 seconds of measurement. The manifest assigns each invoice to a phase. Reuse an identical validated corpus across engines. If the fastest engine exhausts either phase before the deadline, generate and validate a larger corpus using [generate_fixtures.py](generate_fixtures.py) and [validate_fixtures.py](validate_fixtures.py). Include spare invoices above expected throughput multiplied by phase duration. For example, 600 invoices/s calls for more than 36,000 warm-up and 360,000 measurement invoices. Use `--help` on both scripts for inputs. Validation uses [Mustang CLI 2.26.0](https://central.sonatype.com/artifact/org.mustangproject/Mustang-CLI/2.26.0) and finishes before warm-up. Generated PDF timestamps may differ between runs, so share the exact archives when comparing machines.
+`BPMN-PDF-INVOICE-10M` uses 60 seconds of warm-up and 600 seconds of measurement and follows the phase assignment in the manifest. `BPMN-PDF-INVOICE-1M` uses 15 seconds of warm-up and 60 seconds of measurement. Its warm-up takes the first fifth of the invoices in each tax case, rounded up. Both reserves preserve manifest order and balance the four cases. Reuse an identical validated corpus across engines. If the fastest engine exhausts either phase before the deadline, generate and validate a larger corpus using [generate_fixtures.py](generate_fixtures.py) and [validate_fixtures.py](validate_fixtures.py). Include spare invoices above expected throughput multiplied by phase duration. For example, a `-10M` run at 600 invoices/s calls for more than 36,000 warm-up and 360,000 measurement invoices. Use `--help` on both scripts for inputs. Validation uses [Mustang CLI 2.26.0](https://central.sonatype.com/artifact/org.mustangproject/Mustang-CLI/2.26.0) and finishes before warm-up. Generated PDF timestamps may differ between runs, so share the exact archives when comparing machines.
 
 ## Prepare and run
 
@@ -34,7 +34,8 @@ For RevoDB, install the [RevoDB 19 invoice demo](https://github.com/RevoAutomati
 ~~~sh
 python run_invoice.py --check --corpus fixtures/invoices
 python run_invoice.py --smoke --corpus fixtures/invoices --output out/invoice-smoke
+python run_invoice.py --short --corpus fixtures/invoices --output out/invoice-short
 python run_invoice.py --corpus fixtures/invoices --output out/invoice-full
 ~~~
 
-Use `--engines` to select a subset. `--smoke` is unscored. `--short` uses 15 seconds of warm-up and 60 seconds of measurement and collects engine-stack resource counters for RevoDB and CIB seven. The historical reference results use fixed invoice counts and are documented separately. For LVM and other layered storage, follow the [resource measurement rules](../../../docs/bpmn-resource-measurement.md) and use only one device accounting layer.
+Use `--engines` to select a subset. `--smoke` is unscored. `--short` selects the scored `-1M` profile and collects engine-stack resource counters for RevoDB and CIB seven. The historical reference results use fixed invoice counts and are documented separately. For LVM and other layered storage, follow the [resource measurement rules](../../../docs/bpmn-resource-measurement.md) and use only one device accounting layer.

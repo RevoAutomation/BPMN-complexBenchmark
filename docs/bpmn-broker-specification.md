@@ -2,7 +2,7 @@
 
 # BPMN-Broker benchmark specification
 
-**Version 1.4 · December 3, 2026**
+**Version 1.5 · December 3, 2026**
 
 Licensed under [GNU GPL version 3 only](../LICENSE.md).
 
@@ -42,7 +42,7 @@ Use distinct request IDs for new actions and stable IDs for retries. Key Trade R
 
 ## 4. Measurement and scoring
 
-Initialize engines, workers, and clients before warm-up. Exercise the same workload in warm-up and measurement without restoring the fixture or clearing history between phases. The standard profile uses **32 clients across four processes, eight clients per process**, **60 seconds of warm-up**, and **600 seconds of measurement**. Disclose the durations for each run. Client count MAY vary in separately reported saturation tests.
+Initialize engines, workers, and clients before warm-up. Exercise the same workload in warm-up and measurement without restoring the fixture or clearing history between phases. The reference setup uses **32 clients across four processes, eight clients per process**, in both [measurement profiles](bpmn-measurement-profiles.md). Use `BPMN-Broker-1M` for 15 seconds of warm-up and 60 seconds of measurement, or `BPMN-Broker-10M` for 60 and 600 seconds respectively. Disclose the durations for each run. Client count MAY vary in separately reported saturation tests.
 
 Load and resource sampling MUST share the same measurement interval. Count a cycle once if its last validated step finishes at or after the measurement start and before the stop. This includes cycles started during warm-up. Drain in-flight cycles after the cutoff and exclude their late completions. Latency runs from the first request to verified Trade Status and includes transport, worker execution, Market Feed when applicable, and outbox work.
 

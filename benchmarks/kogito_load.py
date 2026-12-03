@@ -8,6 +8,7 @@ from pathlib import Path
 import time
 import urllib.request
 
+from portable.benchmark_profiles import add_timing_options, configure_timing, timed_name
 
 def now_ms():
     return time.monotonic_ns() // 1_000_000
@@ -92,11 +93,11 @@ def main():
     parser.add_argument("url", help="Base URL of the prepared Kogito API")
     parser.add_argument("--clients", type=int, required=True)
     parser.add_argument("--processes", type=int, default=4)
-    parser.add_argument("--warmup", type=int, default=60)
-    parser.add_argument("--measure", type=int, default=60)
+    add_timing_options(parser)
     parser.add_argument("--rules", type=Path, help="Reference scenario-b-rules.json")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    configure_timing(parser, args)
     if not 1 <= args.processes <= args.clients or args.warmup < 0 or args.measure < 1:
         parser.error("Require 1 <= processes <= clients, warm-up >= 0 and measurement >= 1")
     if args.case == "B" and args.rules is None:
@@ -148,7 +149,9 @@ def main():
         errors.append("No successful responses during measurement")
     latencies.sort()
     result = {
-        "engine": "kogito", "benchmark": args.case, "clients": args.clients,
+        "engine": "kogito", "benchmark": args.case,
+        "benchmarkName": timed_name(f"BPMN-Simple-{args.case}", args.warmup, args.measure),
+        "clients": args.clients,
         "loadProcesses": args.processes, "clientsPerProcess": group_sizes,
         "warmupSeconds": args.warmup, "measureSeconds": args.measure,
         "completed": len(latencies),

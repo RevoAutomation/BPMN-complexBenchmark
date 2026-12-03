@@ -2,7 +2,7 @@
 
 # BPMN-Warehouse benchmark specification
 
-**Version 1.3 · November 30, 2026**
+**Version 1.4 · December 3, 2026**
 
 Licensed under [GNU GPL version 3 only](../LICENSE.md).
 
@@ -44,7 +44,7 @@ Record the actual driver implementation and random-sequence method.
 
 ## 4. Measurement and scoring
 
-Initialize engines, workers, and clients before warm-up. Apply the same workload in warm-up and measurement without restoring the fixture or clearing history between phases. The standard profile uses **32 clients across four processes, eight clients per process**, **60 seconds of warm-up**, and **600 seconds of measurement**. Disclose the durations for each run. Client count MAY vary during saturation tests. Record each count separately and hold the other settings fixed.
+Initialize engines, workers, and clients before warm-up. Apply the same workload in warm-up and measurement without restoring the fixture or clearing history between phases. The reference setup uses **32 clients across four processes, eight clients per process**, in both [measurement profiles](bpmn-measurement-profiles.md). Use `BPMN-Warehouse-1M` for 15 seconds of warm-up and 60 seconds of measurement, or `BPMN-Warehouse-10M` for 60 and 600 seconds respectively. Disclose the durations for each run. Client count MAY vary during saturation tests. Record each count separately and hold the other settings fixed.
 
 Load and resource sampling MUST share the same measurement interval. Score by validated completion timestamp. Include completions at or after the start and before the stop, including operations started during warm-up. Drain in-flight operations after the cutoff and exclude their late completions. Latency includes all time from request start to validated result, including worker and polling time. The reference latency sample includes expected rejections. Disclose the scope of any alternative latency sample.
 

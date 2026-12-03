@@ -26,7 +26,8 @@ INVOICE = PORTABLE / "pdf-invoice"
 sys.path.insert(0, str(PORTABLE))
 sys.path.insert(0, str(INVOICE))
 from kogito_api import KAFGRES_IMAGE, configure_kafgres
-from pilot_common import phase_lengths
+from benchmark_profiles import timed_name
+from pilot_common import PROCESS, phase_lengths, short_warmup_files
 from worker import call
 
 ENGINES = ("revodb", "cibseven", "operaton", "flowable", "kogito")
@@ -40,7 +41,7 @@ KOGITO_DRIVER = "bpmn-complexbenchmark/kogito-invoice-driver:1"
 REVODB_IMAGE = os.environ.get("REVODB_BENCH_IMAGE", "revodb:invoice-demo")
 
 
-def fixtures(root):
+def fixtures(root, *, short=False):
     manifest = json.loads((root / "corpus/manifest.json").read_bytes())
     validation = json.loads((root / "fixture-validation.json").read_bytes())
     counts = Counter(entry["phase"] for entry in manifest["files"])
@@ -51,6 +52,9 @@ def fixtures(root):
             or len(validation["files"]) != len(declared)
             or not all((root / "corpus" / name).is_file() for name in declared)):
         raise ValueError(f"{root} does not contain the expected validated corpus.")
+    if short:
+        warmup_count = len(short_warmup_files(manifest["files"]))
+        return {"warmup": warmup_count, "measure": len(declared) - warmup_count}
     return dict(counts)
 
 
@@ -275,8 +279,10 @@ def main():
     action.add_argument("--prepare", action="store_true")
     action.add_argument("--check", action="store_true")
     action.add_argument("--smoke", action="store_true")
-    action.add_argument("--short", action="store_true", help="Run 15 s warm-up and 60 s measurement.")
+    parser.add_argument("--short", action="store_true", help="Run the -1M profile (15 s warm-up, 60 s measurement).")
     args = parser.parse_args()
+    if args.short and (args.smoke or args.prepare):
+        parser.error("--short selects a scored profile and cannot be used with --smoke or --prepare.")
     if args.prepare:
         prepare(args.engines)
         return 0
@@ -288,13 +294,14 @@ def main():
     root = Path(configured).resolve()
     if not (root / "corpus/manifest.json").is_file() or not (root / "fixture-validation.json").is_file():
         parser.error(f"No validated corpus at {root}. Set BPMN_INVOICE_CORPUS or --corpus.")
-    reserve = fixtures(root)
+    reserve = fixtures(root, short=args.short)
     warmup, measured = phase_lengths(args.smoke, args.short)
+    benchmark_name = timed_name(PROCESS, warmup, measured)
     if args.budget_minutes * 60 <= warmup + measured:
         parser.error("The safety timeout must exceed the combined phase lengths.")
     images = selected_images(args.engines)
     if args.check:
-        print(f"PDF invoice: {warmup} s warm-up, {measured} s measurement. "
+        print(f"{benchmark_name}: {warmup} s warm-up, {measured} s measurement. "
               f"Validated corpus reserve: {reserve['warmup']} warm-up, {reserve['measure']} measurement.")
         return 0
     if args.output is None:
@@ -302,15 +309,16 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     manifest_hash = sha256((root / "corpus/manifest.json").read_bytes()).hexdigest()
-    config = {"images": images, "warmupSeconds": warmup, "measureSeconds": measured, "clients": 4, "smoke": args.smoke,
+    config = {"images": images, "benchmarkName": benchmark_name, "warmupSeconds": warmup,
+              "measureSeconds": measured, "clients": 4, "smoke": args.smoke,
               "maxMinutesPerEngine": args.budget_minutes, "manifestSha256": manifest_hash,
               "sourceSha256": {str(file.relative_to(HERE)): sha256(file.read_bytes()).hexdigest()
                                for file in sorted([Path(__file__), PORTABLE / "worker.py",
-                                                   PORTABLE / "deploy.py", *INVOICE.glob("*.py"),
+                                                   PORTABLE / "deploy.py", PORTABLE / "benchmark_profiles.py", *INVOICE.glob("*.py"),
                                                    *INVOICE.glob("*.sql"), *INVOICE.glob("*.bpmn"),
                                                    INVOICE / "package.json", *INVOICE.glob("sql/*.sql"),
                                                    *INVOICE.glob("deployments/*")])}}
-    state_path = out / "invoice-suite.json"
+    state_path = out / f"{benchmark_name}-suite.json"
     if state_path.exists():
         state = json.loads(state_path.read_bytes())
         if state["configuration"] != json.loads(json.dumps(config)):
@@ -319,20 +327,20 @@ def main():
         state = {"configuration": config, "cases": {}, "startedAt": utc()}
     with nullcontext(INVOICE / "deployments") as build:
         for engine in args.engines:
-            result = out / f"{engine}.json"
+            result = out / f"{benchmark_name}-{engine}.json"
             previous = state["cases"].get(engine, {})
             if previous.get("status") == "completed" and result.exists():
                 continue
             attempt = int(previous.get("attempt", 0)) + 1
             state["cases"][engine] = {"status": "running", "startedAt": utc(), "attempt": attempt}
             save(state_path, state)
-            print(f"{utc()} PDF invoice {engine}, attempt {attempt}", flush=True)
+            print(f"{utc()} {benchmark_name} {engine}, attempt {attempt}", flush=True)
             try:
                 invoice_case(engine, root, build, result,
                              args.budget_minutes * 60, 30 if args.smoke else 120, smoke=args.smoke, short=args.short)
                 report = json.loads(result.read_bytes())
                 measurement = report["measurement"]
-                if (report["manifestSha256"] != manifest_hash
+                if (report["benchmarkName"] != benchmark_name or report["manifestSha256"] != manifest_hash
                         or report["warmup"]["seconds"] != warmup
                         or measurement["seconds"] != measured
                         or measurement["completed"] < 1

@@ -1,5 +1,6 @@
 """Common corpus staging, timed load and invoice checks."""
 from contextlib import ExitStack
+from collections import Counter
 from dataclasses import dataclass
 from hashlib import sha256
 from io import BytesIO
@@ -14,11 +15,11 @@ from time import perf_counter, sleep, time_ns
 
 from facturx import get_xml_from_pdf
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from benchmark_profiles import SHORT_WINDOW as SHORT_WINDOWS, STANDARD_WINDOW as WINDOWS, timed_name
 
 PROCESS = "BPMN-PDF-INVOICE"
-WINDOWS = (60, 600)
 SMOKE_WINDOWS = (2, 10)
-SHORT_WINDOWS = (15, 60)
 
 
 @dataclass
@@ -34,12 +35,32 @@ class Phase:
 
 def add_window_options(parser):
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--short", action="store_true", help="Run 15 s warm-up and 60 s measurement.")
+    mode.add_argument("--short", action="store_true", help="Run the -1M profile (15 s warm-up, 60 s measurement).")
     mode.add_argument("--smoke", action="store_true", help="Run short, unscored test windows.")
 
 
 def phase_lengths(smoke, short):
     return SHORT_WINDOWS if short else SMOKE_WINDOWS if smoke else WINDOWS
+
+
+def warmup_reserve(total, smoke, short):
+    warmup_seconds, measurement_seconds = phase_lengths(smoke, short)
+    return ceil(total * warmup_seconds / (warmup_seconds + measurement_seconds))
+
+
+def short_warmup_files(entries):
+    counts = Counter(entry["case"] for entry in entries)
+    if len(counts) != 4 or len(set(counts.values())) != 1:
+        raise ValueError("The -1M invoice profile requires an equal number of fixtures per tax case.")
+    quota = warmup_reserve(next(iter(counts.values())), False, True)
+    used = Counter()
+    warmup = set()
+    for entry in entries:
+        case = entry["case"]
+        if used[case] < quota:
+            warmup.add(entry["file"])
+            used[case] += 1
+    return warmup
 
 
 def read_corpus(root, validation):
@@ -84,9 +105,10 @@ def stage(db, root, manifest, *, smoke=False, short=False):
 
     jobs = {"warmup": [], "measure": []}
     entries = manifest["files"]
-    if smoke or short:
-        warmup_seconds, measurement_seconds = phase_lengths(smoke, short)
-        split_at = ceil(len(entries) * warmup_seconds / (warmup_seconds + measurement_seconds))
+    if short:
+        warmup_files = short_warmup_files(entries)
+    elif smoke:
+        split_at = warmup_reserve(len(entries), True, False)
     for index, entry in enumerate(entries):
         pdf_path = root / entry["file"]
         if pdf_path.parent != root or pdf_path.suffix != ".pdf":
@@ -105,7 +127,9 @@ def stage(db, root, manifest, *, smoke=False, short=False):
             "invoiceRequestKey": entry["invoiceNumber"], "ruleRevision": 1,
         }
         phase = entry["phase"]
-        if smoke or short:
+        if short:
+            phase = "warmup" if entry["file"] in warmup_files else "measure"
+        elif smoke:
             phase = "warmup" if index < split_at else "measure"
         jobs[phase].append((entry, variables))
     return jobs
@@ -218,7 +242,8 @@ def build_report(properties, manifest_hash, warmup, measurement, *, smoke=False)
         raise ValueError("No invoices completed within the measurement window.")
     latencies = sorted(latency for _, _, latency in measured)
     return {
-        **properties, "process": PROCESS, "manifestSha256": manifest_hash,
+        **properties, "process": PROCESS, "benchmarkName": timed_name(PROCESS, warmup.seconds, measurement.seconds),
+        "manifestSha256": manifest_hash,
         "synchronousCommit": "on", "fsync": "on", "smoke": smoke, "scored": not smoke,
         "warmup": {"completed": len(warmup.completed), "seconds": warmup.seconds,
                    "completedAfterDeadline": len(warmup.drained)},

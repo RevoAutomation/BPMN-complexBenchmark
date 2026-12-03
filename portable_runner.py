@@ -10,6 +10,7 @@ import sys
 
 from run import BENCH, DOCKER, K6, ROOT, docker, readiness
 from resource_report import BENCHMARK_UNITS, DockerSampler, Window, write_report
+from portable.benchmark_profiles import add_timing_options, configure_timing, timed_name
 
 PORTABLE = BENCH / "portable"
 sys.path.insert(0, str(PORTABLE))
@@ -135,7 +136,8 @@ def run_case(case, args, kind):
         if family == "broker":
             command = [sys.executable, str(source / "load.py"), kind, url, "--clients", str(clients)]
 
-        print(f"{case}: {clients} clients, {args.warmup}s warm-up, {args.measure}s measurement", flush=True)
+        name = timed_name(case, args.warmup, args.measure)
+        print(f"{name}: {clients} clients, {args.warmup}s warm-up, {args.measure}s measurement", flush=True)
         with ExitStack() as stack:
             sampler = DockerSampler(stack, services, args.cpu_cycles)
             result = sampler.run(Window.schedule(args.warmup, args.measure, args.lead), command,
@@ -152,7 +154,8 @@ def run_case(case, args, kind):
         if not validation["passed"]:
             result["exit_code"] = 1
             result.pop("resources")
-        return result | details | {"benchmark": case, "engineVersion": version, "dataset": dataset,
+        return result | details | {"benchmark": case, "benchmarkName": name, "warmupSeconds": args.warmup,
+                                   "measurementSeconds": args.measure, "engineVersion": version, "dataset": dataset,
                                    "postgres": storage, "clients": clients, "poolSize": args.pool_size,
                                    "validation": validation}
     except Exception:
@@ -170,8 +173,7 @@ def run_case(case, args, kind):
 def main(kind):
     parser = argparse.ArgumentParser(description=f"Run BPMN-Warehouse and BPMN-Broker with {kind}.")
     parser.add_argument("--case", choices=CASES, nargs="+", default=list(CASES))
-    parser.add_argument("--warmup", type=int, default=300)
-    parser.add_argument("--measure", type=int, default=300)
+    add_timing_options(parser)
     parser.add_argument("--clients", type=int, default=32)
     parser.add_argument("--warehouses", type=int, default=2)
     parser.add_argument("--pool-size", type=int, default=32)
@@ -183,6 +185,7 @@ def main(kind):
     parser.add_argument("--cpu-cycles", action="store_true")
     parser.add_argument("--output", type=Path, default=ROOT / "out" / kind)
     args = parser.parse_args()
+    configure_timing(parser, args)
     if args.warmup < 0 or min(args.measure, args.clients, args.warehouses, args.pool_size, args.lead) < 1 or (kind == "flowable" and args.workers < 1):
         parser.error("Use positive limits and a non-negative warm-up.")
     images = [(FLOWABLE_IMAGE, "flowable"), (WORKER_IMAGE, "external-worker")]
@@ -198,10 +201,11 @@ def main(kind):
     failed = False
     for case in args.case:
         result = run_case(case, args, kind)
-        write_report(result, args.output / f"{case}.json")
+        name = result["benchmarkName"]
+        write_report(result, args.output / f"{name}.json")
         failed |= bool(result["exit_code"])
         if result["exit_code"]:
-            print(f"{case}: invalid run (see JSON report)", flush=True)
+            print(f"{name}: invalid run (see JSON report)", flush=True)
         else:
-            print(f"{case}: {result['resources']['completed']} verified completions", flush=True)
+            print(f"{name}: {result['resources']['completed']} verified completions", flush=True)
     return int(failed)

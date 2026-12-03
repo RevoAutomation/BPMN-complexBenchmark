@@ -20,9 +20,9 @@ BPMN-Simple-A and BPMN-Simple-B are based on the Camunda 7 alternatives comparis
 
 The versioned rulebooks define the workload, fixtures, scoring, correctness checks, and evidence to publish with a result. Their requirements apply to engines with relational or non-relational storage.
 
-- [BPMN-Simple-A and BPMN-Simple-B specification v1.1](docs/bpmn-simple-specification.md)
-- [BPMN-Warehouse specification v1.3](docs/bpmn-warehouse-specification.md)
-- [BPMN-Broker specification v1.4](docs/bpmn-broker-specification.md)
+- [BPMN-Simple-A and BPMN-Simple-B specification v1.2](docs/bpmn-simple-specification.md)
+- [BPMN-Warehouse specification v1.4](docs/bpmn-warehouse-specification.md)
+- [BPMN-Broker specification v1.5](docs/bpmn-broker-specification.md)
 - [BPMN-PDF-INVOICE specification](docs/bpmn-pdf-invoice-specification.md)
 - [Resource measurement requirements for all workloads](docs/bpmn-resource-measurement.md)
 
@@ -138,15 +138,19 @@ The runner builds local images from the release binaries. Each workload runs in 
 
 ## Run your own measurements
 
+Run the `-1M` profile with `--short` for **15 seconds of warm-up and 60 seconds of measurement**. The default `-10M` profile uses **60 seconds of warm-up and 600 seconds of measurement**. Both use the same workload eligibility rules. [Measurement profiles](docs/bpmn-measurement-profiles.md)
+
 ~~~sh
-python run.py --warmup 60 --measure 600 --clients 32 --pool-size 32 \
+python run.py --short --clients 32 --pool-size 32 --output out/short
+python run.py --clients 32 --pool-size 32 \
   --cpu-cycles --output out/full
 
 python benchmarks/resource_report.py merge --output out/full/combined.json \
-  out/full/A.json out/full/B.json out/full/BPMN-Warehouse.json out/full/BPMN-Broker.json
+  out/full/BPMN-Simple-A-10M.json out/full/BPMN-Simple-B-10M.json \
+  out/full/BPMN-Warehouse-10M.json out/full/BPMN-Broker-10M.json
 ~~~
 
-Use `--case BPMN-Simple-A BPMN-Simple-B` to select the two simple workloads. Their short IDs A and B are also accepted and used in output filenames. Use the same option to select the other workloads and `--warehouses` to set the Warehouse data scale. For Broker, use `--broker-clients 32` for the public 32-client reference data scale or `--broker-clients 2` for a smoke test. The runner seeds enough distinct synthetic accounts and securities for the selected client count.
+Use `--case BPMN-Simple-A BPMN-Simple-B` to select the two simple workloads. Their short IDs A and B are also accepted. Use the same option to select the other workloads and `--warehouses` to set the Warehouse data scale. For Broker, use `--broker-clients 32` for the public 32-client reference data scale or `--broker-clients 2` for a smoke test. The runner seeds enough distinct synthetic accounts and securities for the selected client count.
 
 ### Portable adapter runs
 
@@ -157,13 +161,13 @@ python run_flowable.py --clients 2 --workers 2 --warmup 5 --measure 15 --output 
 python run_kogito.py --clients 2 --warmup 5 --measure 15 --output out/kogito-smoke
 ~~~
 
-Select a workload with `--case BPMN-Warehouse` or `--case BPMN-Broker`. For a timed run use `--warmup 60 --measure 600`. For Broker at 32 clients, pass `--clients 32` to generate the matching synthetic fixture. The standalone adapters use k6 for Warehouse and a threaded Python driver for Broker. Record those load-generator settings when comparing them to the historical four-process runs.
+Select a workload with `--case BPMN-Warehouse` or `--case BPMN-Broker`. Use `--short` for `-1M` or the default duration for `-10M`. For Broker at 32 clients, pass `--clients 32` to generate the matching synthetic fixture. The standalone adapters use k6 for Warehouse and a threaded Python driver for Broker. Record those load-generator settings when comparing them to the historical four-process runs.
 
 ### PDF invoice runs
 
 Use the [PDF invoice setup](benchmarks/portable/pdf-invoice/README.md) for the canonical BPMN model, the validated fixture downloads and the runners for RevoDB 19, CIB seven, Operaton, Flowable and Kogito. RevoDB 19 has its own demo package for this workload.
 
-The standard profile uses **60 seconds of warm-up and 600 seconds of measurement**. Label different windows as separate profiles.
+For `-1M`, use `python run_invoice.py --short` with the same corpus and engine options as the `-10M` default. Keep results from historical fixed-count invoice runs separate from both profiles.
 
 The console and JSON `summary` report instances/s, CPU ms/instance, RAM MiB·s/instance, and block I/O operations/instance. The JSON `resources` also reports the measurement window, service-level details, mean and sampled peak RAM, read and write counts, and IOPS. Broker retains settled trade cycles per second as its primary workload score and shows the separate BPMN instance rate in `summary`. The `--cpu-cycles` flag requests hardware counting through `CAP_PERFMON`. Missing counters are reported as `null` in JSON. The load generator runs outside the measured services. [Resource measurement requirements and reporting protocol](docs/bpmn-resource-measurement.md)
 

@@ -1,9 +1,15 @@
 import unittest
 
 from benchmarks.resource_report import Window, parse_trace, resource_report, result_summary
+from benchmarks.portable.benchmark_profiles import timed_name
 
 
 class ResourceReportTests(unittest.TestCase):
+    def test_timing_profiles_require_both_exact_durations(self):
+        self.assertEqual(timed_name("BPMN-Simple-A", 15, 60), "BPMN-Simple-A-1M")
+        self.assertEqual(timed_name("BPMN-Broker", 60, 600), "BPMN-Broker-10M")
+        self.assertEqual(timed_name("BPMN-Simple-A", 60, 60), "BPMN-Simple-A")
+
     def setUp(self):
         self.window = Window(0, 1000, 3000)
         self.trace = parse_trace([

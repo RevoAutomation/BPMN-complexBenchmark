@@ -15,6 +15,7 @@ BENCH = ROOT / "benchmarks"
 BINARY = ROOT / ".rapidoris"
 sys.path.insert(0, str(BENCH))
 from resource_report import BENCHMARK_NAMES, BENCHMARK_UNITS, DockerSampler, Window, benchmark_id, print_result_summary, write_report
+from portable.benchmark_profiles import add_timing_options, configure_timing, timed_name
 
 DOCKER = os.environ.get("DOCKER_BIN", "docker")
 K6 = os.environ.get("K6_BIN", "k6")
@@ -148,11 +149,13 @@ def run_case(case,args):
                             "--isolated-test-db","--postgres-container",db,"--output",str(args.output/"acid.json")],
                            env=env,check=True)
             return None
-        print(f"{case}: {args.warmup}s warmup, {args.measure}s measurement",flush=True)
+        name = timed_name(BENCHMARK_NAMES.get(case, case), args.warmup, args.measure)
+        print(f"{name}: {args.warmup}s warmup, {args.measure}s measurement",flush=True)
         with ExitStack() as stack:
             sampler=DockerSampler(stack,{"engine":service,"postgres":db},args.cpu_cycles)
             row=sampler.run(Window.schedule(args.warmup,args.measure,args.lead),command,env,BENCHMARK_UNITS[case])
-        return row | {"benchmark":case,"benchmarkName":BENCHMARK_NAMES.get(case,case),"postgres":postgres,"dataset":dataset}
+        return row | {"benchmark": case, "benchmarkName": name, "warmupSeconds": args.warmup,
+                      "measurementSeconds": args.measure, "postgres": postgres, "dataset": dataset}
     finally:
         subprocess.run([DOCKER,"rm","-fv",service,db],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         subprocess.run([DOCKER,"network","rm",prefix],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
@@ -163,8 +166,7 @@ def main():
     parser.add_argument("--case",type=benchmark_id,choices=PACKAGED_CASES,nargs="+",
                         metavar="{" + ",".join(BENCHMARK_NAMES.get(case, case) for case in PACKAGED_CASES) + "}")
     parser.add_argument("--acid",action="store_true",help="Run the Warehouse ACID profile on a fresh database")
-    parser.add_argument("--warmup",type=int,default=60)
-    parser.add_argument("--measure",type=int,default=600)
+    add_timing_options(parser)
     parser.add_argument("--clients",type=int,default=32)
     parser.add_argument("--broker-clients",type=int)
     parser.add_argument("--pool-size",type=int,default=32)
@@ -173,6 +175,7 @@ def main():
     parser.add_argument("--cpu-cycles",action="store_true")
     parser.add_argument("--output",type=Path,default=ROOT/"out")
     args=parser.parse_args()
+    configure_timing(parser, args)
     if args.acid and args.case not in (None,["BPMN-Warehouse"]):
         parser.error("--acid is only supported for BPMN-Warehouse.")
     cases=args.case or (["BPMN-Warehouse"] if args.acid else PACKAGED_CASES)
@@ -191,7 +194,7 @@ def main():
         result=run_case(case,args)
         if args.acid:
             continue
-        write_report(result,args.output/f"{case}.json")
+        write_report(result, args.output / f"{result['benchmarkName']}.json")
         if result["exit_code"]!=0:
             raise SystemExit(result["exit_code"])
         print_result_summary(result)
